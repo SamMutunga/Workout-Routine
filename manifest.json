@@ -1,0 +1,25 @@
+{
+  "name": "ShiftFit 75 — Rotational Workout & Meal Tracker",
+  "short_name": "ShiftFit 75",
+  "description": "Rotational shift workout timer, 7-hour meal spacing guide, KES 1,500 market list, and 91 kg to 75 kg tracker.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#f8fafc",
+  "theme_color": "#1a73e8",
+  "icons": [
+    {
+      "src": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 192'%3E%3Crect width='192' height='192' rx='36' fill='%231a73e8'/%3E%3Ctext x='96' y='118' font-family='Arial,sans-serif' font-size='76' font-weight='bold' text-anchor='middle' fill='%23ffffff'%3E75%3C/text%3E%3C/svg%3E",
+      "sizes": "192x192",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' rx='96' fill='%231a73e8'/%3E%3Ctext x='256' y='314' font-family='Arial,sans-serif' font-size='204' font-weight='bold' text-anchor='middle' fill='%23ffffff'%3E75%3C/text%3E%3C/svg%3E",
+      "sizes": "512x512",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
