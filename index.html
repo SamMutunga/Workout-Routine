@@ -1,4 +1,3 @@
-```html
 <!DOCTYPE html>
 <html lang="en" class="dark">
 <head>
@@ -307,4 +306,1923 @@
           <!-- Actual Shift Start Time -->
           <div class="rounded-xl bg-[#1a73e8]/10 border-2 border-[#1a73e8]/45 p-3">
             <label for="shiftStartInput" class="block text-[11px] font-extrabold uppercase tracking-wider text-[#1a73e8] dark:text-blue-300 mb-1">
-              Actual Shift St
+              Actual Shift Start Time
+            </label>
+            <input id="shiftStartInput" type="time" value="07:30" class="w-full rounded-lg bg-white dark:bg-slate-900 border border-[#1a73e8]/50 px-3 py-2 text-base font-extrabold text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-[#1a73e8]" />
+          </div>
+
+          <!-- Shift Length -->
+          <div class="rounded-xl bg-white/70 dark:bg-slate-900/50 border border-slate-200 dark:border-slate-700 p-3">
+            <label for="shiftLengthSelect" class="block text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-1">
+              Shift Length
+            </label>
+            <select id="shiftLengthSelect" class="w-full rounded-lg bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 px-3 py-2 text-sm font-bold focus:outline-none focus:ring-2 focus:ring-[#1a73e8]">
+              <option value="8">8 hours</option>
+              <option value="9" selected>9 hours</option>
+              <option value="10">10 hours</option>
+              <option value="12">12 hours</option>
+            </select>
+          </div>
+
+          <!-- Walk-Home Buffer -->
+          <div class="rounded-xl bg-white/70 dark:bg-slate-900/50 border border-slate-200 dark:border-slate-700 p-3">
+            <label for="walkBufferSelect" class="block text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-1">
+              Walk-Home Buffer
+            </label>
+            <select id="walkBufferSelect" class="w-full rounded-lg bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 px-3 py-2 text-sm font-bold focus:outline-none focus:ring-2 focus:ring-[#1a73e8]">
+              <option value="15">15 min walk</option>
+              <option value="30" selected>30 min walk</option>
+              <option value="45">45 min walk</option>
+            </select>
+          </div>
+
+          <!-- Optional Custom Wake Override -->
+          <div class="rounded-xl bg-white/70 dark:bg-slate-900/50 border border-slate-200 dark:border-slate-700 p-3">
+            <div class="flex items-center justify-between mb-1">
+              <label for="wakeTimeInput" class="text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
+                Wake-Up Time
+              </label>
+              <button id="autoSyncWakeBtn" type="button" class="text-[10px] font-bold text-[#1a73e8] dark:text-blue-400 hover:underline">
+                Auto-sync
+              </button>
+            </div>
+            <input id="wakeTimeInput" type="time" value="05:30" class="w-full rounded-lg bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 px-3 py-2 text-sm font-bold focus:outline-none focus:ring-2 focus:ring-[#1a73e8]" />
+          </div>
+        </div>
+
+        <!-- Meal 2 Sleep-Proximity Mode Banner -->
+        <div id="meal2ModeBanner" class="mb-4 rounded-xl border border-emerald-500/30 bg-emerald-500/10 text-emerald-900 dark:text-emerald-200 p-3.5 flex items-start gap-3 transition-colors">
+          <span id="meal2ModeIcon" class="text-xl leading-none mt-0.5">⚡</span>
+          <div>
+            <div class="flex flex-wrap items-center gap-2">
+              <span id="meal2ModeTitle" class="text-sm font-bold">Full Fuel</span>
+              <span id="meal2SleepGapBadge" class="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-slate-900/10 dark:bg-white/10">
+                Calculating...
+              </span>
+            </div>
+            <p id="meal2ModeDesc" class="text-xs mt-1 opacity-90">
+              Meal 2 (+7 hours after Meal 1) automatically adapts starch based on how close it sits to your target sleep window.
+            </p>
+          </div>
+        </div>
+
+        <!-- Calculated Schedule Cards -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+          <div class="rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50/80 dark:bg-slate-800/40 p-3.5">
+            <div class="text-[11px] font-bold uppercase tracking-wider text-emerald-600 dark:text-emerald-400">Wake-Up & Wake-Up Workout</div>
+            <div class="mt-1 flex items-baseline justify-between">
+              <span id="calcWakeWorkout" class="text-xl font-extrabold">07:15</span>
+              <span id="calcWakeTimeLabel" class="text-xs font-semibold text-slate-500 dark:text-slate-400">Wake 05:30</span>
+            </div>
+            <p class="text-[11px] text-slate-500 dark:text-slate-400 mt-1">15m before shift start • Activation + 500 ml water</p>
+          </div>
+
+          <div class="rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50/80 dark:bg-slate-800/40 p-3.5">
+            <div class="text-[11px] font-bold uppercase tracking-wider text-[#1a73e8] dark:text-blue-400">Meal 1 (Fuel Anchor)</div>
+            <div class="mt-1 flex items-baseline justify-between">
+              <span id="calcMeal1" class="text-xl font-extrabold">06:45</span>
+              <span class="text-xs font-semibold text-[#1a73e8] dark:text-blue-400">45m pre-shift</span>
+            </div>
+            <p class="text-[11px] text-slate-500 dark:text-slate-400 mt-1">Full starch + protein + greens to power shift & commute</p>
+          </div>
+
+          <div class="rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50/80 dark:bg-slate-800/40 p-3.5">
+            <div class="text-[11px] font-bold uppercase tracking-wider text-indigo-600 dark:text-indigo-400">Meal 2 (+7 Hours After Meal 1)</div>
+            <div class="mt-1 flex items-baseline justify-between">
+              <span id="calcMeal2" class="text-xl font-extrabold">13:45</span>
+              <span id="calcMeal2Tag" class="text-xs font-bold text-indigo-600 dark:text-indigo-400">Full Fuel</span>
+            </div>
+            <p id="calcMeal2Note" class="text-[11px] text-slate-500 dark:text-slate-400 mt-1">7h after Meal 1 • Light Recovery if within 2.5h of sleep</p>
+          </div>
+
+          <div class="rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50/80 dark:bg-slate-800/40 p-3.5">
+            <div class="text-[11px] font-bold uppercase tracking-wider text-amber-600 dark:text-amber-400">Caffeine Cutoff (7h Pre-Sleep)</div>
+            <div class="mt-1 flex items-baseline justify-between">
+              <span id="calcCaffeine" class="text-xl font-extrabold">15:30</span>
+              <span class="text-xs font-semibold text-amber-600 dark:text-amber-400">Water/tea only</span>
+            </div>
+            <p class="text-[11px] text-slate-500 dark:text-slate-400 mt-1">Stops 7h before target sleep so rest stays deep</p>
+          </div>
+
+          <div class="rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50/80 dark:bg-slate-800/40 p-3.5">
+            <div class="text-[11px] font-bold uppercase tracking-wider text-cyan-600 dark:text-cyan-400">Shift End & Walk Home Arrival</div>
+            <div class="mt-1 flex items-baseline justify-between">
+              <span id="calcArriveHome" class="text-xl font-extrabold">17:00</span>
+              <span id="calcShiftEndLabel" class="text-xs font-semibold text-slate-500 dark:text-slate-400">End 16:30</span>
+            </div>
+            <p class="text-[11px] text-slate-500 dark:text-slate-400 mt-1">Includes your walking commute home after shift</p>
+          </div>
+
+          <div class="rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50/80 dark:bg-slate-800/40 p-3.5">
+            <div class="text-[11px] font-bold uppercase tracking-wider text-purple-600 dark:text-purple-400">Pre-Sleep Workout & Target Sleep</div>
+            <div class="mt-1 flex items-baseline justify-between">
+              <span id="calcSleepWorkout" class="text-xl font-extrabold">17:15</span>
+              <span id="calcTargetSleepLabel" class="text-xs font-bold text-purple-600 dark:text-purple-400">Sleep 22:30</span>
+            </div>
+            <p class="text-[11px] text-slate-500 dark:text-slate-400 mt-1">Controlled glute, back & core toning post-walk</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- 7-Day Interactive Checklist -->
+      <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-5 sm:p-6 shadow-sm">
+        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 mb-4">
+          <div>
+            <h2 class="text-lg font-bold">📋 7-Day Workout & 2-Meal Checklist</h2>
+            <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-400">
+              Tap any day to check off workouts and meals (kamande, soya beans, milk/mala, greens & smart starches), or load a session into the timer.
+            </p>
+          </div>
+          <div id="dayCompletionPill" class="self-start sm:self-auto rounded-full bg-[#1a73e8]/10 border border-[#1a73e8]/25 px-3 py-1 text-xs font-bold text-[#1a73e8] dark:text-blue-300">
+            0 / 4 Completed Today
+          </div>
+        </div>
+
+        <!-- Day Pills -->
+        <div id="dayTabsContainer" class="grid grid-cols-7 gap-1.5 sm:gap-2 mb-6" role="tablist"></div>
+
+        <!-- Day Cards -->
+        <div id="dayCardsContainer" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- TAB 2: BUILT-IN INTERVAL WORKOUT TIMER                                -->
+    <!-- ===================================================================== -->
+    <section id="section-timer" class="hidden space-y-6">
+      <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-5 sm:p-6 shadow-sm">
+        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 mb-5">
+          <div>
+            <h2 class="text-lg font-bold">⏱️ Home Workout Interval Timer</h2>
+            <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-400">
+              Defaults to 40s work / 20s rest × 3 rounds, with 4-week progression modes and Web Audio 3-2-1 tones.
+            </p>
+          </div>
+          <button id="muteToggleBtn" type="button" class="self-start sm:self-auto inline-flex items-center gap-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 px-3.5 py-2 text-xs font-semibold hover:bg-slate-100 dark:hover:bg-slate-700 transition">
+            <span id="muteIcon">🔊</span>
+            <span id="muteLabel">Sound On</span>
+          </button>
+        </div>
+
+        <!-- Timer Config Selectors -->
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 mb-6 p-4 rounded-xl bg-slate-50 dark:bg-slate-800/50 border border-slate-200/80 dark:border-slate-700/60">
+          <div>
+            <label for="timerModeSelect" class="block text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-1.5">
+              Interval / Progression Mode
+            </label>
+            <select id="timerModeSelect" class="w-full rounded-xl bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 px-3 py-2.5 text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-[#1a73e8]">
+              <option value="wk1_2">Weeks 1–2: 40s Work / 20s Rest (3 Rounds)</option>
+              <option value="wk3">Week 3: 45s Work / 15s Rest (3 Rounds)</option>
+              <option value="wk4_wake">Week 4 Wake-Up: 45s Work / 15s Rest (4 Rounds)</option>
+              <option value="wk5_deload">Week 5 Deload: 35s Work / 25s Rest (3 Rounds)</option>
+            </select>
+          </div>
+
+          <div>
+            <label for="timerDaySelect" class="block text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-1.5">
+              Day
+            </label>
+            <select id="timerDaySelect" class="w-full rounded-xl bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 px-3 py-2.5 text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-[#1a73e8]">
+              <option value="Monday">Monday</option>
+              <option value="Tuesday">Tuesday</option>
+              <option value="Wednesday">Wednesday</option>
+              <option value="Thursday">Thursday</option>
+              <option value="Friday">Friday</option>
+              <option value="Saturday">Saturday</option>
+              <option value="Sunday">Sunday</option>
+            </select>
+          </div>
+
+          <div>
+            <label for="timerSessionSelect" class="block text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-1.5">
+              Session
+            </label>
+            <select id="timerSessionSelect" class="w-full rounded-xl bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 px-3 py-2.5 text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-[#1a73e8]">
+              <option value="wakeup">☀️ Wake-Up Workout</option>
+              <option value="presleep">🌙 Pre-Sleep Workout</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Timer Clock + Queue -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+          <div id="timerDisplayCard" class="lg:col-span-7 rounded-2xl border-2 border-[#1a73e8]/40 bg-slate-50 dark:bg-slate-950 p-6 flex flex-col items-center text-center transition-colors duration-300">
+            <div class="flex items-center gap-2 mb-3">
+              <span id="timerPhaseBadge" class="rounded-full px-3.5 py-1 text-xs font-extrabold uppercase tracking-widest bg-[#1a73e8] text-white">
+                WORK
+              </span>
+              <span id="timerRoundBadge" class="rounded-full px-3 py-1 text-xs font-bold bg-slate-200 dark:bg-slate-800 text-slate-700 dark:text-slate-300">
+                Round 1 / 3
+              </span>
+            </div>
+
+            <div class="relative flex items-center justify-center my-2">
+              <svg class="w-52 h-52 sm:w-60 sm:h-60 -rotate-90 transform" viewBox="0 0 220 220">
+                <circle cx="110" cy="110" r="96" stroke="currentColor" stroke-width="12" fill="transparent" class="text-slate-200 dark:text-slate-800" />
+                <circle id="timerProgressRing" cx="110" cy="110" r="96" stroke="currentColor" stroke-width="12" fill="transparent" stroke-dasharray="603.19" stroke-dashoffset="0" stroke-linecap="round" class="text-[#1a73e8] transition-all duration-300" />
+              </svg>
+              <div class="absolute inset-0 flex flex-col items-center justify-center">
+                <span id="timerSecondsDisplay" class="text-5xl sm:text-6xl font-extrabold tabular-nums tracking-tight">00:40</span>
+                <span id="timerStepCounter" class="text-xs font-semibold text-slate-500 dark:text-slate-400 mt-1">Station 1 of 5</span>
+              </div>
+            </div>
+
+            <div class="mt-2 max-w-md">
+              <h3 id="timerCurrentExercise" class="text-xl sm:text-2xl font-extrabold text-slate-900 dark:text-white">
+                Jumping jacks
+              </h3>
+              <p id="timerNextExercise" class="text-xs sm:text-sm font-medium text-slate-500 dark:text-slate-400 mt-1">
+                Up Next: Bodyweight squats
+              </p>
+            </div>
+
+            <div class="mt-6 flex flex-wrap items-center justify-center gap-3 w-full">
+              <button id="timerStartPauseBtn" type="button" class="flex-1 sm:flex-none min-w-[130px] rounded-xl bg-[#1a73e8] hover:bg-blue-600 text-white px-5 py-3 text-sm font-bold shadow-md transition">
+                ▶ Start
+              </button>
+              <button id="timerSkipBtn" type="button" class="rounded-xl bg-slate-200 hover:bg-slate-300 dark:bg-slate-800 dark:hover:bg-slate-700 px-4 py-3 text-sm font-semibold transition">
+                ⏭ Next / Skip
+              </button>
+              <button id="timerResetBtn" type="button" class="rounded-xl border border-slate-300 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 px-4 py-3 text-sm font-semibold transition">
+                ↺ Reset
+              </button>
+            </div>
+          </div>
+
+          <div class="lg:col-span-5 rounded-2xl border border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-800/30 p-4 sm:p-5">
+            <div class="flex items-center justify-between mb-3">
+              <h3 class="text-sm font-bold uppercase tracking-wider text-slate-600 dark:text-slate-300">Stations in Session</h3>
+              <span id="timerTotalEst" class="text-xs font-semibold text-slate-500">~15 min total</span>
+            </div>
+            <ul id="timerQueueList" class="space-y-2"></ul>
+            <div class="mt-4 pt-3 border-t border-slate-200 dark:border-slate-700/70 flex items-center justify-between">
+              <span class="text-xs text-slate-500 dark:text-slate-400">Done with this session?</span>
+              <button id="markSessionDoneBtn" type="button" class="rounded-lg bg-emerald-500/15 hover:bg-emerald-500/25 text-emerald-600 dark:text-emerald-400 px-3 py-1.5 text-xs font-bold transition">
+                ✓ Mark Completed
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- TAB 3: KES 1,500 MARKET, BATCH-PREP & JSON BACKUP/RESTORE             -->
+    <!-- ===================================================================== -->
+    <section id="section-budget" class="hidden space-y-6">
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        <!-- Market Shopping Checklist -->
+        <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-5 sm:p-6 shadow-sm">
+          <div class="flex items-center justify-between gap-2 mb-2">
+            <h2 class="text-lg font-bold">🛒 KES 1,500 Market Shopping Checklist</h2>
+            <span class="rounded-full bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 px-2.5 py-1 text-xs font-bold">
+              KES 80 Buffer
+            </span>
+          </div>
+          <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-400 mb-4">
+            Open-air market / kiosk staples for 2 meals/day spaced ~7 hours apart (<strong class="text-slate-900 dark:text-white">KES 1,420</strong> planned).
+          </p>
+          <div id="shoppingListContainer" class="space-y-2"></div>
+          <div class="mt-4 rounded-xl bg-amber-500/10 border border-amber-500/20 p-3.5 text-xs text-amber-800 dark:text-amber-300">
+            <strong>Price-Spike Swaps:</strong> Rotate in omena (~KES 200), eggs (~KES 360), dry beans/ndengu (~KES 240), or seasonal pumpkin/measured groundnuts while keeping cooking oil to 1 tsp/pan.
+          </div>
+        </div>
+
+        <!-- Batch-Prep + JSON Backup & Restore -->
+        <div class="space-y-6">
+          <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-5 sm:p-6 shadow-sm">
+            <h2 class="text-lg font-bold mb-1">🍲 Weekly Batch-Prep Checklist</h2>
+            <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-400 mb-4">
+              Prep ahead so meals 7 hours apart are fast and consistent when shifts rotate.
+            </p>
+            <div id="prepListContainer" class="space-y-2.5"></div>
+          </div>
+
+          <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-5 sm:p-6 shadow-sm">
+            <h2 class="text-lg font-bold mb-1">💾 Progress Backup & Restore (JSON)</h2>
+            <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-400 mb-4">
+              Protect your weight log, shift settings, and checkboxes if browser site data is cleared or when moving between devices.
+            </p>
+            <div class="flex flex-wrap gap-2.5">
+              <button id="exportJsonBtn" type="button" class="rounded-xl bg-[#1a73e8] hover:bg-blue-600 text-white px-4 py-2.5 text-xs font-bold shadow-sm transition">
+                ⬇ Export JSON Backup
+              </button>
+              <label for="importJsonInput" class="rounded-xl border border-slate-300 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 px-4 py-2.5 text-xs font-bold cursor-pointer transition">
+                ⬆ Import JSON Backup
+              </label>
+              <input id="importJsonInput" type="file" accept="application/json,.json" class="hidden" />
+            </div>
+            <p id="backupStatusText" class="text-[11px] text-slate-500 dark:text-slate-400 mt-3">
+              Saved locally in browser storage; export a JSON copy anytime.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      // =====================================================================
+      // SAFE STORAGE WRAPPER (localStorage with safe in-memory fallback)
+      // =====================================================================
+      const memoryStorage = {};
+      const safeStorage = {
+        getItem(key) {
+          try {
+            if (window.localStorage) {
+              return window.localStorage.getItem(key);
+            }
+          } catch (err) {
+            // Fallback to memoryStorage in restricted/sandboxed frames
+          }
+          return Object.prototype.hasOwnProperty.call(memoryStorage, key) ? memoryStorage[key] : null;
+        },
+        setItem(key, value) {
+          try {
+            if (window.localStorage) {
+              window.localStorage.setItem(key, value);
+              return;
+            }
+          } catch (err) {
+            // Fallback to memoryStorage in restricted/sandboxed frames
+          }
+          memoryStorage[key] = String(value);
+        },
+        removeItem(key) {
+          try {
+            if (window.localStorage) {
+              window.localStorage.removeItem(key);
+            }
+          } catch (err) {
+            // Ignore
+          }
+          delete memoryStorage[key];
+        }
+      };
+
+      // =====================================================================
+      // DYNAMIC PWA ICON GENERATOR (192x192 & 512x512) + INLINE MANIFEST & SW
+      // =====================================================================
+      let cachedIcon192Url = '';
+      let cachedIcon512Url = '';
+      let deferredInstallPrompt = null;
+      let swStatusText = 'Checking...';
+      let swDetailText = 'Inline manifest with 192×192 and 512×512 generated icons is attached.';
+
+      function generateAppIconDataUrl(size) {
+        try {
+          const canvas = document.createElement('canvas');
+          canvas.width = size;
+          canvas.height = size;
+          const ctx = canvas.getContext('2d');
+          if (!ctx) return '';
+
+          const pad = Math.round(size * 0.06);
+          const radius = Math.round(size * 0.22);
+
+          // Rounded background card
+          ctx.beginPath();
+          if (typeof ctx.roundRect === 'function') {
+            ctx.roundRect(pad, pad, size - pad * 2, size - pad * 2, radius);
+          } else {
+            ctx.rect(pad, pad, size - pad * 2, size - pad * 2);
+          }
+          const grad = ctx.createLinearGradient(0, 0, size, size);
+          grad.addColorStop(0, '#1a73e8');
+          grad.addColorStop(1, '#0f9d58');
+          ctx.fillStyle = grad;
+          ctx.fill();
+
+          // Subtle inner ring
+          ctx.strokeStyle = 'rgba(255,255,255,0.25)';
+          ctx.lineWidth = Math.max(2, Math.round(size * 0.015));
+          ctx.stroke();
+
+          // Bold "75" mark + subtitle
+          ctx.fillStyle = '#ffffff';
+          ctx.textAlign = 'center';
+          ctx.textBaseline = 'middle';
+          ctx.font = `800 ${Math.round(size * 0.34)}px Inter, system-ui, sans-serif`;
+          ctx.fillText('75', size / 2, size * 0.46);
+
+          ctx.font = `700 ${Math.round(size * 0.11)}px Inter, system-ui, sans-serif`;
+          ctx.fillStyle = 'rgba(255,255,255,0.92)';
+          ctx.fillText('SHIFT', size / 2, size * 0.72);
+
+          return canvas.toDataURL('image/png');
+        } catch (err) {
+          return '';
+        }
+      }
+
+      function buildManifestObject() {
+        const icons = [];
+        if (cachedIcon192Url) {
+          icons.push({
+            src: cachedIcon192Url,
+            sizes: '192x192',
+            type: 'image/png',
+            purpose: 'any maskable'
+          });
+        }
+        if (cachedIcon512Url) {
+          icons.push({
+            src: cachedIcon512Url,
+            sizes: '512x512',
+            type: 'image/png',
+            purpose: 'any maskable'
+          });
+        }
+        return {
+          name: 'ShiftFit 75',
+          short_name: 'ShiftFit 75',
+          description: 'Rotational shift workout interval timer and 2-meal plan tracker (91 kg -> 75 kg, KES 1,500/wk).',
+          start_url: './',
+          scope: './',
+          display: 'standalone',
+          orientation: 'portrait-primary',
+          background_color: '#f8fafc',
+          theme_color: '#1a73e8',
+          icons
+        };
+      }
+
+      function injectInlinePwaManifest() {
+        try {
+          cachedIcon192Url = generateAppIconDataUrl(192);
+          cachedIcon512Url = generateAppIconDataUrl(512);
+
+          const modalImg = document.getElementById('modalAppIconPreview');
+          const bannerImg = document.getElementById('bannerAppIconPreview');
+          if (modalImg && cachedIcon192Url) modalImg.src = cachedIcon192Url;
+          if (bannerImg && cachedIcon192Url) bannerImg.src = cachedIcon192Url;
+
+          if (cachedIcon192Url) {
+            const appleLink = document.createElement('link');
+            appleLink.rel = 'apple-touch-icon';
+            appleLink.href = cachedIcon192Url;
+            document.head.appendChild(appleLink);
+          }
+
+          const manifestJson = JSON.stringify(buildManifestObject(), null, 2);
+          const existingLink = document.querySelector('link[rel="manifest"]');
+          if (existingLink) existingLink.remove();
+
+          const link = document.createElement('link');
+          link.rel = 'manifest';
+
+          if (typeof Blob !== 'undefined' && typeof URL !== 'undefined' && typeof URL.createObjectURL === 'function') {
+            const blob = new Blob([manifestJson], { type: 'application/manifest+json' });
+            link.href = URL.createObjectURL(blob);
+          } else {
+            link.href = 'data:application/manifest+json;charset=utf-8,' + encodeURIComponent(manifestJson);
+          }
+
+          document.head.appendChild(link);
+        } catch (err) {
+          // Safe fallback if manifest injection is restricted
+        }
+      }
+
+      function getServiceWorkerScriptSource() {
+        return [
+          'const CACHE_NAME = "shiftfit-75-shell-v1";',
+          'self.addEventListener("install", (event) => {',
+          '  event.waitUntil(',
+          '    caches.open(CACHE_NAME).then((cache) => {',
+          '      const url = self.location && self.location.href ? self.location.href : "./";',
+          '      return cache.addAll([url]).catch(() => Promise.resolve());',
+          '    }).then(() => self.skipWaiting())',
+          '  );',
+          '});',
+          'self.addEventListener("activate", (event) => {',
+          '  event.waitUntil(',
+          '    caches.keys().then((keys) => Promise.all(',
+          '      keys.filter((k) => k !== CACHE_NAME).map((k) => caches.delete(k))',
+          '    )).then(() => self.clients.claim())',
+          '  );',
+          '});',
+          'self.addEventListener("fetch", (event) => {',
+          '  if (event.request.method !== "GET") return;',
+          '  event.respondWith(',
+          '    caches.match(event.request).then((cached) => {',
+          '      return cached || fetch(event.request).then((res) => {',
+          '        const copy = res.clone();',
+          '        caches.open(CACHE_NAME).then((cache) => cache.put(event.request, copy)).catch(() => {});',
+          '        return res;',
+          '      }).catch(() => cached);',
+          '    })',
+          '  );',
+          '});'
+        ].join('\n');
+      }
+
+      function registerInlineServiceWorker() {
+        updateInstallStatusUI();
+        try {
+          if (!('serviceWorker' in navigator)) {
+            swStatusText = 'Browser Guide Ready';
+            swDetailText = 'Service Workers are unavailable in this browser/frame; use "Add to Home Screen" or download manifest.json & sw.js below.';
+            updateInstallStatusUI();
+            return;
+          }
+
+          const isSecure = window.isSecureContext || location.protocol === 'https:' || location.hostname === 'localhost' || location.hostname === '127.0.0.1';
+          if (!isSecure) {
+            swStatusText = 'HTTPS Needed for SW';
+            swDetailText = 'Manifest & icons are active. Serve over HTTPS or use "Add to Home Screen" on your phone.';
+            updateInstallStatusUI();
+            return;
+          }
+
+          if (typeof Blob !== 'undefined' && typeof URL !== 'undefined' && typeof URL.createObjectURL === 'function') {
+            const swBlob = new Blob([getServiceWorkerScriptSource()], { type: 'application/javascript' });
+            const swUrl = URL.createObjectURL(swBlob);
+
+            navigator.serviceWorker
+              .register(swUrl)
+              .then(() => {
+                swStatusText = 'Active (Cached)';
+                swDetailText = 'Inline Service Worker registered and caching the app shell. You can also add ShiftFit 75 to your phone home screen.';
+                updateInstallStatusUI();
+              })
+              .catch(() => {
+                swStatusText = 'Sandbox Fallback';
+                swDetailText = 'Sandboxed or cross-origin frames may block inline Blob Service Workers. Host manifest.json + sw.js or use Add to Home Screen.';
+                updateInstallStatusUI();
+              });
+          } else {
+            swStatusText = 'Fallback Ready';
+            swDetailText = 'Blob URLs unavailable; download manifest.json and sw.js if self-hosting.';
+            updateInstallStatusUI();
+          }
+        } catch (err) {
+          swStatusText = 'Fallback Ready';
+          swDetailText = 'Service Worker skipped cleanly in this environment; home-screen guide & file downloads remain available.';
+          updateInstallStatusUI();
+        }
+      }
+
+      function updateInstallStatusUI() {
+        try {
+          const badge = document.getElementById('swStatusBadge');
+          const detail = document.getElementById('swStatusDetail');
+          const headerBtnText = document.getElementById('headerInstallBtnText');
+          if (badge) badge.textContent = swStatusText;
+          if (detail) detail.textContent = swDetailText;
+          if (headerBtnText) {
+            headerBtnText.textContent = deferredInstallPrompt ? 'Install App' : 'Install / Guide';
+          }
+        } catch (err) {
+          // Ignore
+        }
+      }
+
+      function triggerTextFileDownload(filename, content, mimeType) {
+        try {
+          const blob = new Blob([content], { type: mimeType || 'application/json;charset=utf-8' });
+          const url = URL.createObjectURL(blob);
+          const a = document.createElement('a');
+          a.href = url;
+          a.download = filename;
+          document.body.appendChild(a);
+          a.click();
+          document.body.removeChild(a);
+          setTimeout(() => URL.revokeObjectURL(url), 1000);
+          showToast(`Downloaded ${filename}`);
+        } catch (err) {
+          showToast(`Could not download ${filename} here`);
+        }
+      }
+
+      // =====================================================================
+      // PLAN DATA (91 KG -> 75 KG, KES 1,500 BUDGET, KAMANDE/SOYA/MALA/GREENS)
+      // =====================================================================
+      const DAYS_DATA = {
+        Monday: {
+          short: 'Mon',
+          wakeupWorkout: ['Jumping jacks', 'Bodyweight squats', 'Push-ups', 'Reverse lunges', 'Forearm plank'],
+          meal1: '1 cup cooked kamande + 1 medium boiled sweet potato (~160 g) + 1.5 cups sukuma wiki + 250 ml mala or milk',
+          meal2: '1 cup cooked soya beans + 1.5 cups managu or cabbage + 100 g ugali (omit if sleeping soon)',
+          presleepWorkout: ['Glute bridges (2s squeeze)', 'Bird-dog', 'Bear crawl hold', 'Dead bug', 'Steady mountain climbers']
+        },
+        Tuesday: {
+          short: 'Tue',
+          wakeupWorkout: ['High knees or step jacks', 'Split squats', 'Incline push-ups', 'Glute bridges', 'Side plank (20s/side)'],
+          meal1: '1 cup cooked soya beans + 180 g ugali + 1.5 cups terere or sukuma wiki',
+          meal2: '1 cup cooked kamande + 1.5 cups greens + 250 ml mala (100 g starch only if staying awake)',
+          presleepWorkout: ['Single-leg bodyweight hip hinges', 'Superman hold', 'Floor/chair dips', 'Forearm plank', 'Slow flutter kicks']
+        },
+        Wednesday: {
+          short: 'Wed',
+          wakeupWorkout: ['Step jacks', 'Squat-to-calf-raise', 'Push-ups', 'Lateral lunges', 'Forearm plank'],
+          meal1: '1 cup cooked kamande + 1 medium sweet potato (~160 g) + 1.5 cups cabbage or managu',
+          meal2: '1 cup cooked soya beans + 1.5 cups sukuma wiki + 250–300 ml milk or mala',
+          presleepWorkout: ['Hip thrusts with pause', 'Bird-dog', 'Bear crawl step-backs', 'Dead bug', 'Slow bicycle crunches']
+        },
+        Thursday: {
+          short: 'Thu',
+          wakeupWorkout: ['Jumping jacks', 'Reverse lunges', 'Close-grip push-ups', 'Glute bridges', 'Plank shoulder taps'],
+          meal1: '1 cup cooked soya beans + 160 g sweet potato + 1.5 cups managu or sukuma wiki',
+          meal2: '1 cup cooked kamande + 1.5 cups terere or cabbage + 200 ml mala',
+          presleepWorkout: ['Glute bridge marches', 'Back extensions', 'Pike or incline push-ups', 'Forearm plank', 'Controlled mountain climbers']
+        },
+        Friday: {
+          short: 'Fri',
+          wakeupWorkout: ['High knees or step jacks', 'Deep bodyweight squats', 'Push-ups', 'Reverse lunges', 'Forearm plank'],
+          meal1: '1 cup cooked kamande + 180 g ugali + 1.5 cups sukuma wiki + 200 ml milk',
+          meal2: '1 cup cooked soya beans + 1.5 cups greens (light starch only if active late)',
+          presleepWorkout: ['Glute bridges', 'Bird-dog', 'Floor or chair dips', 'Dead bug', 'Side plank reach-throughs']
+        },
+        Saturday: {
+          short: 'Sat',
+          wakeupWorkout: ['Brisk walk / commute (Block 1)', 'Brisk walk / commute (Block 2)', 'Hip flexor & hamstring stretch', 'Thoracic & shoulder mobility', 'Calf & ankle mobility'],
+          wakeupNote: 'Brisk 25–30 min outdoor walk/commute + mobility stretch',
+          meal1: '1 cup cooked soya beans + 160 g sweet potato + 1.5 cups greens',
+          meal2: '1 cup cooked kamande + 1.5 cups managu or cabbage + 250 ml mala',
+          presleepWorkout: ['Gentle glute bridges', 'Slow bird-dog', 'Cat-cow spinal flow', 'Forearm plank', 'Supine knee-to-chest'],
+          presleepNote: '10-min gentle core & posture flow (glute bridges, bird-dog, cat-cow, plank)'
+        },
+        Sunday: {
+          short: 'Sun',
+          wakeupWorkout: ['Easy recovery walk (Block 1)', 'Easy recovery walk (Block 2)', 'Gentle dynamic leg swings', 'Shoulder & neck release', 'Calm breathing reset'],
+          wakeupNote: 'Active recovery: Easy walk or gentle dynamic stretching',
+          meal1: '1 cup cooked kamande + 180 g ugali + 1.5 cups sukuma/terere',
+          meal2: '1 cup cooked soya beans + 1.5 cups greens + 250 ml milk or mala',
+          presleepWorkout: ['Rest — Soak kamande & soya', 'Rest — Boil & portion legumes', 'Rest — Wash & destem greens', 'Rest — Chop & store greens', 'Rest — Check market list'],
+          presleepNote: 'Full rest + weekly batch-cook prep (kamande, soya beans & greens)'
+        }
+      };
+
+      const SHOPPING_ITEMS = [
+        { id: 'shop_kamande', name: 'Kamande (Green Lentils)', qty: '~1 kg', cost: 240 },
+        { id: 'shop_soya', name: 'Soya Beans', qty: '~1 kg', cost: 220 },
+        { id: 'shop_milk', name: 'Fresh Milk / Mala', qty: '~3–4 L total', cost: 300 },
+        { id: 'shop_maize', name: 'Maize Meal / Wimbi', qty: '~1.5–2 kg', cost: 160 },
+        { id: 'shop_sweetpot', name: 'Sweet Potatoes', qty: '~2 kg', cost: 140 },
+        { id: 'shop_greens', name: 'Greens (Sukuma, Managu, Terere, Cabbage)', qty: 'Mixed bulk', cost: 160 },
+        { id: 'shop_aromatics', name: 'Tomatoes & Onions', qty: 'Flavor base batch', cost: 110 },
+        { id: 'shop_oil', name: 'Cooking Oil (Measured 1 tsp/pan)', qty: '~250–350 ml', cost: 90 }
+      ];
+
+      const PREP_ITEMS = [
+        {
+          id: 'prep_legumes',
+          title: 'Legume Batch-Cook',
+          desc: 'Soak dry kamande & soya beans overnight, boil/pressure cook in batches, and portion for fast shift meals.'
+        },
+        {
+          id: 'prep_greens',
+          title: 'Greens Wash & Chop',
+          desc: 'Wash, destem, and finely chop sukuma, managu, terere, and cabbage for quick 1-tsp oil sautéing.'
+        },
+        {
+          id: 'prep_swaps',
+          title: 'Market Price & Swaps Check',
+          desc: 'Check open-air market prices; swap in omena, eggs, or beans/ndengu when convenient.'
+        }
+      ];
+
+      const TIMER_MODES = {
+        wk1_2: { work: 40, rest: 20, rounds: 3 },
+        wk3: { work: 45, rest: 15, rounds: 3 },
+        wk4_wake: { work: 45, rest: 15, rounds: 4 },
+        wk5_deload: { work: 35, rest: 25, rounds: 3 }
+      };
+
+      // =====================================================================
+      // APPLICATION STATE & JSON BACKUP/RESTORE
+      // =====================================================================
+      const STORAGE_KEY = 'shiftfit_75_pwa_state_v1';
+
+      const defaultState = {
+        appName: 'ShiftFit 75',
+        theme: 'dark',
+        activeNav: 'daily',
+        selectedDay: 'Monday',
+        shiftPreset: 'day',
+        shiftStartTime: '07:30',
+        shiftLengthHours: 9,
+        walkBufferMins: 30,
+        wakeTime: '05:30',
+        customWakeOverride: false,
+        bannerDismissed: false,
+        currentWeight: 91.0,
+        checks: {},
+        timer: {
+          mode: 'wk1_2',
+          day: 'Monday',
+          session: 'wakeup',
+          muted: false
+        }
+      };
+
+      function sanitizeState(parsed) {
+        const safe = parsed && typeof parsed === 'object' ? parsed : {};
+        return {
+          ...defaultState,
+          ...safe,
+          appName: 'ShiftFit 75',
+          theme: safe.theme === 'light' ? 'light' : 'dark',
+          activeNav: ['daily', 'timer', 'budget'].includes(safe.activeNav) ? safe.activeNav : 'daily',
+          selectedDay: DAYS_DATA[safe.selectedDay] ? safe.selectedDay : 'Monday',
+          shiftPreset: ['day', 'swing', 'night', 'custom'].includes(safe.shiftPreset) ? safe.shiftPreset : 'day',
+          shiftStartTime: typeof safe.shiftStartTime === 'string' && safe.shiftStartTime.includes(':') ? safe.shiftStartTime : '07:30',
+          shiftLengthHours: [8, 9, 10, 12].includes(Number(safe.shiftLengthHours)) ? Number(safe.shiftLengthHours) : 9,
+          walkBufferMins: [15, 30, 45].includes(Number(safe.walkBufferMins)) ? Number(safe.walkBufferMins) : 30,
+          wakeTime: typeof safe.wakeTime === 'string' && safe.wakeTime.includes(':') ? safe.wakeTime : '05:30',
+          customWakeOverride: !!safe.customWakeOverride,
+          bannerDismissed: !!safe.bannerDismissed,
+          currentWeight: Number.isFinite(parseFloat(safe.currentWeight)) ? parseFloat(safe.currentWeight) : 91.0,
+          checks: safe.checks && typeof safe.checks === 'object' ? { ...safe.checks } : {},
+          timer: {
+            ...defaultState.timer,
+            ...(safe.timer && typeof safe.timer === 'object' ? safe.timer : {})
+          }
+        };
+      }
+
+      function loadState() {
+        try {
+          const raw = safeStorage.getItem(STORAGE_KEY);
+          if (!raw) return JSON.parse(JSON.stringify(defaultState));
+          return sanitizeState(JSON.parse(raw));
+        } catch (err) {
+          return JSON.parse(JSON.stringify(defaultState));
+        }
+      }
+
+      let state = loadState();
+
+      function saveState(toastMsg) {
+        try {
+          safeStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+          if (toastMsg) showToast(toastMsg);
+        } catch (err) {
+          // Safe no-op
+        }
+      }
+
+      function exportProgressJson() {
+        const payload = {
+          exportedAt: new Date().toISOString(),
+          goal: { height: "5'6\"", startKg: 91, targetKg: 75, weeklyBudgetKES: 1500 },
+          data: state
+        };
+        triggerTextFileDownload('shiftfit-75-backup.json', JSON.stringify(payload, null, 2), 'application/json');
+        const statusEl = document.getElementById('backupStatusText');
+        if (statusEl) statusEl.textContent = `Last exported: ${new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}`;
+      }
+
+      function importProgressJson(file) {
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = function (evt) {
+          try {
+            const parsed = JSON.parse(String(evt.target && evt.target.result ? evt.target.result : ''));
+            const candidate = parsed && parsed.data && typeof parsed.data === 'object' ? parsed.data : parsed;
+            state = sanitizeState(candidate);
+            saveState('Backup restored!');
+            syncInputsFromState();
+            applyTheme();
+            switchNavTab(state.activeNav);
+            updateShiftCalculator();
+            renderAllChecklists();
+            updateHeaderStats();
+            resetTimer();
+            const statusEl = document.getElementById('backupStatusText');
+            if (statusEl) statusEl.textContent = `Restored from ${file.name}`;
+          } catch (err) {
+            showToast('Invalid JSON backup file');
+          }
+        };
+        reader.onerror = function () {
+          showToast('Unable to read backup file');
+        };
+        reader.readAsText(file);
+      }
+
+      // =====================================================================
+      // TOAST & MODALS
+      // =====================================================================
+      let toastTimer = null;
+      function showToast(message) {
+        try {
+          const toast = document.getElementById('toast');
+          const toastText = document.getElementById('toastText');
+          if (!toast || !toastText) return;
+          toastText.textContent = message;
+          toast.classList.remove('hidden');
+          requestAnimationFrame(() => {
+            toast.classList.remove('translate-y-2', 'opacity-0');
+          });
+          clearTimeout(toastTimer);
+          toastTimer = setTimeout(() => {
+            toast.classList.add('translate-y-2', 'opacity-0');
+            setTimeout(() => toast.classList.add('hidden'), 250);
+          }, 2200);
+        } catch (err) {
+          // Ignore
+        }
+      }
+
+      function openInstallModal() {
+        const modal = document.getElementById('installModal');
+        if (!modal) return;
+        updateInstallStatusUI();
+        modal.classList.remove('hidden');
+        modal.classList.add('flex');
+      }
+
+      function closeInstallModal() {
+        const modal = document.getElementById('installModal');
+        if (!modal) return;
+        modal.classList.add('hidden');
+        modal.classList.remove('flex');
+      }
+
+      function handleInstallClick() {
+        if (deferredInstallPrompt && typeof deferredInstallPrompt.prompt === 'function') {
+          deferredInstallPrompt.prompt();
+          deferredInstallPrompt.userChoice
+            .then(() => {
+              deferredInstallPrompt = null;
+              updateInstallStatusUI();
+            })
+            .catch(() => {
+              openInstallModal();
+            });
+        } else {
+          openInstallModal();
+        }
+      }
+
+      function initModalsAndBanner() {
+        try {
+          const resetModal = document.getElementById('confirmModal');
+          const resetBtn = document.getElementById('resetWeekBtn');
+          const cancelBtn = document.getElementById('modalCancelBtn');
+          const confirmBtn = document.getElementById('modalConfirmBtn');
+
+          if (resetBtn && resetModal) {
+            resetBtn.addEventListener('click', () => {
+              resetModal.classList.remove('hidden');
+              resetModal.classList.add('flex');
+            });
+          }
+          if (cancelBtn && resetModal) {
+            cancelBtn.addEventListener('click', () => {
+              resetModal.classList.add('hidden');
+              resetModal.classList.remove('flex');
+            });
+          }
+          if (confirmBtn && resetModal) {
+            confirmBtn.addEventListener('click', () => {
+              state.checks = {};
+              saveState('Weekly checklists reset');
+              renderAllChecklists();
+              updateHeaderStats();
+              resetModal.classList.add('hidden');
+              resetModal.classList.remove('flex');
+            });
+          }
+
+          const openInstallBtn = document.getElementById('openInstallGuideBtn');
+          const bannerInstallBtn = document.getElementById('bannerInstallActionBtn');
+          const closeInstallBtn = document.getElementById('closeInstallModalBtn');
+          const doneInstallBtn = document.getElementById('doneInstallModalBtn');
+          const dismissBannerBtn = document.getElementById('dismissBannerBtn');
+          const bannerEl = document.getElementById('installBanner');
+
+          if (bannerEl && state.bannerDismissed) {
+            bannerEl.classList.add('hidden');
+          }
+
+          if (openInstallBtn) openInstallBtn.addEventListener('click', handleInstallClick);
+          if (bannerInstallBtn) bannerInstallBtn.addEventListener('click', handleInstallClick);
+          if (closeInstallBtn) closeInstallBtn.addEventListener('click', closeInstallModal);
+          if (doneInstallBtn) doneInstallBtn.addEventListener('click', closeInstallModal);
+
+          if (dismissBannerBtn && bannerEl) {
+            dismissBannerBtn.addEventListener('click', () => {
+              state.bannerDismissed = true;
+              bannerEl.classList.add('hidden');
+              saveState();
+            });
+          }
+
+          const dlManifestBtn = document.getElementById('downloadManifestBtn');
+          const dlSwBtn = document.getElementById('downloadSwBtn');
+          if (dlManifestBtn) {
+            dlManifestBtn.addEventListener('click', () => {
+              const cleanManifest = {
+                name: 'ShiftFit 75',
+                short_name: 'ShiftFit 75',
+                start_url: './',
+                scope: './',
+                display: 'standalone',
+                background_color: '#f8fafc',
+                theme_color: '#1a73e8',
+                icons: [
+                  { src: './icon-192.png', sizes: '192x192', type: 'image/png', purpose: 'any maskable' },
+                  { src: './icon-512.png', sizes: '512x512', type: 'image/png', purpose: 'any maskable' }
+                ]
+              };
+              triggerTextFileDownload('manifest.json', JSON.stringify(cleanManifest, null, 2), 'application/manifest+json');
+            });
+          }
+          if (dlSwBtn) {
+            dlSwBtn.addEventListener('click', () => {
+              triggerTextFileDownload('sw.js', getServiceWorkerScriptSource(), 'application/javascript');
+            });
+          }
+
+          window.addEventListener('beforeinstallprompt', e => {
+            e.preventDefault();
+            deferredInstallPrompt = e;
+            updateInstallStatusUI();
+          });
+        } catch (err) {
+          // Ignore
+        }
+      }
+
+      // =====================================================================
+      // THEME & TAB NAVIGATION
+      // =====================================================================
+      function applyTheme() {
+        try {
+          const html = document.documentElement;
+          const icon = document.getElementById('themeIcon');
+          const label = document.getElementById('themeLabel');
+          if (state.theme === 'dark') {
+            html.classList.add('dark');
+            if (icon) icon.textContent = '☀️';
+            if (label) label.textContent = 'Light';
+          } else {
+            html.classList.remove('dark');
+            if (icon) icon.textContent = '🌙';
+            if (label) label.textContent = 'Dark';
+          }
+        } catch (err) {
+          // Ignore
+        }
+      }
+
+      function switchNavTab(tabName) {
+        try {
+          const validTabs = ['daily', 'timer', 'budget'];
+          const nextTab = validTabs.includes(tabName) ? tabName : 'daily';
+          state.activeNav = nextTab;
+          saveState();
+
+          document.querySelectorAll('.nav-tab-btn').forEach(btn => {
+            const active = btn.dataset.nav === nextTab;
+            if (active) {
+              btn.classList.add('bg-[#1a73e8]', 'text-white', 'shadow-sm');
+              btn.classList.remove('text-slate-600', 'dark:text-slate-300', 'hover:bg-slate-100', 'dark:hover:bg-slate-800');
+            } else {
+              btn.classList.remove('bg-[#1a73e8]', 'text-white', 'shadow-sm');
+              btn.classList.add('text-slate-600', 'dark:text-slate-300', 'hover:bg-slate-100', 'dark:hover:bg-slate-800');
+            }
+          });
+
+          validTabs.forEach(sec => {
+            const el = document.getElementById(`section-${sec}`);
+            if (el) {
+              if (sec === nextTab) el.classList.remove('hidden');
+              else el.classList.add('hidden');
+            }
+          });
+        } catch (err) {
+          // Ignore
+        }
+      }
+
+      // =====================================================================
+      // SHIFT TIME & 7-HOUR MEAL CALCULATOR
+      // =====================================================================
+      function parseTimeToMinutes(str) {
+        if (typeof str !== 'string' || !str.includes(':')) return 450;
+        const parts = str.split(':').map(Number);
+        const h = Number.isFinite(parts[0]) ? parts[0] : 7;
+        const m = Number.isFinite(parts[1]) ? parts[1] : 30;
+        return (((h * 60 + m) % 1440) + 1440) % 1440;
+      }
+
+      function formatMinutes(mins) {
+        const norm = (((Math.round(mins)) % 1440) + 1440) % 1440;
+        const h = Math.floor(norm / 60);
+        const m = norm % 60;
+        return `${String(h).padStart(2, '0')}:${String(m).padStart(2, '0')}`;
+      }
+
+      function computeScheduleMetrics() {
+        const shiftStart = parseTimeToMinutes(state.shiftStartTime);
+        const shiftLenMins = (Number(state.shiftLengthHours) || 9) * 60;
+        const walkMins = Number(state.walkBufferMins) || 30;
+
+        const wakeTime = state.customWakeOverride
+          ? parseTimeToMinutes(state.wakeTime)
+          : shiftStart - 120;
+
+        if (!state.customWakeOverride) {
+          state.wakeTime = formatMinutes(wakeTime);
+          const wakeInput = document.getElementById('wakeTimeInput');
+          if (wakeInput && wakeInput.value !== state.wakeTime) {
+            wakeInput.value = state.wakeTime;
+          }
+        }
+
+        const wakeWorkout = state.customWakeOverride ? wakeTime + 15 : shiftStart - 15;
+        const meal1 = state.customWakeOverride ? wakeTime + 60 : shiftStart - 45;
+        const meal2 = meal1 + 7 * 60;
+        const shiftEnd = shiftStart + shiftLenMins;
+        const arriveHome = shiftEnd + walkMins;
+        const sleepWorkout = arriveHome + 15;
+        const targetSleep = arriveHome + 75;
+        const caffeineCutoff = targetSleep - 7 * 60;
+
+        let sleepGapMins = targetSleep - meal2;
+        if (sleepGapMins < 0) sleepGapMins += 1440;
+
+        const isLightRecovery = sleepGapMins <= 150 || sleepGapMins > 1200;
+
+        return {
+          shiftStart,
+          shiftEnd,
+          walkMins,
+          arriveHome,
+          wakeTime,
+          wakeWorkout,
+          meal1,
+          meal2,
+          caffeineCutoff,
+          sleepWorkout,
+          targetSleep,
+          sleepGapMins,
+          isLightRecovery
+        };
+      }
+
+      function updateShiftCalculator() {
+        try {
+          const m = computeScheduleMetrics();
+
+          const setText = (id, val) => {
+            const el = document.getElementById(id);
+            if (el) el.textContent = val;
+          };
+
+          setText('calcWakeWorkout', formatMinutes(m.wakeWorkout));
+          setText('calcWakeTimeLabel', `Wake ${formatMinutes(m.wakeTime)}`);
+          setText('calcMeal1', formatMinutes(m.meal1));
+          setText('calcMeal2', formatMinutes(m.meal2));
+          setText('calcCaffeine', formatMinutes(m.caffeineCutoff));
+          setText('calcArriveHome', formatMinutes(m.arriveHome));
+          setText('calcShiftEndLabel', `End ${formatMinutes(m.shiftEnd)}`);
+          setText('calcSleepWorkout', formatMinutes(m.sleepWorkout));
+          setText('calcTargetSleepLabel', `Sleep ${formatMinutes(m.targetSleep)}`);
+
+          const hrs = Math.floor(m.sleepGapMins / 60);
+          const mins = m.sleepGapMins % 60;
+          const gapLabel = m.sleepGapMins > 1200 ? 'Near/after sleep' : `${hrs}h ${mins}m before sleep`;
+
+          const banner = document.getElementById('meal2ModeBanner');
+          const icon = document.getElementById('meal2ModeIcon');
+          const title = document.getElementById('meal2ModeTitle');
+          const badge = document.getElementById('meal2SleepGapBadge');
+          const desc = document.getElementById('meal2ModeDesc');
+
+          if (m.isLightRecovery) {
+            setText('calcMeal2Tag', 'Light Recovery');
+            setText('calcMeal2Note', 'Within 2.5h of sleep: low/no starch + protein & greens');
+            if (banner) banner.className = 'mb-4 rounded-xl border border-indigo-500/30 bg-indigo-500/10 text-indigo-900 dark:text-indigo-200 p-3.5 flex items-start gap-3 transition-colors';
+            if (icon) icon.textContent = '🌙';
+            if (title) title.textContent = 'Light Recovery (Low/No Starch)';
+            if (badge) badge.textContent = gapLabel;
+            if (desc) desc.textContent = 'Meal 2 (+7h after Meal 1) lands within 2.5 hours of target sleep. Keep starch low or skip it and focus on kamande/soya/mala + greens so sleep stays undisturbed.';
+          } else {
+            setText('calcMeal2Tag', 'Full Fuel');
+            setText('calcMeal2Note', 'Awake longer: full starch + protein & greens');
+            if (banner) banner.className = 'mb-4 rounded-xl border border-emerald-500/30 bg-emerald-500/10 text-emerald-900 dark:text-emerald-200 p-3.5 flex items-start gap-3 transition-colors';
+            if (icon) icon.textContent = '⚡';
+            if (title) title.textContent = 'Full Fuel';
+            if (badge) badge.textContent = gapLabel;
+            if (desc) desc.textContent = 'Meal 2 (+7h after Meal 1) leaves plenty of awake time before sleep. Include full starch alongside protein and greens to fuel your shift and walk home.';
+          }
+
+          document.querySelectorAll('.shift-preset-btn').forEach(btn => {
+            const active = btn.dataset.preset === state.shiftPreset;
+            if (active) {
+              btn.classList.add('border-[#1a73e8]', 'bg-[#1a73e8]/10', 'text-[#1a73e8]', 'dark:text-blue-300');
+            } else {
+              btn.classList.remove('border-[#1a73e8]', 'bg-[#1a73e8]/10', 'text-[#1a73e8]', 'dark:text-blue-300');
+            }
+          });
+
+          renderDayCards();
+        } catch (err) {
+          // Ignore
+        }
+      }
+
+      // =====================================================================
+      // 7-DAY CHECKLISTS
+      // =====================================================================
+      function renderDayTabs() {
+        try {
+          const container = document.getElementById('dayTabsContainer');
+          if (!container) return;
+          container.innerHTML = '';
+
+          Object.keys(DAYS_DATA).forEach(day => {
+            const info = DAYS_DATA[day];
+            const selected = state.selectedDay === day;
+            const done = ['wakeup', 'meal1', 'meal2', 'presleep'].filter(k => !!state.checks[`${day}_${k}`]).length;
+
+            const btn = document.createElement('button');
+            btn.type = 'button';
+            btn.className = `flex flex-col items-center justify-center rounded-xl py-2.5 px-1 border text-center transition ${
+              selected
+                ? 'border-[#1a73e8] bg-[#1a73e8] text-white shadow-sm'
+                : 'border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-800/60 hover:border-slate-300 dark:hover:border-slate-700'
+            }`;
+            btn.innerHTML = `
+              <span class="text-xs sm:text-sm font-extrabold">${info.short}</span>
+              <span class="mt-1 text-[10px] font-semibold ${
+                selected ? 'text-blue-100' : done === 4 ? 'text-emerald-600 dark:text-emerald-400' : 'text-slate-500 dark:text-slate-400'
+              }">${done}/4</span>
+            `;
+
+            btn.addEventListener('click', () => {
+              state.selectedDay = day;
+              saveState();
+              renderDayTabs();
+              renderDayCards();
+            });
+
+            container.appendChild(btn);
+          });
+        } catch (err) {
+          // Ignore
+        }
+      }
+
+      function renderDayCards() {
+        try {
+          const day = DAYS_DATA[state.selectedDay] ? state.selectedDay : 'Monday';
+          const data = DAYS_DATA[day];
+          const container = document.getElementById('dayCardsContainer');
+          if (!container || !data) return;
+
+          const metrics = computeScheduleMetrics();
+
+          const cards = [
+            {
+              key: `${day}_wakeup`,
+              type: 'workout',
+              session: 'wakeup',
+              badge: `☀️ Wake-Up Workout (${formatMinutes(metrics.wakeWorkout)})`,
+              badgeColor: 'text-amber-600 dark:text-amber-400 bg-amber-500/10',
+              title: data.wakeupNote || '5-Station Activation (40s Work / 20s Rest × 3)',
+              items: data.wakeupWorkout
+            },
+            {
+              key: `${day}_meal1`,
+              type: 'meal',
+              badge: `🍲 Meal 1 — Fuel Anchor (${formatMinutes(metrics.meal1)})`,
+              badgeColor: 'text-[#1a73e8] dark:text-blue-400 bg-[#1a73e8]/10',
+              title: 'Full Starch + Protein + Greens',
+              body: data.meal1
+            },
+            {
+              key: `${day}_meal2`,
+              type: 'meal',
+              badge: `🥗 Meal 2 — +7h Later (${formatMinutes(metrics.meal2)})`,
+              badgeColor: 'text-indigo-600 dark:text-indigo-400 bg-indigo-500/10',
+              title: metrics.isLightRecovery ? 'Light Recovery (Low/No Starch)' : 'Full Fuel',
+              body: data.meal2,
+              hint: metrics.isLightRecovery
+                ? 'Within 2.5h of sleep: keep starch low/zero and lean on protein + greens.'
+                : 'Awake longer: include full starch portion with protein + greens.'
+            },
+            {
+              key: `${day}_presleep`,
+              type: 'workout',
+              session: 'presleep',
+              badge: `🌙 Pre-Sleep Workout (${formatMinutes(metrics.sleepWorkout)})`,
+              badgeColor: 'text-purple-600 dark:text-purple-400 bg-purple-500/10',
+              title: data.presleepNote || 'Posterior-Chain & Core Toning Post-Walk',
+              items: data.presleepWorkout
+            }
+          ];
+
+          let completedToday = 0;
+          container.innerHTML = '';
+
+          cards.forEach(card => {
+            const checked = !!state.checks[card.key];
+            if (checked) completedToday++;
+
+            const el = document.createElement('div');
+            el.className = `rounded-2xl border p-4 sm:p-5 transition-all ${
+              checked
+                ? 'border-emerald-500/50 bg-emerald-500/5 dark:bg-emerald-500/10'
+                : 'border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-800/40'
+            }`;
+
+            const bodyHtml = Array.isArray(card.items)
+              ? `<ul class="mt-3 space-y-1.5 text-xs sm:text-sm text-slate-700 dark:text-slate-300">
+                  ${card.items
+                    .map(
+                      (ex, i) => `
+                    <li class="flex items-center gap-2">
+                      <span class="inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-slate-200 dark:bg-slate-700 text-[11px] font-bold">${i + 1}</span>
+                      <span class="${checked ? 'line-through opacity-70' : ''}">${ex}</span>
+                    </li>`
+                    )
+                    .join('')}
+                </ul>`
+              : `<p class="mt-3 text-sm leading-relaxed text-slate-700 dark:text-slate-200 ${checked ? 'line-through opacity-70' : ''}">${card.body}</p>`;
+
+            const hintHtml = card.hint
+              ? `<div class="mt-2.5 inline-block rounded-lg px-2.5 py-1 text-[11px] font-semibold ${
+                  metrics.isLightRecovery
+                    ? 'bg-indigo-500/15 text-indigo-700 dark:text-indigo-300'
+                    : 'bg-emerald-500/15 text-emerald-700 dark:text-emerald-300'
+                }">${card.hint}</div>`
+              : '';
+
+            const timerBtnHtml =
+              card.type === 'workout'
+                ? `<button type="button" data-load-day="${day}" data-load-session="${card.session}" class="load-timer-btn mt-4 inline-flex items-center gap-1.5 rounded-xl bg-slate-900 dark:bg-slate-700 hover:bg-[#1a73e8] dark:hover:bg-[#1a73e8] text-white px-3.5 py-2 text-xs font-bold transition">
+                    <span>⏱️ Open in Timer</span>
+                  </button>`
+                : '';
+
+            el.innerHTML = `
+              <div class="flex items-start justify-between gap-3">
+                <div>
+                  <span class="inline-block rounded-full px-2.5 py-0.5 text-[11px] font-bold ${card.badgeColor}">${card.badge}</span>
+                  <h3 class="text-base font-bold mt-1.5 ${checked ? 'line-through opacity-75' : ''}">${card.title}</h3>
+                </div>
+                <label class="inline-flex items-center cursor-pointer select-none p-1">
+                  <input type="checkbox" data-check-key="${card.key}" ${checked ? 'checked' : ''} class="day-cb h-6 w-6 rounded-lg accent-[#1a73e8] cursor-pointer" />
+                </label>
+              </div>
+              ${bodyHtml}
+              ${hintHtml}
+              ${timerBtnHtml}
+            `;
+
+            container.appendChild(el);
+          });
+
+          const pill = document.getElementById('dayCompletionPill');
+          if (pill) pill.textContent = `${completedToday} / 4 Completed Today`;
+
+          container.querySelectorAll('.day-cb').forEach(cb => {
+            cb.addEventListener('change', e => {
+              const key = e.target.dataset.checkKey;
+              state.checks[key] = !!e.target.checked;
+              saveState(e.target.checked ? 'Checked off!' : 'Unchecked');
+              renderDayTabs();
+              renderDayCards();
+              updateHeaderStats();
+            });
+          });
+
+          container.querySelectorAll('.load-timer-btn').forEach(btn => {
+            btn.addEventListener('click', e => {
+              const d = e.currentTarget.dataset.loadDay;
+              const s = e.currentTarget.dataset.loadSession;
+              loadWorkoutIntoTimer(d, s);
+              switchNavTab('timer');
+              showToast(`Timer ready: ${d} ${s === 'wakeup' ? 'Wake-Up' : 'Pre-Sleep'}`);
+            });
+          });
+        } catch (err) {
+          // Ignore
+        }
+      }
+
+      // =====================================================================
+      // SHOPPING & PREP CHECKLISTS + HEADER STATS
+      // =====================================================================
+      function renderShoppingAndPrep() {
+        try {
+          const shopEl = document.getElementById('shoppingListContainer');
+          if (shopEl) {
+            shopEl.innerHTML = '';
+            SHOPPING_ITEMS.forEach(item => {
+              const checked = !!state.checks[item.id];
+              const row = document.createElement('label');
+              row.className = `flex items-center justify-between gap-3 rounded-xl border p-3 cursor-pointer select-none transition ${
+                checked
+                  ? 'border-emerald-500/40 bg-emerald-500/5 dark:bg-emerald-500/10'
+                  : 'border-slate-200 dark:border-slate-800 bg-slate-50/60 dark:bg-slate-800/40'
+              }`;
+              row.innerHTML = `
+                <div class="flex items-center gap-3">
+                  <input type="checkbox" data-check-key="${item.id}" ${checked ? 'checked' : ''} class="extra-cb h-5 w-5 rounded accent-[#1a73e8] cursor-pointer" />
+                  <div>
+                    <div class="text-sm font-semibold ${checked ? 'line-through opacity-65' : ''}">${item.name}</div>
+                    <div class="text-xs text-slate-500 dark:text-slate-400">${item.qty}</div>
+                  </div>
+                </div>
+                <span class="text-xs font-bold px-2.5 py-1 rounded-lg bg-slate-200/80 dark:bg-slate-800 text-slate-700 dark:text-slate-300 shrink-0">KES ${item.cost}</span>
+              `;
+              shopEl.appendChild(row);
+            });
+          }
+
+          const prepEl = document.getElementById('prepListContainer');
+          if (prepEl) {
+            prepEl.innerHTML = '';
+            PREP_ITEMS.forEach(item => {
+              const checked = !!state.checks[item.id];
+              const row = document.createElement('label');
+              row.className = `flex items-start gap-3 rounded-xl border p-3.5 cursor-pointer select-none transition ${
+                checked
+                  ? 'border-emerald-500/40 bg-emerald-500/5 dark:bg-emerald-500/10'
+                  : 'border-slate-200 dark:border-slate-800 bg-slate-50/60 dark:bg-slate-800/40'
+              }`;
+              row.innerHTML = `
+                <input type="checkbox" data-check-key="${item.id}" ${checked ? 'checked' : ''} class="extra-cb mt-0.5 h-5 w-5 rounded accent-[#1a73e8] cursor-pointer shrink-0" />
+                <div>
+                  <div class="text-sm font-bold ${checked ? 'line-through opacity-65' : ''}">${item.title}</div>
+                  <p class="text-xs text-slate-600 dark:text-slate-400 mt-0.5">${item.desc}</p>
+                </div>
+              `;
+              prepEl.appendChild(row);
+            });
+          }
+
+          document.querySelectorAll('.extra-cb').forEach(cb => {
+            cb.addEventListener('change', e => {
+              const key = e.target.dataset.checkKey;
+              state.checks[key] = !!e.target.checked;
+              saveState();
+              renderShoppingAndPrep();
+              updateHeaderStats();
+            });
+          });
+        } catch (err) {
+          // Ignore
+        }
+      }
+
+      function updateHeaderStats() {
+        try {
+          const parsedWeight = parseFloat(state.currentWeight);
+          const current = Number.isFinite(parsedWeight) ? parsedWeight : 91.0;
+          const start = 91.0;
+          const goal = 75.0;
+          const lost = Math.max(0, start - current);
+          const remaining = Math.max(0, current - goal);
+          const pct = Math.min(100, Math.max(0, ((start - current) / (start - goal)) * 100));
+
+          const lostBadge = document.getElementById('weightLostBadge');
+          const remText = document.getElementById('weightRemainingText');
+          const wBar = document.getElementById('weightProgressBar');
+          if (lostBadge) lostBadge.textContent = `${lost.toFixed(1)} kg lost`;
+          if (remText) remText.textContent = `${remaining.toFixed(1)} kg to go`;
+          if (wBar) wBar.style.width = `${pct.toFixed(1)}%`;
+
+          const days = Object.keys(DAYS_DATA);
+          const tasks = ['wakeup', 'meal1', 'meal2', 'presleep'];
+          let doneCount = 0;
+          days.forEach(d => {
+            tasks.forEach(t => {
+              if (state.checks[`${d}_${t}`]) doneCount++;
+            });
+          });
+          const weeklyPct = Math.round((doneCount / 28) * 100);
+          const wPctEl = document.getElementById('weeklyCompletionPct');
+          const pBar = document.getElementById('weeklyProgressBar');
+          const pCount = document.getElementById('weeklyCompletionCount');
+          if (wPctEl) wPctEl.textContent = `${weeklyPct}%`;
+          if (pBar) pBar.style.width = `${weeklyPct}%`;
+          if (pCount) pCount.textContent = `${doneCount} of 28 daily blocks done`;
+
+          const shopDone = SHOPPING_ITEMS.filter(i => !!state.checks[i.id]).length;
+          const shopSum = document.getElementById('shoppingCheckedSummary');
+          if (shopSum) shopSum.textContent = `${shopDone} / ${SHOPPING_ITEMS.length} items`;
+        } catch (err) {
+          // Ignore
+        }
+      }
+
+      function renderAllChecklists() {
+        renderDayTabs();
+        renderDayCards();
+        renderShoppingAndPrep();
+      }
+
+      // =====================================================================
+      // INTERVAL TIMER + SYNTHESIZED WEB AUDIO 3-2-1 TONES
+      // =====================================================================
+      let audioCtx = null;
+
+      function playCueTone(freq, duration) {
+        if (state.timer.muted) return;
+        try {
+          const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+          if (!AudioContextClass) return;
+          if (!audioCtx) {
+            audioCtx = new AudioContextClass();
+          }
+          if (audioCtx.state === 'suspended' && typeof audioCtx.resume === 'function') {
+            audioCtx.resume().catch(() => {});
+          }
+          const osc = audioCtx.createOscillator();
+          const gain = audioCtx.createGain();
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(freq || 700, audioCtx.currentTime);
+          gain.gain.setValueAtTime(0.14, audioCtx.currentTime);
+          gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + (duration || 0.14));
+          osc.connect(gain);
+          gain.connect(audioCtx.destination);
+          osc.start();
+          osc.stop(audioCtx.currentTime + (duration || 0.14));
+        } catch (err) {
+          // Safe fallback
+        }
+      }
+
+      const timerState = {
+        running: false,
+        intervalId: null,
+        phase: 'WORK',
+        round: 1,
+        index: 0,
+        secondsLeft: 40,
+        phaseTotal: 40
+      };
+
+      function getModeConfig() {
+        return TIMER_MODES[state.timer.mode] || TIMER_MODES.wk1_2;
+      }
+
+      function getExerciseList() {
+        const dayObj = DAYS_DATA[state.timer.day] || DAYS_DATA.Monday;
+        return state.timer.session === 'presleep' ? dayObj.presleepWorkout : dayObj.wakeupWorkout;
+      }
+
+      function resetTimer() {
+        try {
+          pauseTimer();
+          const cfg = getModeConfig();
+          timerState.phase = 'WORK';
+          timerState.round = 1;
+          timerState.index = 0;
+          timerState.secondsLeft = cfg.work;
+          timerState.phaseTotal = cfg.work;
+          updateTimerDisplay();
+        } catch (err) {
+          // Ignore
+        }
+      }
+
+      function loadWorkoutIntoTimer(day, session) {
+        try {
+          state.timer.day = DAYS_DATA[day] ? day : 'Monday';
+          state.timer.session = session === 'presleep' ? 'presleep' : 'wakeup';
+          const daySel = document.getElementById('timerDaySelect');
+          const sesSel = document.getElementById('timerSessionSelect');
+          if (daySel) daySel.value = state.timer.day;
+          if (sesSel) sesSel.value = state.timer.session;
+          saveState();
+          resetTimer();
+        } catch (err) {
+          // Ignore
+        }
+      }
+
+      function pauseTimer() {
+        timerState.running = false;
+        if (timerState.intervalId !== null) {
+          clearInterval(timerState.intervalId);
+          timerState.intervalId = null;
+        }
+        updateTimerDisplay();
+      }
+
+      function stepForward() {
+        const cfg = getModeConfig();
+        const list = getExerciseList();
+
+        if (timerState.phase === 'WORK') {
+          const lastEx = timerState.index >= list.length - 1;
+          const lastRnd = timerState.round >= cfg.rounds;
+          if (lastEx && lastRnd) {
+            pauseTimer();
+            timerState.phase = 'DONE';
+            timerState.secondsLeft = 0;
+            playCueTone(980, 0.25);
+            updateTimerDisplay();
+            return;
+          }
+          timerState.phase = 'REST';
+          timerState.secondsLeft = cfg.rest;
+          timerState.phaseTotal = cfg.rest;
+          playCueTone(440, 0.2);
+        } else if (timerState.phase === 'REST') {
+          if (timerState.index < list.length - 1) {
+            timerState.index++;
+          } else {
+            timerState.index = 0;
+            timerState.round++;
+          }
+          timerState.phase = 'WORK';
+          timerState.secondsLeft = cfg.work;
+          timerState.phaseTotal = cfg.work;
+          playCueTone(880, 0.2);
+        }
+        updateTimerDisplay();
+      }
+
+      function startTimer() {
+        try {
+          if (timerState.phase === 'DONE') {
+            resetTimer();
+          }
+          if (timerState.running) return;
+          timerState.running = true;
+          playCueTone(880, 0.14);
+          updateTimerDisplay();
+
+          timerState.intervalId = setInterval(() => {
+            try {
+              if (timerState.secondsLeft > 1) {
+                timerState.secondsLeft--;
+                if (timerState.secondsLeft <= 3) {
+                  playCueTone(620, 0.09);
+                }
+                updateTimerDisplay();
+              } else {
+                stepForward();
+              }
+            } catch (err) {
+              pauseTimer();
+            }
+          }, 1000);
+        } catch (err) {
+          // Ignore
+        }
+      }
+
+      function updateTimerDisplay() {
+        try {
+          const cfg = getModeConfig();
+          const list = getExerciseList();
+          const currentName = list[timerState.index] || 'Exercise';
+
+          let nextLabel = 'Finish strong!';
+          if (timerState.phase === 'DONE') {
+            nextLabel = 'Session finished! Tap "Mark Completed" on the right.';
+          } else if (timerState.phase === 'REST') {
+            const nextIdx = timerState.index < list.length - 1 ? timerState.index + 1 : 0;
+            nextLabel = `Up Next: ${list[nextIdx]}`;
+          } else if (timerState.index < list.length - 1) {
+            nextLabel = `Next: ${list[timerState.index + 1]} (${cfg.rest}s rest)`;
+          } else if (timerState.round < cfg.rounds) {
+            nextLabel = `Next: Round ${timerState.round + 1} — ${list[0]}`;
+          }
+
+          const card = document.getElementById('timerDisplayCard');
+          const badge = document.getElementById('timerPhaseBadge');
+          const ring = document.getElementById('timerProgressRing');
+
+          if (timerState.phase === 'WORK') {
+            if (badge) {
+              badge.textContent = 'WORK';
+              badge.className = 'rounded-full px-3.5 py-1 text-xs font-extrabold uppercase tracking-widest bg-[#1a73e8] text-white';
+            }
+            if (card) card.className = 'lg:col-span-7 rounded-2xl border-2 border-[#1a73e8]/40 bg-slate-50 dark:bg-slate-950 p-6 flex flex-col items-center text-center transition-colors duration-300';
+            if (ring) ring.className = 'text-[#1a73e8] transition-all duration-300';
+          } else if (timerState.phase === 'REST') {
+            if (badge) {
+              badge.textContent = 'REST';
+              badge.className = 'rounded-full px-3.5 py-1 text-xs font-extrabold uppercase tracking-widest bg-amber-500 text-slate-950';
+            }
+            if (card) card.className = 'lg:col-span-7 rounded-2xl border-2 border-amber-500/40 bg-slate-50 dark:bg-slate-950 p-6 flex flex-col items-center text-center transition-colors duration-300';
+            if (ring) ring.className = 'text-amber-500 transition-all duration-300';
+          } else {
+            if (badge) {
+              badge.textContent = 'DONE';
+              badge.className = 'rounded-full px-3.5 py-1 text-xs font-extrabold uppercase tracking-widest bg-emerald-500 text-white';
+            }
+            if (card) card.className = 'lg:col-span-7 rounded-2xl border-2 border-emerald-500/40 bg-slate-50 dark:bg-slate-950 p-6 flex flex-col items-center text-center transition-colors duration-300';
+            if (ring) ring.className = 'text-emerald-500 transition-all duration-300';
+          }
+
+          const rBadge = document.getElementById('timerRoundBadge');
+          const secDisp = document.getElementById('timerSecondsDisplay');
+          const stepCnt = document.getElementById('timerStepCounter');
+          const curEx = document.getElementById('timerCurrentExercise');
+          const nxtEx = document.getElementById('timerNextExercise');
+          const totalEst = document.getElementById('timerTotalEst');
+          const startBtn = document.getElementById('timerStartPauseBtn');
+
+          if (rBadge) rBadge.textContent = `Round ${timerState.round} / ${cfg.rounds}`;
+          const m = Math.floor(timerState.secondsLeft / 60);
+          const s = timerState.secondsLeft % 60;
+          if (secDisp) secDisp.textContent = `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+          if (stepCnt) stepCnt.textContent = timerState.phase === 'DONE' ? 'Complete' : `Station ${timerState.index + 1} of ${list.length}`;
+          if (curEx) curEx.textContent = timerState.phase === 'DONE' ? 'Workout Complete! 🎉' : timerState.phase === 'REST' ? 'Rest & Breathe' : currentName;
+          if (nxtEx) nxtEx.textContent = nextLabel;
+
+          if (ring) {
+            const circ = 603.19;
+            const frac = timerState.phase === 'DONE' ? 1 : timerState.secondsLeft / Math.max(1, timerState.phaseTotal);
+            ring.style.strokeDashoffset = circ * (1 - frac);
+          }
+
+          if (startBtn) {
+            if (timerState.running) {
+              startBtn.textContent = '⏸ Pause';
+              startBtn.className = 'flex-1 sm:flex-none min-w-[130px] rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 px-5 py-3 text-sm font-bold shadow-md transition';
+            } else {
+              startBtn.textContent = timerState.phase === 'DONE' ? '↻ Restart' : '▶ Start';
+              startBtn.className = 'flex-1 sm:flex-none min-w-[130px] rounded-xl bg-[#1a73e8] hover:bg-blue-600 text-white px-5 py-3 text-sm font-bold shadow-md transition';
+            }
+          }
+
+          const approxMin = Math.max(1, Math.round(((cfg.work + cfg.rest) * list.length * cfg.rounds) / 60));
+          if (totalEst) totalEst.textContent = `~${approxMin} min total`;
+
+          const queueEl = document.getElementById('timerQueueList');
+          if (queueEl) {
+            queueEl.innerHTML = list
+              .map((ex, idx) => {
+                const isCur = idx === timerState.index && timerState.phase !== 'DONE';
+                const isDone = idx < timerState.index || timerState.phase === 'DONE';
+                return `
+                  <li class="flex items-center justify-between gap-2 rounded-xl px-3 py-2 text-xs sm:text-sm border ${
+                    isCur
+                      ? 'border-[#1a73e8] bg-[#1a73e8]/15 font-bold text-slate-900 dark:text-white'
+                      : isDone
+                      ? 'border-transparent bg-slate-200/50 dark:bg-slate-800/40 text-slate-400 line-through'
+                      : 'border-slate-200/70 dark:border-slate-700/50 bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300'
+                  }">
+                    <span class="truncate">${idx + 1}. ${ex}</span>
+                    <span class="text-[11px] font-semibold shrink-0">${cfg.work}s / ${cfg.rest}s</span>
+                  </li>
+                `;
+              })
+              .join('');
+          }
+
+          const muteIcon = document.getElementById('muteIcon');
+          const muteLabel = document.getElementById('muteLabel');
+          if (muteIcon) muteIcon.textContent = state.timer.muted ? '🔇' : '🔊';
+          if (muteLabel) muteLabel.textContent = state.timer.muted ? 'Muted' : 'Sound On';
+        } catch (err) {
+          // Ignore
+        }
+      }
+
+      // =====================================================================
+      // INITIALIZATION & EVENT BINDINGS
+      // =====================================================================
+      function syncInputsFromState() {
+        const weightInput = document.getElementById('currentWeightInput');
+        const shiftStartInput = document.getElementById('shiftStartInput');
+        const shiftLengthSelect = document.getElementById('shiftLengthSelect');
+        const walkBufferSelect = document.getElementById('walkBufferSelect');
+        const wakeTimeInput = document.getElementById('wakeTimeInput');
+        const modeSel = document.getElementById('timerModeSelect');
+        const daySel = document.getElementById('timerDaySelect');
+        const sesSel = document.getElementById('timerSessionSelect');
+
+        if (weightInput) weightInput.value = Number(state.currentWeight || 91.0).toFixed(1);
+        if (shiftStartInput) shiftStartInput.value = state.shiftStartTime;
+        if (shiftLengthSelect) shiftLengthSelect.value = String(state.shiftLengthHours || 9);
+        if (walkBufferSelect) walkBufferSelect.value = String(state.walkBufferMins || 30);
+        if (wakeTimeInput) wakeTimeInput.value = state.wakeTime;
+        if (modeSel) modeSel.value = state.timer.mode;
+        if (daySel) daySel.value = state.timer.day;
+        if (sesSel) sesSel.value = state.timer.session;
+      }
+
+      function initApp() {
+        try {
+          injectInlinePwaManifest();
+          registerInlineServiceWorker();
+          applyTheme();
+          switchNavTab(state.activeNav);
+          initModalsAndBanner();
+          syncInputsFromState();
+
+          const themeBtn = document.getElementById('themeToggleBtn');
+          if (themeBtn) {
+            themeBtn.addEventListener('click', () => {
+              state.theme = state.theme === 'dark' ? 'light' : 'dark';
+              applyTheme();
+              saveState();
+            });
+          }
+
+          document.querySelectorAll('.nav-tab-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+              switchNavTab(btn.dataset.nav);
+            });
+          });
+
+          const weightInput = document.getElementById('currentWeightInput');
+          if (weightInput) {
+            weightInput.addEventListener('input', e => {
+              const val = parseFloat(e.target.value);
+              if (Number.isFinite(val) && val > 0) {
+                state.currentWeight = val;
+                saveState();
+                updateHeaderStats();
+              }
+            });
+          }
+
+          const shiftStartInput = document.getElementById('shiftStartInput');
+          const shiftLengthSelect = document.getElementById('shiftLengthSelect');
+          const walkBufferSelect = document.getElementById('walkBufferSelect');
+          const wakeTimeInput = document.getElementById('wakeTimeInput');
+          const autoSyncWakeBtn = document.getElementById('autoSyncWakeBtn');
+
+          if (shiftStartInput) {
+            shiftStartInput.addEventListener('change', e => {
+              if (e.target.value) {
+                state.shiftStartTime = e.target.value;
+                state.shiftPreset = 'custom';
+                state.customWakeOverride = false;
+                saveState('Schedule updated');
+                updateShiftCalculator();
+              }
+            });
+          }
+
+          if (shiftLengthSelect) {
+            shiftLengthSelect.addEventListener('change', e => {
+              state.shiftLengthHours = Number(e.target.value) || 9;
+              saveState();
+              updateShiftCalculator();
+            });
+          }
+
+          if (walkBufferSelect) {
+            walkBufferSelect.addEventListener('change', e => {
+              state.walkBufferMins = Number(e.target.value) || 30;
+              saveState();
+              updateShiftCalculator();
+            });
+          }
+
+          if (wakeTimeInput) {
+            wakeTimeInput.addEventListener('change', e => {
+              if (e.target.value) {
+                state.wakeTime = e.target.value;
+                state.customWakeOverride = true;
+                state.shiftPreset = 'custom';
+                saveState();
+                updateShiftCalculator();
+              }
+            });
+          }
+
+          if (autoSyncWakeBtn) {
+            autoSyncWakeBtn.addEventListener('click', () => {
+              state.customWakeOverride = false;
+              saveState('Wake time auto-synced to shift start');
+              updateShiftCalculator();
+            });
+          }
+
+          document.querySelectorAll('.shift-preset-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+              const preset = btn.dataset.preset;
+              state.shiftPreset = preset;
+              state.customWakeOverride = false;
+              if (preset === 'day') {
+                state.shiftStartTime = '07:30';
+                state.shiftLengthHours = 9;
+              } else if (preset === 'swing') {
+                state.shiftStartTime = '13:00';
+                state.shiftLengthHours = 9;
+              } else if (preset === 'night') {
+                state.shiftStartTime = '18:30';
+                state.shiftLengthHours = 8;
+              } else if (preset === 'custom' && shiftStartInput) {
+                shiftStartInput.focus();
+              }
+              if (shiftStartInput) shiftStartInput.value = state.shiftStartTime;
+              if (shiftLengthSelect) shiftLengthSelect.value = String(state.shiftLengthHours);
+              saveState('Shift preset applied');
+              updateShiftCalculator();
+            });
+          });
+
+          const modeSel = document.getElementById('timerModeSelect');
+          const daySel = document.getElementById('timerDaySelect');
+          const sesSel = document.getElementById('timerSessionSelect');
+
+          if (modeSel) {
+            modeSel.addEventListener('change', e => {
+              state.timer.mode = e.target.value;
+              saveState();
+              resetTimer();
+            });
+          }
+
+          if (daySel) {
+            daySel.addEventListener('change', e => {
+              state.timer.day = e.target.value;
+              saveState();
+              resetTimer();
+            });
+          }
+
+          if (sesSel) {
+            sesSel.addEventListener('change', e => {
+              state.timer.session = e.target.value;
+              saveState();
+              resetTimer();
+            });
+          }
+
+          const startPauseBtn = document.getElementById('timerStartPauseBtn');
+          if (startPauseBtn) {
+            startPauseBtn.addEventListener('click', () => {
+              if (timerState.running) pauseTimer();
+              else startTimer();
+            });
+          }
+
+          const skipBtn = document.getElementById('timerSkipBtn');
+          if (skipBtn) {
+            skipBtn.addEventListener('click', () => {
+              if (timerState.phase === 'DONE') resetTimer();
+              else stepForward();
+            });
+          }
+
+          const tResetBtn = document.getElementById('timerResetBtn');
+          if (tResetBtn) {
+            tResetBtn.addEventListener('click', resetTimer);
+          }
+
+          const muteBtn = document.getElementById('muteToggleBtn');
+          if (muteBtn) {
+            muteBtn.addEventListener('click', () => {
+              state.timer.muted = !state.timer.muted;
+              saveState();
+              updateTimerDisplay();
+            });
+          }
+
+          const markDoneBtn = document.getElementById('markSessionDoneBtn');
+          if (markDoneBtn) {
+            markDoneBtn.addEventListener('click', () => {
+              const key = `${state.timer.day}_${state.timer.session}`;
+              state.checks[key] = true;
+              state.selectedDay = state.timer.day;
+              saveState(`Marked ${state.timer.day} workout complete!`);
+              renderAllChecklists();
+              updateHeaderStats();
+            });
+          }
+
+          const exportBtn = document.getElementById('exportJsonBtn');
+          const importInput = document.getElementById('importJsonInput');
+          if (exportBtn) {
+            exportBtn.addEventListener('click', exportProgressJson);
+          }
+          if (importInput) {
+            importInput.addEventListener('change', e => {
+              const file = e.target && e.target.files ? e.target.files[0] : null;
+              importProgressJson(file);
+              e.target.value = '';
+            });
+          }
+
+          resetTimer();
+          updateShiftCalculator();
+          renderAllChecklists();
+          updateHeaderStats();
+        } catch (err) {
+          // Safe fallback
+        }
+      }
+
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', initApp);
+      } else {
+        initApp();
+      }
+    })();
+  </script>
+</body>
+</html>
