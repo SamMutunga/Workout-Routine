@@ -1,1828 +1,2089 @@
 <!DOCTYPE html>
-<html lang="en" class="dark">
+<html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="theme-color" content="#1a73e8" />
-  <meta name="apple-mobile-web-app-capable" content="yes" />
-  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
-  <meta name="apple-mobile-web-app-title" content="ShiftFit 75" />
-  <title>ShiftFit 75 — Rotational Workout & Meal Tracker</title>
-
-  <!-- Load Tailwind CSS -->
-  <script src="https://cdn.tailwindcss.com"></script>
-
-  <!-- Load Inter Font -->
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-
-  <script>
-    try {
-      tailwind.config = {
-        darkMode: 'class',
-        theme: {
-          extend: {
-            fontFamily: {
-              sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
-            },
-          },
-        },
-      };
-    } catch (e) {
-      // Safe fallback if Tailwind config cannot be applied
+  <title>⚡ ShiftFit — Rotational Shift Workout, Meal &amp; Budget PWA</title>
+  <meta name="theme-color" content="#0f766e" />
+  <!-- Custom ShiftFit SVG App Icon & Favicon (Teal #0f766e & Amber #f59e0b) -->
+  <link id="appFaviconLink" rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 128 128'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%230f766e'/%3E%3Cstop offset='100%25' stop-color='%23115e59'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='128' height='128' rx='28' fill='url(%23g)'/%3E%3Ccircle cx='64' cy='64' r='44' fill='none' stroke='%23ccfbf1' stroke-width='7' stroke-opacity='0.3'/%3E%3Cpath d='M64 20 A44 44 0 1 1 23 80' fill='none' stroke='%23f59e0b' stroke-width='8' stroke-linecap='round'/%3E%3Cpolygon points='96,19 107,26 93,31' fill='%23f59e0b'/%3E%3Cpolygon points='20,76 31,81 21,91' fill='%235eead4'/%3E%3Cpath d='M70 36 L47 68 H63 L57 92 L82 60 H66 Z' fill='%23ffffff'/%3E%3C/svg%3E" />
+  <link id="appleTouchIconLink" rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 128 128'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%230f766e'/%3E%3Cstop offset='100%25' stop-color='%23115e59'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='128' height='128' rx='28' fill='url(%23g)'/%3E%3Ccircle cx='64' cy='64' r='44' fill='none' stroke='%23ccfbf1' stroke-width='7' stroke-opacity='0.3'/%3E%3Cpath d='M64 20 A44 44 0 1 1 23 80' fill='none' stroke='%23f59e0b' stroke-width='8' stroke-linecap='round'/%3E%3Cpolygon points='96,19 107,26 93,31' fill='%23f59e0b'/%3E%3Cpolygon points='20,76 31,81 21,91' fill='%235eead4'/%3E%3Cpath d='M70 36 L47 68 H63 L57 92 L82 60 H66 Z' fill='%23ffffff'/%3E%3C/svg%3E" />
+  <style>
+    :root {
+      --bg: #f4f6f9;
+      --surface: #ffffff;
+      --surface-alt: #f8fafc;
+      --text: #0f172a;
+      --muted: #475569;
+      --border: #cbd5e1;
+      --accent: #0f766e;
+      --accent-soft: #ccfbf1;
+      --accent-dark: #115e59;
+      --off-bg: #fffbeb;
+      --off-border: #f59e0b;
+      --off-text: #92400e;
+      --danger: #b91c1c;
+      --danger-bg: #fef2f2;
+      --radius: 12px;
+      --shadow: 0 2px 10px rgba(15, 23, 42, 0.06);
     }
-  </script>
-</head>
-<body class="bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 font-sans antialiased selection:bg-[#1a73e8] selection:text-white transition-colors duration-200">
 
-  <!-- ===================================================================== -->
-  <!-- RESET CONFIRMATION MODAL                                              -->
-  <!-- ===================================================================== -->
-  <div id="confirmModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/70 backdrop-blur-sm p-4" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
-    <div class="w-full max-w-md rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-6 shadow-2xl">
-      <div class="flex items-center gap-3 mb-3">
-        <div class="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-rose-500/10 text-rose-500">
-          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v3.75m-9.303 3.376c-.866 1.5.217 3.374 1.948 3.374h14.71c1.73 0 2.813-1.874 1.948-3.374L13.949 3.378c-.866-1.5-3.032-1.5-3.898 0L2.697 16.126zM12 15.75h.007v.008H12v-.008z"/>
+    body.dark {
+      --bg: #0b1120;
+      --surface: #111827;
+      --surface-alt: #1e293b;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --border: #334155;
+      --accent: #14b8a6;
+      --accent-soft: #134e4a;
+      --accent-dark: #5eead4;
+      --off-bg: #29200a;
+      --off-border: #d97706;
+      --off-text: #fcd34d;
+      --danger: #f87171;
+      --danger-bg: #2a1215;
+      --shadow: 0 2px 12px rgba(0, 0, 0, 0.35);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      padding: 16px;
+      background: var(--bg);
+      color: var(--text);
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      line-height: 1.5;
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+
+    .app-shell {
+      max-width: 940px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    header.app-header {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px 20px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .brand-lockup {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand-icon-badge {
+      width: 48px;
+      height: 48px;
+      flex-shrink: 0;
+      border-radius: 12px;
+      box-shadow: 0 3px 10px rgba(15, 118, 110, 0.25);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    .brand-icon-badge svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .icon-preview-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 16px;
+      margin-top: 12px;
+      padding: 12px 14px;
+      border-radius: 10px;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+    }
+
+    .icon-preview-box {
+      width: 76px;
+      height: 76px;
+      border-radius: 18px;
+      overflow: hidden;
+      flex-shrink: 0;
+      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.14);
+    }
+
+    .icon-preview-box svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    header.app-header h1 {
+      margin: 0;
+      font-size: 1.32rem;
+      letter-spacing: -0.01em;
+    }
+
+    header.app-header p {
+      margin: 2px 0 0;
+      color: var(--muted);
+      font-size: 0.88rem;
+    }
+
+    .mode-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .toggle-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .toggle-pill.is-off-day {
+      background: var(--off-bg);
+      border-color: var(--off-border);
+      color: var(--off-text);
+    }
+
+    nav.tab-bar {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 8px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    button.tab-btn {
+      padding: 8px 14px;
+      border-radius: 8px;
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--muted);
+      font-size: 0.88rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    button.tab-btn.active {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+      color: var(--accent-dark);
+    }
+
+    .tab-panel {
+      display: none;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .tab-panel.active {
+      display: flex;
+    }
+
+    section.card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px 20px;
+      box-shadow: var(--shadow);
+    }
+
+    section.card.off-day-highlight {
+      border-color: var(--off-border);
+    }
+
+    .card-title-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .card-title-row h2 {
+      margin: 0;
+      font-size: 1.06rem;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      background: var(--accent-soft);
+      color: var(--accent-dark);
+    }
+
+    .badge.off {
+      background: var(--off-bg);
+      color: var(--off-text);
+      border: 1px solid var(--off-border);
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 12px;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      gap: 12px;
+    }
+
+    .grid-4 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(145px, 1fr));
+      gap: 12px;
+    }
+
+    label.field {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: var(--muted);
+    }
+
+    input[type="number"],
+    input[type="time"],
+    input[type="text"],
+    select {
+      width: 100%;
+      padding: 8px 10px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: var(--surface-alt);
+      color: var(--text);
+      font-size: 0.9rem;
+    }
+
+    .callout {
+      margin-top: 12px;
+      padding: 12px 14px;
+      border-radius: 8px;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      font-size: 0.9rem;
+    }
+
+    .callout.off {
+      background: var(--off-bg);
+      border-color: var(--off-border);
+      color: var(--off-text);
+    }
+
+    .callout.alert {
+      background: var(--danger-bg);
+      border-color: var(--danger);
+      color: var(--danger);
+    }
+
+    .callout ul {
+      margin: 6px 0 0 18px;
+      padding: 0;
+    }
+
+    .callout li {
+      margin-bottom: 4px;
+    }
+
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    button {
+      padding: 8px 14px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      color: var(--text);
+      font-size: 0.86rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    button.primary {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #ffffff;
+    }
+
+    body.dark button.primary {
+      color: #062825;
+    }
+
+    button:hover {
+      filter: brightness(0.97);
+    }
+
+    .timer-readout {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 14px;
+      border-radius: 10px;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      margin-top: 10px;
+    }
+
+    .timer-clock {
+      font-size: 2rem;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+      color: var(--accent-dark);
+    }
+
+    .checklist-group {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      margin-top: 8px;
+    }
+
+    .check-item {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 8px 10px;
+      border-radius: 8px;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      font-size: 0.9rem;
+    }
+
+    .check-item.over-item {
+      border-color: var(--danger);
+      background: var(--danger-bg);
+    }
+
+    .check-item label {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      cursor: pointer;
+      flex: 1;
+    }
+
+    .check-item input[type="checkbox"] {
+      margin-top: 3px;
+      width: 16px;
+      height: 16px;
+      cursor: pointer;
+    }
+
+    .check-item.done span.item-text {
+      text-decoration: line-through;
+      color: var(--muted);
+    }
+
+    .budget-summary-bar {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 10px;
+      margin-top: 12px;
+    }
+
+    .stat-box {
+      padding: 10px 12px;
+      border-radius: 8px;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+    }
+
+    .stat-box .stat-label {
+      font-size: 0.78rem;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .stat-box .stat-val {
+      font-size: 1.05rem;
+      font-weight: 800;
+      margin-top: 2px;
+    }
+
+    .stat-box .stat-val.over {
+      color: var(--danger);
+    }
+
+    .day-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 12px;
+    }
+
+    .day-tab {
+      padding: 6px 12px;
+      border-radius: 8px;
+      font-size: 0.84rem;
+    }
+
+    .day-tab.active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #ffffff;
+    }
+
+    body.dark .day-tab.active {
+      color: #062825;
+    }
+
+    .backup-area {
+      width: 100%;
+      min-height: 92px;
+      margin-top: 10px;
+      padding: 10px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: var(--surface-alt);
+      color: var(--text);
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.8rem;
+      resize: vertical;
+    }
+
+    .status-msg {
+      margin-top: 8px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--accent-dark);
+    }
+
+    .status-msg.error {
+      color: var(--danger);
+    }
+
+    .muted-note {
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <header class="app-header">
+      <div class="brand-lockup">
+        <div class="brand-icon-badge" title="ShiftFit — Rotational Shift, ~7h Timing &amp; Energy Icon" aria-hidden="true">
+          <svg viewBox="0 0 128 128" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="ShiftFit Logo">
+            <defs>
+              <linearGradient id="shiftfitHeaderGrad" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#0f766e" />
+                <stop offset="100%" stop-color="#115e59" />
+              </linearGradient>
+            </defs>
+            <rect width="128" height="128" rx="28" fill="url(#shiftfitHeaderGrad)" />
+            <circle cx="64" cy="64" r="44" fill="none" stroke="#ccfbf1" stroke-width="7" stroke-opacity="0.3" />
+            <path d="M64 20 A44 44 0 1 1 23 80" fill="none" stroke="#f59e0b" stroke-width="8" stroke-linecap="round" />
+            <polygon points="96,19 107,26 93,31" fill="#f59e0b" />
+            <polygon points="20,76 31,81 21,91" fill="#5eead4" />
+            <path d="M70 36 L47 68 H63 L57 92 L82 60 H66 Z" fill="#ffffff" />
           </svg>
         </div>
-        <h3 id="modalTitle" class="text-lg font-bold">Reset Weekly Checklists?</h3>
-      </div>
-      <p class="text-sm text-slate-600 dark:text-slate-400 mb-6">
-        This clears all daily workout, meal, KES 1,500 market basket, and batch-prep checkmarks for the week. Your weight log, shift settings, and JSON backups stay intact.
-      </p>
-      <div class="flex justify-end gap-3">
-        <button id="modalCancelBtn" type="button" class="px-4 py-2.5 rounded-xl text-sm font-semibold bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 transition">
-          Cancel
-        </button>
-        <button id="modalConfirmBtn" type="button" class="px-4 py-2.5 rounded-xl text-sm font-semibold bg-rose-600 hover:bg-rose-500 text-white shadow-sm transition">
-          Yes, Reset Week
-        </button>
-      </div>
-    </div>
-  </div>
-
-  <!-- ===================================================================== -->
-  <!-- INSTALL / HOME SCREEN GUIDE MODAL                                     -->
-  <!-- ===================================================================== -->
-  <div id="installModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/70 backdrop-blur-sm p-4" role="dialog" aria-modal="true" aria-labelledby="installModalTitle">
-    <div class="w-full max-w-lg rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-6 shadow-2xl max-h-[90vh] overflow-y-auto">
-      <div class="flex items-start justify-between gap-3 mb-4">
-        <div class="flex items-center gap-3">
-          <img id="modalAppIconPreview" alt="ShiftFit 75 Icon" class="w-12 h-12 rounded-xl border border-slate-200 dark:border-slate-700 shadow-sm shrink-0" />
-          <div>
-            <h3 id="installModalTitle" class="text-lg font-extrabold">Install ShiftFit 75 on Your Phone</h3>
-            <p class="text-xs text-slate-500 dark:text-slate-400">Run standalone outside Gemini with offline shell caching</p>
-          </div>
-        </div>
-        <button id="closeInstallModalBtn" type="button" class="rounded-lg p-1.5 text-slate-500 hover:bg-slate-100 dark:hover:bg-slate-800 transition" aria-label="Close modal">
-          ✕
-        </button>
-      </div>
-
-      <!-- PWA & Service Worker Status Box -->
-      <div class="rounded-xl bg-[#1a73e8]/10 border border-[#1a73e8]/25 p-3.5 mb-4 text-xs space-y-1">
-        <div class="font-bold text-[#1a73e8] dark:text-blue-300 flex items-center justify-between">
-          <span>PWA & Service Worker Status</span>
-          <span id="swStatusBadge" class="px-2 py-0.5 rounded-full bg-[#1a73e8] text-white text-[10px]">Checking...</span>
-        </div>
-        <p id="swStatusDetail" class="text-slate-700 dark:text-slate-300 leading-relaxed">
-          Inline manifest with 192×192 and 512×512 generated icons is attached.
-        </p>
-      </div>
-
-      <!-- Android & iOS Instructions -->
-      <div class="space-y-3 text-xs sm:text-sm">
-        <div class="rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-800/40 p-3.5">
-          <div class="font-bold text-slate-900 dark:text-white mb-1">📱 Android (Chrome)</div>
-          <ol class="list-decimal list-inside space-y-1 text-slate-600 dark:text-slate-300 text-xs">
-            <li>Open the app in Chrome (or host this file on GitHub Pages / Netlify for full browser install prompts).</li>
-            <li>Tap the <strong>three-dot menu (⋮)</strong> in the top-right corner.</li>
-            <li>Tap <strong>Add to Home screen</strong> or <strong>Install app</strong> and confirm.</li>
-          </ol>
-        </div>
-
-        <div class="rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-800/40 p-3.5">
-          <div class="font-bold text-slate-900 dark:text-white mb-1">🍎 iPhone / iPad (Safari)</div>
-          <ol class="list-decimal list-inside space-y-1 text-slate-600 dark:text-slate-300 text-xs">
-            <li>Open the hosted page in <strong>Safari</strong>.</li>
-            <li>Tap the <strong>Share</strong> button (box with arrow pointing up).</li>
-            <li>Scroll down and tap <strong>Add to Home Screen</strong>, then tap <strong>Add</strong>.</li>
-          </ol>
-        </div>
-
-        <div class="rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-800/40 p-3.5">
-          <div class="font-bold text-slate-900 dark:text-white mb-1.5">🛠️ Self-Hosting Helper Files</div>
-          <p class="text-xs text-slate-600 dark:text-slate-400 mb-2.5">
-            Hosting on your own domain or static host? Download standalone <code class="font-mono">manifest.json</code> and <code class="font-mono">sw.js</code> files alongside <code class="font-mono">index.html</code>:
-          </p>
-          <div class="flex flex-wrap gap-2">
-            <button id="downloadManifestBtn" type="button" class="rounded-lg bg-[#1a73e8] hover:bg-blue-600 text-white px-3 py-2 text-xs font-bold transition">
-              ⬇ Download manifest.json
-            </button>
-            <button id="downloadSwBtn" type="button" class="rounded-lg bg-slate-800 hover:bg-slate-700 dark:bg-slate-700 dark:hover:bg-slate-600 text-white px-3 py-2 text-xs font-bold transition">
-              ⬇ Download sw.js
-            </button>
-          </div>
-        </div>
-      </div>
-
-      <div class="mt-5 flex justify-end">
-        <button id="doneInstallModalBtn" type="button" class="rounded-xl bg-[#1a73e8] hover:bg-blue-600 text-white px-5 py-2.5 text-xs font-bold transition">
-          Got It
-        </button>
-      </div>
-    </div>
-  </div>
-
-  <!-- ===================================================================== -->
-  <!-- TOAST NOTIFICATION                                                    -->
-  <!-- ===================================================================== -->
-  <div id="toast" class="fixed bottom-4 right-4 z-40 hidden transform transition-all duration-300 translate-y-2 opacity-0 pointer-events-none">
-    <div class="flex items-center gap-2.5 rounded-xl bg-slate-900 dark:bg-slate-800 text-white border border-slate-700 px-4 py-3 text-sm font-medium shadow-xl">
-      <span class="h-2 w-2 rounded-full bg-[#1a73e8]"></span>
-      <span id="toastText">Saved</span>
-    </div>
-  </div>
-
-  <!-- ===================================================================== -->
-  <!-- MAIN APP CONTAINER                                                    -->
-  <!-- ===================================================================== -->
-  <div class="mx-auto max-w-5xl px-4 py-5 sm:px-6 sm:py-8 space-y-6">
-
-    <!-- Install / Home Screen Banner -->
-    <div id="installBanner" class="rounded-2xl bg-gradient-to-r from-[#1a73e8]/15 via-blue-500/10 to-emerald-500/10 border border-[#1a73e8]/30 px-4 py-3 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
-      <div class="flex items-center gap-3">
-        <img id="bannerAppIconPreview" alt="ShiftFit 75" class="w-9 h-9 rounded-xl border border-[#1a73e8]/30 shrink-0" />
-        <div class="text-xs sm:text-sm">
-          <span class="font-extrabold text-[#1a73e8] dark:text-blue-300">ShiftFit 75 PWA:</span>
-          <span class="text-slate-700 dark:text-slate-300"> Add to your home screen for quick phone access outside Gemini & offline shell caching.</span>
-        </div>
-      </div>
-      <div class="flex items-center gap-2 self-end sm:self-auto shrink-0">
-        <button id="bannerInstallActionBtn" type="button" class="rounded-xl bg-[#1a73e8] hover:bg-blue-600 text-white px-3.5 py-2 text-xs font-bold shadow-sm transition">
-          📲 Install / Home Screen
-        </button>
-        <button id="dismissBannerBtn" type="button" class="rounded-lg px-2.5 py-2 text-xs font-semibold text-slate-500 hover:bg-slate-200/70 dark:hover:bg-slate-800 transition" aria-label="Dismiss banner">
-          ✕
-        </button>
-      </div>
-    </div>
-
-    <!-- Top Header & Goal Dashboard -->
-    <header class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-5 sm:p-6 shadow-sm">
-      <div class="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
         <div>
-          <div class="inline-flex flex-wrap items-center gap-2 rounded-full bg-[#1a73e8]/10 border border-[#1a73e8]/25 px-3 py-1 text-xs font-semibold text-[#1a73e8] dark:text-blue-300 mb-2">
-            <span>ShiftFit 75 PWA</span>
-            <span>•</span>
-            <span>5'6" • 91 kg → 75 kg</span>
-            <span>•</span>
-            <span>KES 1,500/wk Budget</span>
-          </div>
-          <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight">ShiftFit 75 — Rotational Workout & Meal Tracker</h1>
-          <p class="text-sm text-slate-600 dark:text-slate-400 mt-1">
-            Twice-daily home workouts (wake-up & pre-sleep after walking home) + two dense meals spaced ~7 hours apart
-          </p>
-        </div>
-
-        <!-- Action Buttons -->
-        <div class="flex flex-wrap items-center gap-2">
-          <button id="openInstallGuideBtn" type="button" class="inline-flex items-center gap-1.5 rounded-xl bg-[#1a73e8] hover:bg-blue-600 text-white px-3.5 py-2.5 text-xs font-bold shadow-sm transition">
-            <span>📲</span>
-            <span id="headerInstallBtnText">Install / Guide</span>
-          </button>
-          <button id="themeToggleBtn" type="button" class="inline-flex items-center gap-1.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 px-3 py-2.5 text-xs font-semibold hover:bg-slate-100 dark:hover:bg-slate-700 transition">
-            <span id="themeIcon">☀️</span>
-            <span id="themeLabel">Light</span>
-          </button>
-          <button id="resetWeekBtn" type="button" class="inline-flex items-center gap-1.5 rounded-xl border border-rose-500/30 bg-rose-500/10 text-rose-600 dark:text-rose-400 px-3 py-2.5 text-xs font-semibold hover:bg-rose-500/20 transition">
-            <span>↺</span>
-            <span>Reset Week</span>
-          </button>
+          <h1>ShiftFit — Rotational Shift &amp; Multi-User Tracker</h1>
+          <p>🔄 Shift &amp; Off-Day modes, ⏱️ ~7-hour meal spacing, 💰 adjustable grocery budget &amp; 👤 editable profiles</p>
         </div>
       </div>
-
-      <!-- Weight & Progress Metrics -->
-      <div class="mt-5 pt-5 border-t border-slate-200 dark:border-slate-800 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-        <!-- Weight Log Input -->
-        <div class="rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200/80 dark:border-slate-700/60 p-3.5">
-          <div class="flex items-center justify-between text-xs font-medium text-slate-500 dark:text-slate-400">
-            <label for="currentWeightInput">Current Weight Log</label>
-            <span>Start: 91.0 kg</span>
-          </div>
-          <div class="mt-1.5 flex items-center gap-2">
-            <input id="currentWeightInput" type="number" step="0.1" min="45" max="180" value="91.0" class="w-24 rounded-lg bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 px-2.5 py-1.5 text-lg font-bold focus:outline-none focus:ring-2 focus:ring-[#1a73e8]" />
-            <span class="text-sm font-semibold text-slate-500">kg</span>
-            <span id="weightLostBadge" class="ml-auto text-xs font-semibold px-2 py-0.5 rounded-full bg-emerald-500/10 text-emerald-600 dark:text-emerald-400">0.0 kg lost</span>
-          </div>
-        </div>
-
-        <!-- Goal Progress -->
-        <div class="rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200/80 dark:border-slate-700/60 p-3.5">
-          <div class="flex items-center justify-between text-xs font-medium text-slate-500 dark:text-slate-400">
-            <span>Goal: 75.0 kg</span>
-            <span id="weightRemainingText" class="font-semibold text-slate-700 dark:text-slate-200">16.0 kg to go</span>
-          </div>
-          <div class="mt-3 h-2.5 w-full overflow-hidden rounded-full bg-slate-200 dark:bg-slate-700">
-            <div id="weightProgressBar" class="h-full rounded-full bg-gradient-to-r from-[#1a73e8] to-emerald-400 transition-all duration-300" style="width: 0%"></div>
-          </div>
-          <p class="mt-1.5 text-[11px] text-slate-500 dark:text-slate-400">Target pace: ~0.5–0.75 kg/week</p>
-        </div>
-
-        <!-- Weekly Checklist Completion -->
-        <div class="rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200/80 dark:border-slate-700/60 p-3.5">
-          <div class="flex items-center justify-between text-xs font-medium text-slate-500 dark:text-slate-400">
-            <span>Weekly Plan Completion</span>
-            <span id="weeklyCompletionPct" class="font-bold text-[#1a73e8] dark:text-blue-400">0%</span>
-          </div>
-          <div class="mt-3 h-2.5 w-full overflow-hidden rounded-full bg-slate-200 dark:bg-slate-700">
-            <div id="weeklyProgressBar" class="h-full rounded-full bg-[#1a73e8] transition-all duration-300" style="width: 0%"></div>
-          </div>
-          <p id="weeklyCompletionCount" class="mt-1.5 text-[11px] text-slate-500 dark:text-slate-400">0 of 28 daily blocks done</p>
-        </div>
-
-        <!-- Budget Summary -->
-        <div class="rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200/80 dark:border-slate-700/60 p-3.5">
-          <div class="flex items-center justify-between text-xs font-medium text-slate-500 dark:text-slate-400">
-            <span>Weekly Food Budget</span>
-            <span id="headerBudgetTargetBadge" class="font-semibold text-amber-600 dark:text-amber-400">KES 1,500 target</span>
-          </div>
-          <div class="mt-2 flex items-baseline justify-between">
-            <span id="shoppingCheckedSummary" class="text-base font-bold">0 / 8 items</span>
-            <span id="headerBudgetDiffText" class="text-xs font-medium text-emerald-600 dark:text-emerald-400">KES 80 cushion</span>
-          </div>
-          <p id="headerCostPerMealText" class="mt-1 text-[11px] text-slate-500 dark:text-slate-400">~KES 101 / meal (14/wk)</p>
-        </div>
+      <div class="mode-pills">
+        <label id="offDayPill" class="toggle-pill" for="offDayToggle">
+          <input id="offDayToggle" type="checkbox" />
+          <span>🛌 Off Day Mode</span>
+        </label>
+        <select id="mealCadenceSelect" aria-label="Meal cadence">
+          <option value="2">🍽️ 2 Meals / Day (Shift ÷14/wk)</option>
+          <option value="3">👨‍👩‍👧‍👦 3 Meals / Day (Family ÷21/wk)</option>
+        </select>
+        <select id="themeSelect" aria-label="Color theme">
+          <option value="system">🌓 System Auto</option>
+          <option value="light">☀️ Light Mode</option>
+          <option value="dark">🌙 Dark Mode</option>
+        </select>
       </div>
     </header>
 
-    <!-- Navigation Tabs -->
-    <nav class="grid grid-cols-3 gap-2 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-1.5 shadow-sm" aria-label="Sections">
-      <button type="button" data-nav="daily" class="nav-tab-btn rounded-xl py-2.5 px-3 text-xs sm:text-sm font-bold transition bg-[#1a73e8] text-white shadow-sm">
-        📅 Shift & Daily Plan
-      </button>
-      <button type="button" data-nav="timer" class="nav-tab-btn rounded-xl py-2.5 px-3 text-xs sm:text-sm font-bold transition text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800">
-        ⏱️ Workout Timer
-      </button>
-      <button type="button" data-nav="budget" class="nav-tab-btn rounded-xl py-2.5 px-3 text-xs sm:text-sm font-bold transition text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800">
-        🛒 Budget, Meals & Prep
-      </button>
+    <nav class="tab-bar" role="tablist" aria-label="Workspace sections">
+      <button class="tab-btn active" data-tab="profile_shifts" role="tab" type="button">👤 Profile &amp; Shifts</button>
+      <button class="tab-btn" data-tab="workouts_timer" role="tab" type="button">🏋️‍♂️ Workouts &amp; Timer</button>
+      <button class="tab-btn" data-tab="meals_budget" role="tab" type="button">💰 Meals &amp; Budget</button>
+      <button class="tab-btn" data-tab="weekly_plan" role="tab" type="button">📅 7-Day Plan</button>
+      <button class="tab-btn" data-tab="backup_pwa" role="tab" type="button">💾 Backup &amp; PWA</button>
     </nav>
 
-    <!-- ===================================================================== -->
-    <!-- TAB 1: SHIFT TIME CALCULATOR + 7-DAY DAILY CHECKLISTS               -->
-    <!-- ===================================================================== -->
-    <!-- TAB 3: ADJUSTABLE BUDGET, MEAL SUGGESTOR, CHECKLISTS & BACKUP       -->
-    <!-- ===================================================================== -->
-    <section id="section-budget" class="hidden space-y-6">
-      <!-- Adjustable Food Budget & Dynamic Meal Suggestor -->
-      <div id="budget-meal-module" class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-5 sm:p-6 shadow-sm">
-        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 mb-4">
+    <!-- TAB 1: Profile & Shifts (Editable Profile First) -->
+    <div id="tab-profile_shifts" class="tab-panel active">
+      <section id="profileSection" class="card">
+        <div class="card-title-row">
+          <h2>👤 Editable Height &amp; Weight Profile</h2>
+          <div style="display:flex;align-items:center;gap:8px;">
+            <label for="profileSelect" class="muted-note" style="font-weight:600;">👥 Active User:</label>
+            <select id="profileSelect" style="width:auto;min-width:165px;">
+              <option value="person_1">👤 Profile 1</option>
+              <option value="person_2">👥 Profile 2</option>
+              <option value="person_3">👪 Profile 3</option>
+            </select>
+          </div>
+        </div>
+        <div class="grid-4">
+          <label class="field">
+            <span>🏷️ Profile Name</span>
+            <input id="profileNameInput" type="text" maxlength="32" />
+          </label>
+          <label class="field">
+            <span>📏 Height (cm)</span>
+            <input id="heightCmInput" type="number" min="80" max="250" step="0.5" />
+          </label>
+          <label class="field">
+            <span>⚖️ Starting Weight (kg)</span>
+            <input id="startWeightInput" type="number" min="25" max="350" step="0.1" />
+          </label>
+          <label class="field">
+            <span>📍 Current Weight (kg)</span>
+            <input id="currentWeightInput" type="number" min="25" max="350" step="0.1" />
+          </label>
+          <label class="field">
+            <span>🎯 Target Weight (kg)</span>
+            <input id="targetWeightInput" type="number" min="25" max="350" step="0.1" />
+          </label>
+          <label class="field">
+            <span>🫘 Go-To Protein</span>
+            <select id="prefProteinSelect">
+              <option value="kamande">🫘 Kamande (Lentils)</option>
+              <option value="soya">🌱 Soya Beans</option>
+            </select>
+          </label>
+          <label class="field">
+            <span>🍠 Go-To Starch</span>
+            <select id="prefStarchSelect">
+              <option value="sweet_potato">🍠 Sweet Potato</option>
+              <option value="ugali">🌾 Ugali (Maize/Wimbi)</option>
+            </select>
+          </label>
+        </div>
+        <div id="profileSummary" class="callout"></div>
+      </section>
+
+      <section class="card">
+        <div class="card-title-row">
+          <h2>⏱️ Shift Presets, Commute Buffer &amp; ~7-Hour Meal Spacing</h2>
+          <span id="dayTypeBadge" class="badge">💼 ACTIVE SHIFT DAY</span>
+        </div>
+        <div class="btn-row" style="margin-top:0;margin-bottom:12px;">
+          <button type="button" class="shift-preset-btn" data-preset="day">☀️ Day Shift (05:30 → 22:00)</button>
+          <button type="button" class="shift-preset-btn" data-preset="swing">🌇 Swing Shift (09:30 → 01:00)</button>
+          <button type="button" class="shift-preset-btn" data-preset="night">🌃 Night Shift (16:00 → 03:00)</button>
+          <button type="button" class="shift-preset-btn" data-preset="off">🛌 Off-Day Recovery</button>
+        </div>
+        <div class="grid-3">
+          <label class="field">
+            <span>🌅 Wake Time</span>
+            <input id="wakeTimeInput" type="time" value="05:30" />
+          </label>
+          <label class="field">
+            <span>🌙 Target Sleep Time</span>
+            <input id="sleepTimeInput" type="time" value="22:00" />
+          </label>
+          <label class="field">
+            <span>⏳ Meal Spacing (Hours)</span>
+            <input id="mealGapInput" type="number" min="4" max="10" step="0.5" value="7" />
+          </label>
+          <label class="field">
+            <span>🚶 Commute / Shift Buffer (Min)</span>
+            <input id="commuteBufferInput" type="number" min="-120" max="180" step="5" value="0" />
+          </label>
+          <label class="field">
+            <span>🍽️ Meal 2 Context</span>
+            <select id="meal2ContextSelect">
+              <option value="active">⚡ Active hours ahead (standard starch)</option>
+              <option value="sleep_soon">😴 Sleeping within 1–2 hrs (light/zero starch)</option>
+            </select>
+          </label>
+          <label class="field">
+            <span>🔁 Rotation Pattern</span>
+            <select id="rotationPatternSelect">
+              <option value="manual">🎛️ Manual Toggle</option>
+              <option value="4on2off">🔄 4-On / 2-Off Cycle</option>
+              <option value="223">📆 2-2-3 Shift Cycle</option>
+            </select>
+          </label>
+        </div>
+        <div id="scheduleTimelineBox" class="callout"></div>
+        <div id="hydrationCaffeineBox" class="callout"></div>
+      </section>
+    </div>
+
+    <!-- TAB 2: Workouts & Timer -->
+    <div id="tab-workouts_timer" class="tab-panel">
+      <section id="workoutCard" class="card">
+        <div class="card-title-row">
+          <h2>🏋️‍♂️ Dynamic Workout Routine, Progression &amp; Interval Timer</h2>
+          <span id="workoutModeBadge" class="badge">🔥 SHIFT CIRCUIT (40s / 20s)</span>
+        </div>
+        <div class="grid-2" style="margin-bottom:8px;">
+          <label class="field">
+            <span>📈 4-Week Progression Stage</span>
+            <select id="progressionWeekSelect">
+              <option value="1">Week 1 — Form &amp; Base (40s work / 20s rest × 3)</option>
+              <option value="2">Week 2 — Tempo &amp; Pauses (40s work / 20s rest × 3)</option>
+              <option value="3">Week 3 — Work Density (45s work / 15s rest × 3)</option>
+              <option value="4">Week 4 — Leverage &amp; Volume (45s work / 15s rest × 3–4)</option>
+              <option value="5">Week 5 — Deload Reset (35s work / 25s rest × 3)</option>
+            </select>
+          </label>
+          <label class="field">
+            <span>🔊 Interval Audio Cue</span>
+            <select id="audioCueSelect">
+              <option value="on">🔔 Sound Beeps Enabled</option>
+              <option value="off">🔇 Silent Timer</option>
+            </select>
+          </label>
+        </div>
+        <div id="dynamicWorkoutBox" class="callout"></div>
+
+        <div class="timer-readout">
           <div>
-            <h2 class="text-lg font-bold">⚖️ Adjustable Food Budget & Dynamic Meal Suggestor</h2>
-            <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-400">
-              Set any weekly budget (defaults to KES 1,500), edit real staple prices, and generate shift-aware meal suggestions across 14 weekly meals (~7-hour spacing).
-            </p>
+            <div id="timerPhaseLabel" style="font-weight:700;font-size:0.95rem;">⏱️ Ready — Round 1 / 3 (Work)</div>
+            <div id="timerExerciseLabel" class="muted-note">🏃 Jumping Jacks · 🏋️ Bodyweight Squats · 💪 Push-Ups · 🦵 Reverse Lunges · 🧘 Plank</div>
           </div>
-          <span id="budgetTierPill" class="self-start sm:self-auto rounded-full bg-[#1a73e8]/10 border border-[#1a73e8]/25 px-3 py-1 text-xs font-bold text-[#1a73e8] dark:text-blue-300">
-            Standard Tier
-          </span>
-        </div>
-
-        <!-- Budget Target, Meal Slot & Ready Batch Staple -->
-        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3.5 mb-4 p-4 rounded-xl bg-slate-50 dark:bg-slate-800/50 border border-slate-200/80 dark:border-slate-700/60">
-          <div class="rounded-xl bg-[#1a73e8]/10 border-2 border-[#1a73e8]/45 p-3">
-            <label for="customWeeklyBudget" class="block text-[11px] font-extrabold uppercase tracking-wider text-[#1a73e8] dark:text-blue-300 mb-1">
-              Weekly Budget (KES)
-            </label>
-            <input id="customWeeklyBudget" type="number" min="0" step="50" value="1500" class="w-full rounded-lg bg-white dark:bg-slate-900 border border-[#1a73e8]/50 px-3 py-2 text-base font-extrabold text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-[#1a73e8]" />
-          </div>
-
-          <div class="rounded-xl bg-white/70 dark:bg-slate-900/50 border border-slate-200 dark:border-slate-700 p-3">
-            <label for="mealSlotSelect" class="block text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-1">
-              Meal Slot & Timing
-            </label>
-            <select id="mealSlotSelect" class="w-full rounded-lg bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 px-3 py-2 text-sm font-bold focus:outline-none focus:ring-2 focus:ring-[#1a73e8]">
-              <option value="meal1">Meal 1 (Fuel Anchor)</option>
-              <option value="meal2_active">Meal 2 (Active Shift Ahead)</option>
-              <option value="meal2_sleep">Meal 2 (Light Recovery — Sleeping Soon)</option>
-            </select>
-          </div>
-
-          <div class="rounded-xl bg-white/70 dark:bg-slate-900/50 border border-slate-200 dark:border-slate-700 p-3">
-            <label for="stapleReadySelect" class="block text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-1">
-              Ready Batch Staple
-            </label>
-            <select id="stapleReadySelect" class="w-full rounded-lg bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 px-3 py-2 text-sm font-bold focus:outline-none focus:ring-2 focus:ring-[#1a73e8]">
-              <option value="kamande">Kamande (Green Lentils)</option>
-              <option value="soya">Soya Beans</option>
-              <option value="swap_protein">Omena / Eggs / Beans Swap</option>
-            </select>
+          <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+            <div id="timerClock" class="timer-clock">00:40</div>
+            <button id="timerStartBtn" class="primary" type="button">▶️ Start</button>
+            <button id="timerSkipBtn" type="button">⏭️ Next</button>
+            <button id="timerResetBtn" type="button">🔄 Reset</button>
           </div>
         </div>
+      </section>
+    </div>
 
-        <!-- Live Budget Summary Bar -->
-        <div id="budgetSummaryBar" class="mb-4 rounded-xl bg-slate-100 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 px-4 py-3 text-xs sm:text-sm font-medium text-slate-700 dark:text-slate-200"></div>
-
-        <!-- Editable Staple Price Inputs -->
-        <div class="mb-4">
-          <div class="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-2">
-            Editable Staple Prices (KES)
-          </div>
-          <div id="itemCostInputs" class="grid grid-cols-2 sm:grid-cols-4 gap-2.5"></div>
+    <!-- TAB 3: Meals & Budget -->
+    <div id="tab-meals_budget" class="tab-panel">
+      <section class="card">
+        <div class="card-title-row">
+          <h2>💰 Adjustable Food Budget &amp; Dynamic Meal Suggestor</h2>
+          <span id="budgetCadenceBadge" class="badge">🍽️ ÷14 MEALS / WK</span>
         </div>
-
-        <!-- Suggest & Reset Controls -->
-        <div class="flex flex-wrap items-center gap-2.5 mb-4">
-          <button id="suggestMealBtn" type="button" class="rounded-xl bg-[#1a73e8] hover:bg-blue-600 text-white px-4 py-2.5 text-xs sm:text-sm font-bold shadow-sm transition">
-            🍽️ Suggest Meal Now
-          </button>
-          <button id="syncSlotFromShiftBtn" type="button" class="rounded-xl border border-slate-300 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 px-3.5 py-2.5 text-xs sm:text-sm font-semibold transition">
-            🔄 Sync Meal 2 With Shift Sleep Gap
-          </button>
-          <button id="resetBudgetDefaultsBtn" type="button" class="rounded-xl border border-slate-300 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 px-3.5 py-2.5 text-xs sm:text-sm font-semibold transition">
-            ↺ Reset Budget & Prices
-          </button>
-        </div>
-
-        <!-- Dynamic Meal Suggestion Output -->
-        <div id="mealSuggestionOutput" class="rounded-xl bg-[#1a73e8]/10 border border-[#1a73e8]/25 p-4 text-xs sm:text-sm leading-relaxed text-slate-800 dark:text-slate-100"></div>
-      </div>
-
-      <!-- Existing Market Shopping Checklist + Batch-Prep & JSON Backup/Restore -->
-      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
-        <!-- Market Shopping Checklist -->
-        <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-5 sm:p-6 shadow-sm">
-          <div class="flex items-center justify-between gap-2 mb-2">
-            <h2 class="text-lg font-bold">🛒 Baseline Market Shopping Checklist</h2>
-            <span id="checklistBudgetBufferPill" class="rounded-full bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 px-2.5 py-1 text-xs font-bold">
-              KES 80 cushion
-            </span>
-          </div>
-          <p id="checklistBudgetSubtitle" class="text-xs sm:text-sm text-slate-600 dark:text-slate-400 mb-4">
-            Open-air market / kiosk staples for 2 meals/day spaced ~7 hours apart (<strong class="text-slate-900 dark:text-white">KES 1,420</strong> planned vs. <strong class="text-slate-900 dark:text-white">KES 1,500</strong> target).
-          </p>
-          <div id="shoppingListContainer" class="space-y-2"></div>
-          <div class="mt-4 rounded-xl bg-amber-500/10 border border-amber-500/20 p-3.5 text-xs text-amber-800 dark:text-amber-300">
-            <strong>Price-Spike Swaps:</strong> Rotate in omena, eggs, dry beans/ndengu, or seasonal pumpkin/measured groundnuts while keeping cooking oil to 1 tsp/pan surface.
-          </div>
-        </div>
-
-        <!-- Batch-Prep + JSON Backup & Restore -->
-        <div class="space-y-6">
-          <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-5 sm:p-6 shadow-sm">
-            <h2 class="text-lg font-bold mb-1">🍲 Weekly Batch-Prep Checklist</h2>
-            <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-400 mb-4">
-              Prep ahead so meals 7 hours apart are fast and consistent when shifts rotate.
-            </p>
-            <div id="prepListContainer" class="space-y-2.5"></div>
-          </div>
-
-          <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-5 sm:p-6 shadow-sm">
-            <h2 class="text-lg font-bold mb-1">💾 Progress Backup & Restore (JSON)</h2>
-            <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-400 mb-4">
-              Protect your weight log, shift settings, adjustable budget/prices, and checkboxes if browser site data is cleared or when moving between devices.
-            </p>
-            <div class="flex flex-wrap gap-2.5">
-              <button id="exportJsonBtn" type="button" class="rounded-xl bg-[#1a73e8] hover:bg-blue-600 text-white px-4 py-2.5 text-xs font-bold shadow-sm transition">
-                ⬇ Export JSON Backup
-              </button>
-              <label for="importJsonInput" class="rounded-xl border border-slate-300 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 px-4 py-2.5 text-xs font-bold cursor-pointer transition">
-                ⬆ Import JSON Backup
-              </label>
-              <input id="importJsonInput" type="file" accept="application/json,.json" class="hidden" />
+        <div class="grid-2">
+          <label class="field">
+            <span>💵 Weekly Food Budget (KES)</span>
+            <input id="weeklyBudgetInput" type="number" min="200" max="100000" step="50" value="1500" />
+          </label>
+          <label class="field">
+            <span>🛒 Add Market / Prep Item (KES)</span>
+            <div style="display:flex;gap:6px;">
+              <input id="newItemName" type="text" placeholder="e.g., Ndengu or Eggs" />
+              <input id="newItemCost" type="number" min="0" max="50000" step="10" placeholder="KES" style="max-width:95px;" />
+              <button id="addItemBtn" class="primary" type="button">➕ Add</button>
             </div>
-            <p id="backupStatusText" class="text-[11px] text-slate-500 dark:text-slate-400 mt-3">
-              Saved locally in browser storage; export a JSON copy anytime.
-            </p>
+          </label>
+        </div>
+
+        <div class="budget-summary-bar">
+          <div class="stat-box">
+            <div class="stat-label">🧺 Planned Basket</div>
+            <div id="plannedTotalVal" class="stat-val">KES 0</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-label">🏦 Budget Balance</div>
+            <div id="budgetBalanceVal" class="stat-val">KES 0</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-label">🍲 Est. Cost / Meal</div>
+            <div id="costPerMealVal" class="stat-val">KES 0</div>
           </div>
         </div>
-      </div>
-    </section>
 
+        <div id="mealSuggestorBox" class="callout"></div>
+
+        <div style="margin-top:12px;">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
+            <strong id="marketChecklistHeading" style="font-size:0.92rem;">🛒 Market &amp; Batch-Prep Checklist (0/10 done)</strong>
+            <button id="resetChecklistBtn" type="button" style="padding:4px 10px;font-size:0.8rem;">♻️ Reset Defaults</button>
+          </div>
+          <div id="marketChecklist" class="checklist-group"></div>
+        </div>
+      </section>
+
+      <section class="card">
+        <div class="card-title-row">
+          <h2>🍲 Smart Leftover &amp; Batch-Cook Portioner</h2>
+          <span class="badge">🧮 SERVINGS &amp; COVERAGE</span>
+        </div>
+        <div class="grid-3">
+          <label class="field">
+            <span>🥣 Batch Servings Cooked</span>
+            <input id="batchServingsInput" type="number" min="1" max="60" step="1" value="8" />
+          </label>
+          <label class="field">
+            <span>🍽️ Servings per Person / Day</span>
+            <input id="servingsPerDayInput" type="number" min="0.5" max="6" step="0.5" value="2" />
+          </label>
+          <label class="field">
+            <span>👥 People Sharing Batch</span>
+            <input id="batchPeopleInput" type="number" min="1" max="12" step="1" value="1" />
+          </label>
+        </div>
+        <div id="batchPortionerBox" class="callout"></div>
+      </section>
+    </div>
+
+    <!-- TAB 4: 7-Day Plan & Weight Log -->
+    <div id="tab-weekly_plan" class="tab-panel">
+      <section class="card">
+        <div class="card-title-row">
+          <h2>📅 7-Day Schedule Checklist</h2>
+          <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+            <button id="jumpTodayBtn" type="button" style="padding:4px 10px;font-size:0.8rem;">📍 Jump to Today</button>
+            <button id="clearDayTicksBtn" type="button" style="padding:4px 10px;font-size:0.8rem;">🧹 Clear Week Ticks</button>
+          </div>
+        </div>
+        <div id="dayTabs" class="day-tabs"></div>
+        <div id="dayChecklist" class="checklist-group"></div>
+      </section>
+
+      <section class="card">
+        <div class="card-title-row">
+          <h2>⚖️ Weight Check-In Log</h2>
+          <span id="weightLogBadge" class="badge">📊 HISTORY</span>
+        </div>
+        <div class="grid-2">
+          <label class="field">
+            <span>📍 Log Weight (kg)</span>
+            <input id="logWeightInput" type="number" min="25" max="350" step="0.1" />
+          </label>
+          <label class="field">
+            <span>📝 Note (Optional)</span>
+            <div style="display:flex;gap:6px;">
+              <input id="logWeightNote" type="text" placeholder="e.g., Post night shift" />
+              <button id="addWeightLogBtn" class="primary" type="button">➕ Log</button>
+            </div>
+          </label>
+        </div>
+        <div id="weightLogList" class="checklist-group"></div>
+      </section>
+    </div>
+
+    <!-- TAB 5: Backup & PWA -->
+    <div id="tab-backup_pwa" class="tab-panel">
+      <section class="card">
+        <div class="card-title-row">
+          <h2>🎨 App Icon &amp; Brand Mark (SVG / PNG)</h2>
+          <span class="badge">✨ VECTOR &amp; PWA READY</span>
+        </div>
+        <p class="muted-note" style="margin:0;">
+          🖼️ Custom ShiftFit rotational shift, ~7-hour timing arc, and fitness energy icon used for your browser tab favicon, home-screen shortcut, and PWA manifest.
+        </p>
+        <div class="icon-preview-row">
+          <div id="pwaIconPreviewContainer" class="icon-preview-box">
+            <svg viewBox="0 0 128 128" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="ShiftFit App Icon">
+              <defs>
+                <linearGradient id="shiftfitCardGrad" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0%" stop-color="#0f766e" />
+                  <stop offset="100%" stop-color="#115e59" />
+                </linearGradient>
+              </defs>
+              <rect width="128" height="128" rx="28" fill="url(#shiftfitCardGrad)" />
+              <circle cx="64" cy="64" r="44" fill="none" stroke="#ccfbf1" stroke-width="7" stroke-opacity="0.3" />
+              <path d="M64 20 A44 44 0 1 1 23 80" fill="none" stroke="#f59e0b" stroke-width="8" stroke-linecap="round" />
+              <polygon points="96,19 107,26 93,31" fill="#f59e0b" />
+              <polygon points="20,76 31,81 21,91" fill="#5eead4" />
+              <path d="M70 36 L47 68 H63 L57 92 L82 60 H66 Z" fill="#ffffff" />
+            </svg>
+          </div>
+          <div style="flex:1;min-width:200px;">
+            <strong style="font-size:0.94rem;">ShiftFit Rotational Icon (128×128 / 512×512)</strong>
+            <div class="muted-note" style="margin-top:2px;">Teal (#0f766e) shift-anchor base + Amber (#f59e0b) ~7h cadence arc + high-contrast energy bolt.</div>
+            <div class="btn-row">
+              <button id="downloadSvgIconBtn" class="primary" type="button">⬇️ Download SVG</button>
+              <button id="downloadPngIconBtn" type="button">🖼️ Download PNG (512×512)</button>
+            </div>
+          </div>
+        </div>
+        <div id="iconDownloadStatusMsg" class="status-msg" role="status" aria-live="polite"></div>
+      </section>
+
+      <section class="card">
+        <div class="card-title-row">
+          <h2>💾 localStorage Backup &amp; Restore (JSON)</h2>
+          <span class="badge">✅ AUTO-SAVED LOCALLY</span>
+        </div>
+        <p class="muted-note" style="margin:0;">
+          📤 Export your saved profiles, budgets, market prices, weight logs, and checklists as JSON to move between devices or keep a backup, and 📥 paste or upload JSON to restore.
+        </p>
+        <div class="btn-row">
+          <button id="exportJsonBtn" class="primary" type="button">📤 Export JSON</button>
+          <button id="downloadJsonBtn" type="button">⬇️ Download .json</button>
+          <button id="importJsonBtn" type="button">📥 Restore from JSON Box</button>
+          <label style="display:inline-flex;align-items:center;gap:6px;padding:8px 12px;border:1px solid var(--border);border-radius:8px;background:var(--surface-alt);font-size:0.88rem;font-weight:600;cursor:pointer;">
+            <span>📂 Upload .json</span>
+            <input id="uploadJsonFile" type="file" accept=".json,application/json" style="display:none;" />
+          </label>
+          <button id="resetAllStateBtn" type="button">🗑️ Reset All State</button>
+        </div>
+        <textarea id="jsonBackupBox" class="backup-area" placeholder="Click 'Export JSON' to generate a backup snapshot here, or paste a previously exported JSON snapshot to restore."></textarea>
+        <div id="backupStatusMsg" class="status-msg" role="status" aria-live="polite"></div>
+      </section>
+
+      <section class="card">
+        <div class="card-title-row">
+          <h2>📱 PWA Manifest &amp; Offline Cache Status</h2>
+          <span id="pwaStatusBadge" class="badge">🌐 READY</span>
+        </div>
+        <p id="pwaInfoText" class="muted-note" style="margin:0;"></p>
+      </section>
+    </div>
   </div>
 
   <script>
     (function () {
-      'use strict';
+      const STORAGE_KEY = "shiftfit_pwa_state_v1";
+      const DAYS = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"];
 
-      // =====================================================================
-      // SAFE STORAGE WRAPPER (localStorage with safe in-memory fallback)
-      // =====================================================================
-      const memoryStorage = {};
-      const safeStorage = {
-        getItem(key) {
-          try {
-            if (window.localStorage) {
-              return window.localStorage.getItem(key);
-            }
-          } catch (err) {
-            // Fallback to memoryStorage in restricted/sandboxed frames
-          }
-          return Object.prototype.hasOwnProperty.call(memoryStorage, key) ? memoryStorage[key] : null;
-        },
-        setItem(key, value) {
-          try {
-            if (window.localStorage) {
-              window.localStorage.setItem(key, value);
-              return;
-            }
-          } catch (err) {
-            // Fallback to memoryStorage in restricted/sandboxed frames
-          }
-          memoryStorage[key] = String(value);
-        },
-        removeItem(key) {
-          try {
-            if (window.localStorage) {
-              window.localStorage.removeItem(key);
-            }
-          } catch (err) {
-            // Ignore
-          }
-          delete memoryStorage[key];
-        }
-      };
-
-      // =====================================================================
-      // DYNAMIC PWA ICON GENERATOR (192x192 & 512x512) + INLINE MANIFEST & SW
-      // =====================================================================
-      let cachedIcon192Url = '';
-      let cachedIcon512Url = '';
-      let deferredInstallPrompt = null;
-      let swStatusText = 'Checking...';
-      let swDetailText = 'Inline manifest with 192×192 and 512×512 generated icons is attached.';
-
-      function generateAppIconDataUrl(size) {
-        try {
-          const canvas = document.createElement('canvas');
-          canvas.width = size;
-          canvas.height = size;
-          const ctx = canvas.getContext('2d');
-          if (!ctx) return '';
-
-          const pad = Math.round(size * 0.06);
-          const radius = Math.round(size * 0.22);
-
-          // Rounded background card
-          ctx.beginPath();
-          if (typeof ctx.roundRect === 'function') {
-            ctx.roundRect(pad, pad, size - pad * 2, size - pad * 2, radius);
-          } else {
-            ctx.rect(pad, pad, size - pad * 2, size - pad * 2);
-          }
-          const grad = ctx.createLinearGradient(0, 0, size, size);
-          grad.addColorStop(0, '#1a73e8');
-          grad.addColorStop(1, '#0f9d58');
-          ctx.fillStyle = grad;
-          ctx.fill();
-
-          // Subtle inner ring
-          ctx.strokeStyle = 'rgba(255,255,255,0.25)';
-          ctx.lineWidth = Math.max(2, Math.round(size * 0.015));
-          ctx.stroke();
-
-          // Bold "75" mark + subtitle
-          ctx.fillStyle = '#ffffff';
-          ctx.textAlign = 'center';
-          ctx.textBaseline = 'middle';
-          ctx.font = `800 ${Math.round(size * 0.34)}px Inter, system-ui, sans-serif`;
-          ctx.fillText('75', size / 2, size * 0.46);
-
-          ctx.font = `700 ${Math.round(size * 0.11)}px Inter, system-ui, sans-serif`;
-          ctx.fillStyle = 'rgba(255,255,255,0.92)';
-          ctx.fillText('SHIFT', size / 2, size * 0.72);
-
-          return canvas.toDataURL('image/png');
-        } catch (err) {
-          return '';
-        }
-      }
-
-      function buildManifestObject() {
-        const icons = [];
-        if (cachedIcon192Url) {
-          icons.push({
-            src: cachedIcon192Url,
-            sizes: '192x192',
-            type: 'image/png',
-            purpose: 'any maskable'
-          });
-        }
-        if (cachedIcon512Url) {
-          icons.push({
-            src: cachedIcon512Url,
-            sizes: '512x512',
-            type: 'image/png',
-            purpose: 'any maskable'
-          });
-        }
-        return {
-          name: 'ShiftFit 75',
-          short_name: 'ShiftFit 75',
-          description: 'Rotational shift workout interval timer and 2-meal plan tracker (91 kg -> 75 kg, KES 1,500/wk).',
-          start_url: './',
-          scope: './',
-          display: 'standalone',
-          orientation: 'portrait-primary',
-          background_color: '#f8fafc',
-          theme_color: '#1a73e8',
-          icons
-        };
-      }
-
-      function injectInlinePwaManifest() {
-        try {
-          cachedIcon192Url = generateAppIconDataUrl(192);
-          cachedIcon512Url = generateAppIconDataUrl(512);
-
-          const modalImg = document.getElementById('modalAppIconPreview');
-          const bannerImg = document.getElementById('bannerAppIconPreview');
-          if (modalImg && cachedIcon192Url) modalImg.src = cachedIcon192Url;
-          if (bannerImg && cachedIcon192Url) bannerImg.src = cachedIcon192Url;
-
-          if (cachedIcon192Url) {
-            const appleLink = document.createElement('link');
-            appleLink.rel = 'apple-touch-icon';
-            appleLink.href = cachedIcon192Url;
-            document.head.appendChild(appleLink);
-          }
-
-          const manifestJson = JSON.stringify(buildManifestObject(), null, 2);
-          const existingLink = document.querySelector('link[rel="manifest"]');
-          if (existingLink) existingLink.remove();
-
-          const link = document.createElement('link');
-          link.rel = 'manifest';
-
-          if (typeof Blob !== 'undefined' && typeof URL !== 'undefined' && typeof URL.createObjectURL === 'function') {
-            const blob = new Blob([manifestJson], { type: 'application/manifest+json' });
-            link.href = URL.createObjectURL(blob);
-          } else {
-            link.href = 'data:application/manifest+json;charset=utf-8,' + encodeURIComponent(manifestJson);
-          }
-
-          document.head.appendChild(link);
-        } catch (err) {
-          // Safe fallback if manifest injection is restricted
-        }
-      }
-
-      function getServiceWorkerScriptSource() {
-        return [
-          'const CACHE_NAME = "shiftfit-75-shell-v1";',
-          'self.addEventListener("install", (event) => {',
-          '  event.waitUntil(',
-          '    caches.open(CACHE_NAME).then((cache) => {',
-          '      const url = self.location && self.location.href ? self.location.href : "./";',
-          '      return cache.addAll([url]).catch(() => Promise.resolve());',
-          '    }).then(() => self.skipWaiting())',
-          '  );',
-          '});',
-          'self.addEventListener("activate", (event) => {',
-          '  event.waitUntil(',
-          '    caches.keys().then((keys) => Promise.all(',
-          '      keys.filter((k) => k !== CACHE_NAME).map((k) => caches.delete(k))',
-          '    )).then(() => self.clients.claim())',
-          '  );',
-          '});',
-          'self.addEventListener("fetch", (event) => {',
-          '  if (event.request.method !== "GET") return;',
-          '  event.respondWith(',
-          '    caches.match(event.request).then((cached) => {',
-          '      return cached || fetch(event.request).then((res) => {',
-          '        const copy = res.clone();',
-          '        caches.open(CACHE_NAME).then((cache) => cache.put(event.request, copy)).catch(() => {});',
-          '        return res;',
-          '      }).catch(() => cached);',
-          '    })',
-          '  );',
-          '});'
-        ].join('\n');
-      }
-
-      function registerInlineServiceWorker() {
-        updateInstallStatusUI();
-        try {
-          if (!('serviceWorker' in navigator)) {
-            swStatusText = 'Browser Guide Ready';
-            swDetailText = 'Service Workers are unavailable in this browser/frame; use "Add to Home Screen" or download manifest.json & sw.js below.';
-            updateInstallStatusUI();
-            return;
-          }
-
-          const isSecure = window.isSecureContext || location.protocol === 'https:' || location.hostname === 'localhost' || location.hostname === '127.0.0.1';
-          if (!isSecure) {
-            swStatusText = 'HTTPS Needed for SW';
-            swDetailText = 'Manifest & icons are active. Serve over HTTPS or use "Add to Home Screen" on your phone.';
-            updateInstallStatusUI();
-            return;
-          }
-
-          if (typeof Blob !== 'undefined' && typeof URL !== 'undefined' && typeof URL.createObjectURL === 'function') {
-            const swBlob = new Blob([getServiceWorkerScriptSource()], { type: 'application/javascript' });
-            const swUrl = URL.createObjectURL(swBlob);
-
-            navigator.serviceWorker
-              .register(swUrl)
-              .then(() => {
-                swStatusText = 'Active (Cached)';
-                swDetailText = 'Inline Service Worker registered and caching the app shell. You can also add ShiftFit 75 to your phone home screen.';
-                updateInstallStatusUI();
-              })
-              .catch(() => {
-                swStatusText = 'Sandbox Fallback';
-                swDetailText = 'Sandboxed or cross-origin frames may block inline Blob Service Workers. Host manifest.json + sw.js or use Add to Home Screen.';
-                updateInstallStatusUI();
-              });
-          } else {
-            swStatusText = 'Fallback Ready';
-            swDetailText = 'Blob URLs unavailable; download manifest.json and sw.js if self-hosting.';
-            updateInstallStatusUI();
-          }
-        } catch (err) {
-          swStatusText = 'Fallback Ready';
-          swDetailText = 'Service Worker skipped cleanly in this environment; home-screen guide & file downloads remain available.';
-          updateInstallStatusUI();
-        }
-      }
-
-      function updateInstallStatusUI() {
-        try {
-          const badge = document.getElementById('swStatusBadge');
-          const detail = document.getElementById('swStatusDetail');
-          const headerBtnText = document.getElementById('headerInstallBtnText');
-          if (badge) badge.textContent = swStatusText;
-          if (detail) detail.textContent = swDetailText;
-          if (headerBtnText) {
-            headerBtnText.textContent = deferredInstallPrompt ? 'Install App' : 'Install / Guide';
-          }
-        } catch (err) {
-          // Ignore
-        }
-      }
-
-      function triggerTextFileDownload(filename, content, mimeType) {
-        try {
-          const blob = new Blob([content], { type: mimeType || 'application/json;charset=utf-8' });
-          const url = URL.createObjectURL(blob);
-          const a = document.createElement('a');
-          a.href = url;
-          a.download = filename;
-          document.body.appendChild(a);
-          a.click();
-          document.body.removeChild(a);
-          setTimeout(() => URL.revokeObjectURL(url), 1000);
-          showToast(`Downloaded ${filename}`);
-        } catch (err) {
-          showToast(`Could not download ${filename} here`);
-        }
-      }
-
-      // =====================================================================
-      // PLAN DATA (91 KG -> 75 KG, KES 1,500 BUDGET, KAMANDE/SOYA/MALA/GREENS)
-      // =====================================================================
-      const DAYS_DATA = {
-        Monday: {
-          short: 'Mon',
-          wakeupWorkout: ['Jumping jacks', 'Bodyweight squats', 'Push-ups', 'Reverse lunges', 'Forearm plank'],
-          meal1: '1 cup cooked kamande + 1 medium boiled sweet potato (~160 g) + 1.5 cups sukuma wiki + 250 ml mala or milk',
-          meal2: '1 cup cooked soya beans + 1.5 cups managu or cabbage + 100 g ugali (omit if sleeping soon)',
-          presleepWorkout: ['Glute bridges (2s squeeze)', 'Bird-dog', 'Bear crawl hold', 'Dead bug', 'Steady mountain climbers']
-        },
-        Tuesday: {
-          short: 'Tue',
-          wakeupWorkout: ['High knees or step jacks', 'Split squats', 'Incline push-ups', 'Glute bridges', 'Side plank (20s/side)'],
-          meal1: '1 cup cooked soya beans + 180 g ugali + 1.5 cups terere or sukuma wiki',
-          meal2: '1 cup cooked kamande + 1.5 cups greens + 250 ml mala (100 g starch only if staying awake)',
-          presleepWorkout: ['Single-leg bodyweight hip hinges', 'Superman hold', 'Floor/chair dips', 'Forearm plank', 'Slow flutter kicks']
-        },
-        Wednesday: {
-          short: 'Wed',
-          wakeupWorkout: ['Step jacks', 'Squat-to-calf-raise', 'Push-ups', 'Lateral lunges', 'Forearm plank'],
-          meal1: '1 cup cooked kamande + 1 medium sweet potato (~160 g) + 1.5 cups cabbage or managu',
-          meal2: '1 cup cooked soya beans + 1.5 cups sukuma wiki + 250–300 ml milk or mala',
-          presleepWorkout: ['Hip thrusts with pause', 'Bird-dog', 'Bear crawl step-backs', 'Dead bug', 'Slow bicycle crunches']
-        },
-        Thursday: {
-          short: 'Thu',
-          wakeupWorkout: ['Jumping jacks', 'Reverse lunges', 'Close-grip push-ups', 'Glute bridges', 'Plank shoulder taps'],
-          meal1: '1 cup cooked soya beans + 160 g sweet potato + 1.5 cups managu or sukuma wiki',
-          meal2: '1 cup cooked kamande + 1.5 cups terere or cabbage + 200 ml mala',
-          presleepWorkout: ['Glute bridge marches', 'Back extensions', 'Pike or incline push-ups', 'Forearm plank', 'Controlled mountain climbers']
-        },
-        Friday: {
-          short: 'Fri',
-          wakeupWorkout: ['High knees or step jacks', 'Deep bodyweight squats', 'Push-ups', 'Reverse lunges', 'Forearm plank'],
-          meal1: '1 cup cooked kamande + 180 g ugali + 1.5 cups sukuma wiki + 200 ml milk',
-          meal2: '1 cup cooked soya beans + 1.5 cups greens (light starch only if active late)',
-          presleepWorkout: ['Glute bridges', 'Bird-dog', 'Floor or chair dips', 'Dead bug', 'Side plank reach-throughs']
-        },
-        Saturday: {
-          short: 'Sat',
-          wakeupWorkout: ['Brisk walk / commute (Block 1)', 'Brisk walk / commute (Block 2)', 'Hip flexor & hamstring stretch', 'Thoracic & shoulder mobility', 'Calf & ankle mobility'],
-          wakeupNote: 'Brisk 25–30 min outdoor walk/commute + mobility stretch',
-          meal1: '1 cup cooked soya beans + 160 g sweet potato + 1.5 cups greens',
-          meal2: '1 cup cooked kamande + 1.5 cups managu or cabbage + 250 ml mala',
-          presleepWorkout: ['Gentle glute bridges', 'Slow bird-dog', 'Cat-cow spinal flow', 'Forearm plank', 'Supine knee-to-chest'],
-          presleepNote: '10-min gentle core & posture flow (glute bridges, bird-dog, cat-cow, plank)'
-        },
-        Sunday: {
-          short: 'Sun',
-          wakeupWorkout: ['Easy recovery walk (Block 1)', 'Easy recovery walk (Block 2)', 'Gentle dynamic leg swings', 'Shoulder & neck release', 'Calm breathing reset'],
-          wakeupNote: 'Active recovery: Easy walk or gentle dynamic stretching',
-          meal1: '1 cup cooked kamande + 180 g ugali + 1.5 cups sukuma/terere',
-          meal2: '1 cup cooked soya beans + 1.5 cups greens + 250 ml milk or mala',
-          presleepWorkout: ['Rest — Soak kamande & soya', 'Rest — Boil & portion legumes', 'Rest — Wash & destem greens', 'Rest — Chop & store greens', 'Rest — Check market list'],
-          presleepNote: 'Full rest + weekly batch-cook prep (kamande, soya beans & greens)'
-        }
-      };
-
-      const SHOPPING_ITEMS = [
-        { id: 'shop_kamande', priceKey: 'kamande', name: 'Kamande (Green Lentils)', qty: '~1 kg', cost: 240 },
-        { id: 'shop_soya', priceKey: 'soya_beans', name: 'Soya Beans', qty: '~1 kg', cost: 220 },
-        { id: 'shop_milk', priceKey: 'milk_mala', name: 'Fresh Milk / Mala', qty: '~3–4 L total', cost: 300 },
-        { id: 'shop_maize', priceKey: 'maize_meal', name: 'Maize Meal / Wimbi', qty: '~1.5–2 kg', cost: 160 },
-        { id: 'shop_sweetpot', priceKey: 'sweet_potatoes', name: 'Sweet Potatoes', qty: '~2 kg', cost: 140 },
-        { id: 'shop_greens', priceKey: 'greens', name: 'Greens (Sukuma, Managu, Terere, Cabbage)', qty: 'Mixed bulk', cost: 160 },
-        { id: 'shop_aromatics', priceKey: 'tomatoes_onions', name: 'Tomatoes & Onions', qty: 'Flavor base batch', cost: 110 },
-        { id: 'shop_oil', priceKey: 'cooking_oil', name: 'Cooking Oil (Measured 1 tsp/pan)', qty: '~250–350 ml', cost: 90 }
+      const DEFAULT_MARKET_ITEMS = [
+        { id: "kamande", name: "🫘 Kamande (Green Lentils, ~1 kg)", cost: 240, checked: false },
+        { id: "soya", name: "🌱 Soya Beans (~1 kg)", cost: 220, checked: false },
+        { id: "milk", name: "🥛 Fresh Milk / Mala (~3–4 L)", cost: 300, checked: false },
+        { id: "maize", name: "🌾 Maize Meal / Wimbi (~1.5–2 kg)", cost: 160, checked: false },
+        { id: "potatoes", name: "🍠 Sweet Potatoes (~2 kg)", cost: 140, checked: false },
+        { id: "greens", name: "🥬 Greens (Sukuma / Managu / Terere / Cabbage)", cost: 160, checked: false },
+        { id: "aromatics", name: "🧅 Tomatoes & Onions Batch", cost: 110, checked: false },
+        { id: "oil", name: "🫙 Measured Cooking Oil (1 tsp max/pan)", cost: 90, checked: false },
+        { id: "prep_legumes", name: "🍲 Batch Prep: Soak & boil legumes for week", cost: 0, checked: false },
+        { id: "prep_greens", name: "✂️ Batch Prep: Wash & chop greens", cost: 0, checked: false }
       ];
 
-      const DEFAULT_STAPLE_PRICES = {
-        kamande: 240,
-        soya_beans: 220,
-        milk_mala: 300,
-        maize_meal: 160,
-        sweet_potatoes: 140,
-        greens: 160,
-        tomatoes_onions: 110,
-        cooking_oil: 90
-      };
-
-      const STAPLE_PRICE_LABELS = {
-        kamande: 'Kamande (~1 kg)',
-        soya_beans: 'Soya Beans (~1 kg)',
-        milk_mala: 'Milk / Mala',
-        maize_meal: 'Maize / Wimbi',
-        sweet_potatoes: 'Sweet Potatoes',
-        greens: 'Greens Mix',
-        tomatoes_onions: 'Tomatoes & Onions',
-        cooking_oil: 'Cooking Oil'
-      };
-
-      const PREP_ITEMS = [
-        {
-          id: 'prep_legumes',
-          title: 'Legume Batch-Cook',
-          desc: 'Soak dry kamande & soya beans overnight, boil/pressure cook in batches, and portion for fast shift meals.'
-        },
-        {
-          id: 'prep_greens',
-          title: 'Greens Wash & Chop',
-          desc: 'Wash, destem, and finely chop sukuma, managu, terere, and cabbage for quick 1-tsp oil sautéing.'
-        },
-        {
-          id: 'prep_swaps',
-          title: 'Market Price & Swaps Check',
-          desc: 'Check open-air market prices; swap in omena, eggs, or beans/ndengu when convenient.'
-        }
-      ];
-
-      const TIMER_MODES = {
-        wk1_2: { work: 40, rest: 20, rounds: 3 },
-        wk3: { work: 45, rest: 15, rounds: 3 },
-        wk4_wake: { work: 45, rest: 15, rounds: 4 },
-        wk5_deload: { work: 35, rest: 25, rounds: 3 }
-      };
-
-      // =====================================================================
-      // APPLICATION STATE & JSON BACKUP/RESTORE
-      // =====================================================================
-      const STORAGE_KEY = 'shiftfit_75_pwa_state_v1';
-
-      const defaultState = {
-        appName: 'ShiftFit 75',
-        theme: 'dark',
-        activeNav: 'daily',
-        selectedDay: 'Monday',
-        shiftPreset: 'day',
-        shiftStartTime: '07:30',
-        shiftLengthHours: 9,
-        walkBufferMins: 30,
-        wakeTime: '05:30',
-        customWakeOverride: false,
-        bannerDismissed: false,
-        currentWeight: 91.0,
+      const DEFAULT_STATE = {
+        activeTab: "profile_shifts",
+        theme: "system",
+        offDay: false,
+        mealCadence: "2",
+        activeDay: "Monday",
+        wakeTime: "05:30",
+        sleepTime: "22:00",
+        mealGapHours: 7,
+        commuteBufferMin: 0,
+        meal2Context: "active",
+        rotationPattern: "manual",
+        progressionWeek: "1",
+        audioCue: "on",
         weeklyBudget: 1500,
-        staplePrices: { ...DEFAULT_STAPLE_PRICES },
-        mealSuggestor: {
-          slot: 'meal1',
-          staple: 'kamande'
+        batchServings: 8,
+        servingsPerDay: 2,
+        batchPeople: 1,
+        activeProfile: "person_1",
+        profiles: {
+          person_1: {
+            name: "Sammy",
+            heightCm: 168,
+            startKg: 91,
+            currentKg: 91,
+            targetKg: 75,
+            prefProtein: "kamande",
+            prefStarch: "sweet_potato",
+            weightLog: [{ date: "Baseline", kg: 91, note: "Starting weight" }]
+          },
+          person_2: {
+            name: "Family Member 2",
+            heightCm: 165,
+            startKg: 78,
+            currentKg: 78,
+            targetKg: 65,
+            prefProtein: "soya",
+            prefStarch: "ugali",
+            weightLog: [{ date: "Baseline", kg: 78, note: "Starting weight" }]
+          },
+          person_3: {
+            name: "Family Member 3",
+            heightCm: 172,
+            startKg: 84,
+            currentKg: 84,
+            targetKg: 74,
+            prefProtein: "kamande",
+            prefStarch: "ugali",
+            weightLog: [{ date: "Baseline", kg: 84, note: "Starting weight" }]
+          }
         },
-        checks: {},
-        timer: {
-          mode: 'wk1_2',
-          day: 'Monday',
-          session: 'wakeup',
-          muted: false
-        }
+        marketItems: DEFAULT_MARKET_ITEMS.map((x) => ({ ...x })),
+        dayChecks: {}
       };
 
-      function sanitizePriceMap(rawPrices) {
-        const out = { ...DEFAULT_STAPLE_PRICES };
-        if (!rawPrices || typeof rawPrices !== 'object') return out;
-        Object.keys(DEFAULT_STAPLE_PRICES).forEach(key => {
-          const val = Number(rawPrices[key]);
-          if (Number.isFinite(val) && val >= 0) {
-            out[key] = val;
-          }
-        });
-        return out;
+      function cloneDefaults() {
+        return JSON.parse(JSON.stringify(DEFAULT_STATE));
       }
 
-      function sanitizeState(parsed) {
-        const safe = parsed && typeof parsed === 'object' ? parsed : {};
-        const parsedBudget = Number(safe.weeklyBudget);
-        const safeBudget = Number.isFinite(parsedBudget) && parsedBudget >= 0 ? parsedBudget : 1500;
-        const rawSlot = safe.mealSuggestor && typeof safe.mealSuggestor.slot === 'string' ? safe.mealSuggestor.slot : 'meal1';
-        const rawStaple = safe.mealSuggestor && typeof safe.mealSuggestor.staple === 'string' ? safe.mealSuggestor.staple : 'kamande';
-
+      function normalizeState(parsed) {
+        const base = cloneDefaults();
+        if (!parsed || typeof parsed !== "object") return base;
+        const mergedProfiles = { ...base.profiles };
+        if (parsed.profiles && typeof parsed.profiles === "object") {
+          ["person_1", "person_2", "person_3"].forEach((k) => {
+            if (parsed.profiles[k] && typeof parsed.profiles[k] === "object") {
+              mergedProfiles[k] = {
+                ...base.profiles[k],
+                ...parsed.profiles[k],
+                prefProtein: parsed.profiles[k].prefProtein === "soya" ? "soya" : "kamande",
+                prefStarch: parsed.profiles[k].prefStarch === "ugali" ? "ugali" : "sweet_potato",
+                weightLog: Array.isArray(parsed.profiles[k].weightLog)
+                  ? parsed.profiles[k].weightLog
+                  : base.profiles[k].weightLog
+              };
+            }
+          });
+        }
         return {
-          ...defaultState,
-          ...safe,
-          appName: 'ShiftFit 75',
-          theme: safe.theme === 'light' ? 'light' : 'dark',
-          activeNav: ['daily', 'timer', 'budget'].includes(safe.activeNav) ? safe.activeNav : 'daily',
-          selectedDay: DAYS_DATA[safe.selectedDay] ? safe.selectedDay : 'Monday',
-          shiftPreset: ['day', 'swing', 'night', 'custom'].includes(safe.shiftPreset) ? safe.shiftPreset : 'day',
-          shiftStartTime: typeof safe.shiftStartTime === 'string' && safe.shiftStartTime.includes(':') ? safe.shiftStartTime : '07:30',
-          shiftLengthHours: [8, 9, 10, 12].includes(Number(safe.shiftLengthHours)) ? Number(safe.shiftLengthHours) : 9,
-          walkBufferMins: [15, 30, 45].includes(Number(safe.walkBufferMins)) ? Number(safe.walkBufferMins) : 30,
-          wakeTime: typeof safe.wakeTime === 'string' && safe.wakeTime.includes(':') ? safe.wakeTime : '05:30',
-          customWakeOverride: !!safe.customWakeOverride,
-          bannerDismissed: !!safe.bannerDismissed,
-          currentWeight: Number.isFinite(parseFloat(safe.currentWeight)) ? parseFloat(safe.currentWeight) : 91.0,
-          weeklyBudget: safeBudget,
-          staplePrices: sanitizePriceMap(safe.staplePrices),
-          mealSuggestor: {
-            slot: ['meal1', 'meal2_active', 'meal2_sleep'].includes(rawSlot) ? rawSlot : 'meal1',
-            staple: ['kamande', 'soya', 'swap_protein'].includes(rawStaple) ? rawStaple : 'kamande'
-          },
-          checks: safe.checks && typeof safe.checks === 'object' ? { ...safe.checks } : {},
-          timer: {
-            ...defaultState.timer,
-            ...(safe.timer && typeof safe.timer === 'object' ? safe.timer : {})
-          }
+          ...base,
+          activeTab: ["profile_shifts", "workouts_timer", "meals_budget", "weekly_plan", "backup_pwa"].includes(parsed.activeTab)
+            ? parsed.activeTab
+            : "profile_shifts",
+          theme: ["system", "light", "dark"].includes(parsed.theme) ? parsed.theme : "system",
+          offDay: Boolean(parsed.offDay),
+          mealCadence: parsed.mealCadence === "3" ? "3" : "2",
+          activeDay: DAYS.includes(parsed.activeDay) ? parsed.activeDay : "Monday",
+          wakeTime: typeof parsed.wakeTime === "string" && parsed.wakeTime ? parsed.wakeTime : "05:30",
+          sleepTime: typeof parsed.sleepTime === "string" && parsed.sleepTime ? parsed.sleepTime : "22:00",
+          mealGapHours: Math.max(3, Math.min(12, parseFloat(parsed.mealGapHours) || 7)),
+          commuteBufferMin: Math.max(-120, Math.min(180, parseInt(parsed.commuteBufferMin, 10) || 0)),
+          meal2Context: parsed.meal2Context === "sleep_soon" ? "sleep_soon" : "active",
+          rotationPattern: ["manual", "4on2off", "223"].includes(parsed.rotationPattern)
+            ? parsed.rotationPattern
+            : "manual",
+          progressionWeek: ["1", "2", "3", "4", "5"].includes(String(parsed.progressionWeek))
+            ? String(parsed.progressionWeek)
+            : "1",
+          audioCue: parsed.audioCue === "off" ? "off" : "on",
+          weeklyBudget: Math.max(0, parseFloat(parsed.weeklyBudget) || 0),
+          batchServings: Math.max(1, Math.min(60, parseFloat(parsed.batchServings) || 8)),
+          servingsPerDay: Math.max(0.5, Math.min(6, parseFloat(parsed.servingsPerDay) || 2)),
+          batchPeople: Math.max(1, Math.min(12, parseInt(parsed.batchPeople, 10) || 1)),
+          activeProfile: ["person_1", "person_2", "person_3"].includes(parsed.activeProfile)
+            ? parsed.activeProfile
+            : "person_1",
+          profiles: mergedProfiles,
+          marketItems: Array.isArray(parsed.marketItems) && parsed.marketItems.length
+            ? parsed.marketItems.map((it, i) => ({
+                id: String(it.id || "item_" + i),
+                name: String(it.name || "Market Item"),
+                cost: Math.max(0, parseFloat(it.cost) || 0),
+                checked: Boolean(it.checked)
+              }))
+            : base.marketItems,
+          dayChecks: parsed.dayChecks && typeof parsed.dayChecks === "object" ? parsed.dayChecks : {}
         };
       }
 
       function loadState() {
         try {
-          const raw = safeStorage.getItem(STORAGE_KEY);
-          if (!raw) return sanitizeState(defaultState);
-          return sanitizeState(JSON.parse(raw));
-        } catch (err) {
-          return sanitizeState(defaultState);
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (!raw) return cloneDefaults();
+          return normalizeState(JSON.parse(raw));
+        } catch (_) {
+          return cloneDefaults();
         }
       }
 
       let state = loadState();
 
-      function saveState(toastMsg) {
+      function saveState() {
         try {
-          safeStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-          if (toastMsg) showToast(toastMsg);
-        } catch (err) {
-          // Safe no-op
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        } catch (_) {}
+      }
+
+      function applyTheme() {
+        const prefersDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+        const useDark = state.theme === "dark" || (state.theme === "system" && prefersDark);
+        document.body.classList.toggle("dark", useDark);
+      }
+
+      function playBeep() {
+        if (state.audioCue !== "on") return;
+        try {
+          const AudioCtx = window.AudioContext || window.webkitAudioContext;
+          if (!AudioCtx) return;
+          const ctx = new AudioCtx();
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = "sine";
+          osc.frequency.value = 880;
+          gain.gain.value = 0.08;
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start();
+          setTimeout(() => {
+            osc.stop();
+            ctx.close();
+          }, 180);
+        } catch (_) {}
+      }
+
+      function parseTimeToMinutes(hhmm, fallbackMinutes) {
+        if (!hhmm || typeof hhmm !== "string" || !hhmm.includes(":")) return fallbackMinutes;
+        const parts = hhmm.split(":");
+        const h = parseInt(parts[0], 10);
+        const m = parseInt(parts[1], 10);
+        if (Number.isNaN(h) || Number.isNaN(m)) return fallbackMinutes;
+        return ((h % 24) * 60 + (m % 60) + 1440) % 1440;
+      }
+
+      function formatMinutesToTime(totalMinutes) {
+        const mins = ((Math.round(totalMinutes) % 1440) + 1440) % 1440;
+        const h24 = Math.floor(mins / 60);
+        const m = mins % 60;
+        const period = h24 >= 12 ? "PM" : "AM";
+        const h12 = h24 % 12 === 0 ? 12 : h24 % 12;
+        return `${h12}:${String(m).padStart(2, "0")} ${period}`;
+      }
+
+      function getPortionScale(profile) {
+        const h = parseFloat(profile.heightCm) || 168;
+        const w = parseFloat(profile.currentKg) || 80;
+        const raw = (h / 168) * 0.45 + (w / 80) * 0.55;
+        return Math.min(1.35, Math.max(0.75, raw));
+      }
+
+      function formatGrams(baseGrams, scale) {
+        return `${Math.round((baseGrams * scale) / 5) * 5} g`;
+      }
+
+      function formatMl(baseMl, scale) {
+        return `${Math.round((baseMl * scale) / 10) * 10} ml`;
+      }
+
+      function getProgressionConfig() {
+        const map = {
+          "1": { label: "Week 1 (Form & Base)", work: 40, rest: 20, rounds: 3, cue: "Clean form, steady breathing, full range of motion." },
+          "2": { label: "Week 2 (Tempo & Pauses)", work: 40, rest: 20, rounds: 3, cue: "3s eccentric lower + 1–2s pause at peak tension." },
+          "3": { label: "Week 3 (Work Density)", work: 45, rest: 15, rounds: 3, cue: "45s work / 15s rest at controlled tempo." },
+          "4": { label: "Week 4 (Leverage & Volume)", work: 45, rest: 15, rounds: 4, cue: "Harder bodyweight leverage; up to 4 wake-up rounds." },
+          "5": { label: "Week 5 (Deload Reset)", work: 35, rest: 25, rounds: 3, cue: "Lighter deload volume before starting a fresh 4-week block." }
+        };
+        return map[state.progressionWeek] || map["1"];
+      }
+
+      // DOM references
+      const tabButtons = document.querySelectorAll("button.tab-btn");
+      const tabPanels = document.querySelectorAll(".tab-panel");
+      const themeSelect = document.getElementById("themeSelect");
+      const offDayToggle = document.getElementById("offDayToggle");
+      const offDayPill = document.getElementById("offDayPill");
+      const workoutCard = document.getElementById("workoutCard");
+      const dayTypeBadge = document.getElementById("dayTypeBadge");
+      const workoutModeBadge = document.getElementById("workoutModeBadge");
+      const budgetCadenceBadge = document.getElementById("budgetCadenceBadge");
+      const mealCadenceSelect = document.getElementById("mealCadenceSelect");
+
+      const profileSelect = document.getElementById("profileSelect");
+      const profileNameInput = document.getElementById("profileNameInput");
+      const heightCmInput = document.getElementById("heightCmInput");
+      const startWeightInput = document.getElementById("startWeightInput");
+      const currentWeightInput = document.getElementById("currentWeightInput");
+      const targetWeightInput = document.getElementById("targetWeightInput");
+      const prefProteinSelect = document.getElementById("prefProteinSelect");
+      const prefStarchSelect = document.getElementById("prefStarchSelect");
+      const profileSummary = document.getElementById("profileSummary");
+
+      const wakeTimeInput = document.getElementById("wakeTimeInput");
+      const sleepTimeInput = document.getElementById("sleepTimeInput");
+      const mealGapInput = document.getElementById("mealGapInput");
+      const commuteBufferInput = document.getElementById("commuteBufferInput");
+      const meal2ContextSelect = document.getElementById("meal2ContextSelect");
+      const rotationPatternSelect = document.getElementById("rotationPatternSelect");
+      const scheduleTimelineBox = document.getElementById("scheduleTimelineBox");
+      const hydrationCaffeineBox = document.getElementById("hydrationCaffeineBox");
+
+      const progressionWeekSelect = document.getElementById("progressionWeekSelect");
+      const audioCueSelect = document.getElementById("audioCueSelect");
+      const dynamicWorkoutBox = document.getElementById("dynamicWorkoutBox");
+
+      const weeklyBudgetInput = document.getElementById("weeklyBudgetInput");
+      const newItemName = document.getElementById("newItemName");
+      const newItemCost = document.getElementById("newItemCost");
+      const addItemBtn = document.getElementById("addItemBtn");
+      const resetChecklistBtn = document.getElementById("resetChecklistBtn");
+      const plannedTotalVal = document.getElementById("plannedTotalVal");
+      const budgetBalanceVal = document.getElementById("budgetBalanceVal");
+      const costPerMealVal = document.getElementById("costPerMealVal");
+      const mealSuggestorBox = document.getElementById("mealSuggestorBox");
+      const marketChecklistHeading = document.getElementById("marketChecklistHeading");
+      const marketChecklist = document.getElementById("marketChecklist");
+
+      const batchServingsInput = document.getElementById("batchServingsInput");
+      const servingsPerDayInput = document.getElementById("servingsPerDayInput");
+      const batchPeopleInput = document.getElementById("batchPeopleInput");
+      const batchPortionerBox = document.getElementById("batchPortionerBox");
+
+      const dayTabs = document.getElementById("dayTabs");
+      const dayChecklist = document.getElementById("dayChecklist");
+      const jumpTodayBtn = document.getElementById("jumpTodayBtn");
+      const clearDayTicksBtn = document.getElementById("clearDayTicksBtn");
+
+      const logWeightInput = document.getElementById("logWeightInput");
+      const logWeightNote = document.getElementById("logWeightNote");
+      const addWeightLogBtn = document.getElementById("addWeightLogBtn");
+      const weightLogList = document.getElementById("weightLogList");
+
+      const exportJsonBtn = document.getElementById("exportJsonBtn");
+      const downloadJsonBtn = document.getElementById("downloadJsonBtn");
+      const importJsonBtn = document.getElementById("importJsonBtn");
+      const uploadJsonFile = document.getElementById("uploadJsonFile");
+      const resetAllStateBtn = document.getElementById("resetAllStateBtn");
+      const jsonBackupBox = document.getElementById("jsonBackupBox");
+      const backupStatusMsg = document.getElementById("backupStatusMsg");
+      const pwaStatusBadge = document.getElementById("pwaStatusBadge");
+      const pwaInfoText = document.getElementById("pwaInfoText");
+      const downloadSvgIconBtn = document.getElementById("downloadSvgIconBtn");
+      const downloadPngIconBtn = document.getElementById("downloadPngIconBtn");
+      const iconDownloadStatusMsg = document.getElementById("iconDownloadStatusMsg");
+
+      const SHIFTFIT_ICON_SVG =
+        `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="512" height="512">` +
+        `<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1">` +
+        `<stop offset="0%" stop-color="#0f766e"/><stop offset="100%" stop-color="#115e59"/>` +
+        `</linearGradient></defs>` +
+        `<rect width="128" height="128" rx="28" fill="url(#g)"/>` +
+        `<circle cx="64" cy="64" r="44" fill="none" stroke="#ccfbf1" stroke-width="7" stroke-opacity="0.3"/>` +
+        `<path d="M64 20 A44 44 0 1 1 23 80" fill="none" stroke="#f59e0b" stroke-width="8" stroke-linecap="round"/>` +
+        `<polygon points="96,19 107,26 93,31" fill="#f59e0b"/>` +
+        `<polygon points="20,76 31,81 21,91" fill="#5eead4"/>` +
+        `<path d="M70 36 L47 68 H63 L57 92 L82 60 H66 Z" fill="#ffffff"/>` +
+        `</svg>`;
+
+      const SHIFTFIT_ICON_DATA_URI =
+        "data:image/svg+xml;charset=utf-8," + encodeURIComponent(SHIFTFIT_ICON_SVG);
+
+      function injectDynamicManifest() {
+        try {
+          if (document.getElementById("dynamicPwaManifest")) return;
+          const manifestObj = {
+            name: "ShiftFit — Rotational Shift Workout, Meal & Budget PWA",
+            short_name: "ShiftFit",
+            start_url: "./",
+            display: "standalone",
+            background_color: "#0b1120",
+            theme_color: "#0f766e",
+            icons: [
+              {
+                src: SHIFTFIT_ICON_DATA_URI,
+                sizes: "any",
+                type: "image/svg+xml",
+                purpose: "any maskable"
+              }
+            ]
+          };
+          const blob = new Blob([JSON.stringify(manifestObj)], { type: "application/manifest+json" });
+          const manifestUrl = URL.createObjectURL(blob);
+          const link = document.createElement("link");
+          link.id = "dynamicPwaManifest";
+          link.rel = "manifest";
+          link.href = manifestUrl;
+          document.head.appendChild(link);
+        } catch (_) {}
+      }
+
+      // Sequenced timer state
+      const SHIFT_EXERCISES = [
+        "🏃 Jumping Jacks / Step Jacks",
+        "🏋️ Bodyweight Squats",
+        "💪 Push-Ups",
+        "🦵 Reverse Lunges",
+        "🧘 Forearm Plank"
+      ];
+      const OFF_BLOCKS = [
+        "🚶 Brisk Walk & Dynamic Mobility (10:00)",
+        "🧘 Gentle Core, Hip & Thoracic Flow (10:00)"
+      ];
+
+      let timerPhase = "work"; // "work" | "rest"
+      let timerRound = 1;
+      let timerStep = 0;
+      let timerSeconds = 40;
+      let timerRunning = false;
+      let timerInterval = null;
+
+      const timerClock = document.getElementById("timerClock");
+      const timerStartBtn = document.getElementById("timerStartBtn");
+      const timerSkipBtn = document.getElementById("timerSkipBtn");
+      const timerResetBtn = document.getElementById("timerResetBtn");
+      const timerPhaseLabel = document.getElementById("timerPhaseLabel");
+      const timerExerciseLabel = document.getElementById("timerExerciseLabel");
+
+      function renderTimerClock() {
+        const s = Math.max(0, timerSeconds);
+        const mins = Math.floor(s / 60);
+        const secs = s % 60;
+        timerClock.textContent = `${String(mins).padStart(2, "0")}:${String(secs).padStart(2, "0")}`;
+      }
+
+      function syncTimerToCurrentMode(resetPosition) {
+        const cfg = getProgressionConfig();
+        if (resetPosition) {
+          timerPhase = "work";
+          timerRound = 1;
+          timerStep = 0;
+        }
+        if (state.offDay) {
+          timerSeconds = 600;
+          timerPhaseLabel.textContent = `🧘 Off-Day Block ${timerStep + 1} / ${OFF_BLOCKS.length}`;
+          timerExerciseLabel.textContent = OFF_BLOCKS[timerStep % OFF_BLOCKS.length];
+        } else {
+          timerSeconds = timerPhase === "work" ? cfg.work : cfg.rest;
+          const phaseWord = timerPhase === "work" ? "🔥 Work" : "😮‍💨 Rest";
+          timerPhaseLabel.textContent = `⏱️ ${phaseWord} — Round ${timerRound} / ${cfg.rounds} (${cfg.work}s/${cfg.rest}s)`;
+          timerExerciseLabel.textContent = SHIFT_EXERCISES[timerStep % SHIFT_EXERCISES.length];
+        }
+        renderTimerClock();
+      }
+
+      function advanceTimerStep() {
+        playBeep();
+        const cfg = getProgressionConfig();
+        if (state.offDay) {
+          if (timerStep + 1 < OFF_BLOCKS.length) {
+            timerStep += 1;
+            timerSeconds = 600;
+            syncTimerToCurrentMode(false);
+          } else {
+            stopTimer();
+            timerPhaseLabel.textContent = "✅ Off-Day Recovery Blocks Complete";
+            timerSeconds = 600;
+            renderTimerClock();
+          }
+          return;
+        }
+        if (timerPhase === "work") {
+          timerPhase = "rest";
+          timerSeconds = cfg.rest;
+        } else {
+          timerPhase = "work";
+          if (timerStep + 1 < SHIFT_EXERCISES.length) {
+            timerStep += 1;
+          } else {
+            timerStep = 0;
+            if (timerRound < cfg.rounds) {
+              timerRound += 1;
+            } else {
+              stopTimer();
+              timerPhaseLabel.textContent = `✅ All ${cfg.rounds} Rounds Complete`;
+              timerSeconds = cfg.work;
+              renderTimerClock();
+              return;
+            }
+          }
+          timerSeconds = cfg.work;
+        }
+        syncTimerToCurrentMode(false);
+      }
+
+      function stopTimer() {
+        timerRunning = false;
+        timerStartBtn.textContent = "▶️ Start";
+        if (timerInterval) {
+          clearInterval(timerInterval);
+          timerInterval = null;
         }
       }
 
-      function exportProgressJson() {
-        const payload = {
-          exportedAt: new Date().toISOString(),
-          goal: { height: "5'6\"", startKg: 91, targetKg: 75, weeklyBudgetKES: 1500 },
-          data: state
-        };
-        triggerTextFileDownload('shiftfit-75-backup.json', JSON.stringify(payload, null, 2), 'application/json');
-        const statusEl = document.getElementById('backupStatusText');
-        if (statusEl) statusEl.textContent = `Last exported: ${new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}`;
+      timerStartBtn.addEventListener("click", () => {
+        if (timerRunning) {
+          stopTimer();
+          return;
+        }
+        timerRunning = true;
+        timerStartBtn.textContent = "⏸️ Pause";
+        timerInterval = setInterval(() => {
+          if (timerSeconds > 1) {
+            timerSeconds -= 1;
+            renderTimerClock();
+          } else {
+            advanceTimerStep();
+          }
+        }, 1000);
+      });
+
+      timerSkipBtn.addEventListener("click", () => {
+        advanceTimerStep();
+      });
+
+      timerResetBtn.addEventListener("click", () => {
+        stopTimer();
+        syncTimerToCurrentMode(true);
+      });
+
+      function setBackupStatus(msg, isError) {
+        backupStatusMsg.textContent = msg;
+        backupStatusMsg.classList.toggle("error", Boolean(isError));
       }
 
-      function importProgressJson(file) {
+      function renderActiveTab() {
+        tabButtons.forEach((btn) => {
+          btn.classList.toggle("active", btn.dataset.tab === state.activeTab);
+        });
+        tabPanels.forEach((panel) => {
+          panel.classList.toggle("active", panel.id === "tab-" + state.activeTab);
+        });
+      }
+
+      function renderProfileAndWeightLog() {
+        const p = state.profiles[state.activeProfile] || state.profiles.person_1;
+        profileSelect.value = state.activeProfile;
+        profileNameInput.value = p.name;
+        heightCmInput.value = p.heightCm;
+        startWeightInput.value = p.startKg;
+        currentWeightInput.value = p.currentKg;
+        targetWeightInput.value = p.targetKg;
+        prefProteinSelect.value = p.prefProtein || "kamande";
+        prefStarchSelect.value = p.prefStarch || "sweet_potato";
+        logWeightInput.value = p.currentKg;
+
+        const hCm = parseFloat(p.heightCm) || 0;
+        const startKg = parseFloat(p.startKg) || 0;
+        const currKg = parseFloat(p.currentKg) || 0;
+        const targKg = parseFloat(p.targetKg) || 0;
+        const hMeters = hCm / 100;
+        const bmi = hMeters > 0 && currKg > 0 ? (currKg / (hMeters * hMeters)).toFixed(1) : "—";
+        const totalInches = hCm > 0 ? hCm / 2.54 : 0;
+        const ft = Math.floor(totalInches / 12);
+        const inch = Math.round(totalInches % 12);
+        const diffFromStart = (currKg - startKg).toFixed(1);
+        const diffToTarget = (targKg - currKg).toFixed(1);
+        const scalePct = Math.round(getPortionScale(p) * 100);
+
+        const proteinLabel = p.prefProtein === "soya" ? "🌱 Soya Beans" : "🫘 Kamande";
+        const starchLabel = p.prefStarch === "ugali" ? "🌾 Ugali" : "🍠 Sweet Potato";
+
+        profileSummary.innerHTML =
+          `👤 <strong>${p.name}</strong> · 📏 Height: <strong>${hCm} cm (${ft}'${inch}")</strong> · ` +
+          `📍 Current: <strong>${currKg} kg</strong> (📊 BMI <strong>${bmi}</strong>) · 🎯 Target: <strong>${targKg} kg</strong><br>` +
+          `📉 From Start: <strong>${Number(diffFromStart) > 0 ? "+" + diffFromStart : diffFromStart} kg</strong> · ` +
+          `🏁 To Target: <strong>${Number(diffToTarget) < 0 ? Math.abs(diffToTarget) + " kg to lose" : Number(diffToTarget) > 0 ? "+" + diffToTarget + " kg to gain" : "Goal reached"}</strong> · ` +
+          `🍽️ Portion Scale: <strong>${scalePct}%</strong> · Staples: <strong>${proteinLabel}</strong> + <strong>${starchLabel}</strong>`;
+
+        weightLogList.innerHTML = "";
+        const entries = Array.isArray(p.weightLog) ? p.weightLog : [];
+        entries.slice().reverse().forEach((entry) => {
+          const row = document.createElement("div");
+          row.className = "check-item";
+          row.innerHTML =
+            `<span>⚖️ <strong>${entry.kg} kg</strong> <span class="muted-note">(${entry.date})</span>${entry.note ? " — " + entry.note : ""}</span>` +
+            `<span class="muted-note">${p.name}</span>`;
+          weightLogList.appendChild(row);
+        });
+      }
+
+      function renderScheduleAndWorkout() {
+        const isOff = Boolean(state.offDay);
+        const isThreeMeals = state.mealCadence === "3";
+        const p = state.profiles[state.activeProfile] || state.profiles.person_1;
+        const scale = getPortionScale(p);
+        const cfg = getProgressionConfig();
+
+        themeSelect.value = state.theme;
+        offDayToggle.checked = isOff;
+        offDayPill.classList.toggle("is-off-day", isOff);
+        workoutCard.classList.toggle("off-day-highlight", isOff);
+        mealCadenceSelect.value = state.mealCadence;
+        wakeTimeInput.value = state.wakeTime;
+        sleepTimeInput.value = state.sleepTime;
+        mealGapInput.value = state.mealGapHours;
+        commuteBufferInput.value = state.commuteBufferMin;
+        meal2ContextSelect.value = state.meal2Context;
+        rotationPatternSelect.value = state.rotationPattern;
+        progressionWeekSelect.value = state.progressionWeek;
+        audioCueSelect.value = state.audioCue;
+
+        dayTypeBadge.textContent = isOff ? "🛌 OFF DAY (RECOVERY & PREP)" : "💼 ACTIVE SHIFT DAY";
+        dayTypeBadge.classList.toggle("off", isOff);
+
+        workoutModeBadge.textContent = isOff
+          ? "🚶 OFF-DAY WALK & MOBILITY"
+          : `🔥 ${cfg.label.toUpperCase()} (${cfg.work}s/${cfg.rest}s)`;
+        workoutModeBadge.classList.toggle("off", isOff);
+
+        budgetCadenceBadge.textContent = isThreeMeals ? "👨‍👩‍👧‍👦 ÷21 MEALS / WK" : "🍽️ ÷14 MEALS / WK";
+
+        const bufferMin = parseInt(state.commuteBufferMin, 10) || 0;
+        const wakeMin = parseTimeToMinutes(state.wakeTime, 330) + bufferMin;
+        const sleepMin = parseTimeToMinutes(state.sleepTime, 1320);
+        const gapMin = (parseFloat(state.mealGapHours) || 7) * 60;
+
+        const m1Min = wakeMin + 45;
+        const m2Min = m1Min + gapMin;
+        const m3Min = m2Min + gapMin;
+
+        const proteinText = p.prefProtein === "soya" ? "soya beans" : "kamande";
+        const starchText = p.prefStarch === "ugali" ? "ugali" : "boiled sweet potato";
+        const altStarchText = p.prefStarch === "ugali" ? "sweet potato" : "ugali";
+
+        const mealItems = [
+          `<li>🍽️ <strong>Meal 1 (Fuel Anchor — ${formatMinutesToTime(m1Min)}):</strong> 1 cup cooked ${proteinText} + ${formatGrams(165, scale)} ${starchText} (or ${altStarchText}) + 1.5 cups greens + ${formatMl(220, scale)} milk/mala${isOff ? " (relaxed off-day prep/walk)" : ""}.</li>`,
+          `<li>🥗 <strong>Meal 2 (~${state.mealGapHours || 7}h later — ${formatMinutesToTime(m2Min)}):</strong> ${
+            state.meal2Context === "sleep_soon"
+              ? `😴 Light recovery — 1 cup cooked kamande, soya beans, omena, or eggs + 1.5 cups greens + <strong>low/zero starch (0–${formatGrams(100, scale)} max)</strong> before sleep.`
+              : `⚡ Active fuel — 1 cup cooked ${proteinText} + ${formatGrams(130, scale)} ${starchText} + 1.5 cups greens + optional milk/mala.`
+          }</li>`
+        ];
+
+        if (isThreeMeals) {
+          mealItems.push(
+            `<li>👨‍👩‍👧‍👦 <strong>Meal 3 (Family Option — ${formatMinutesToTime(m3Min)}):</strong> Family plate with batch legumes, omena, or eggs + 1.5 cups greens + controlled starch (${formatGrams(80, scale)}–${formatGrams(120, scale)}; 1 tsp oil max per pan surface).</li>`
+          );
+        }
+
+        scheduleTimelineBox.classList.toggle("off", isOff);
+        scheduleTimelineBox.innerHTML =
+          `<div>🗓️ <strong>Timeline (${isOff ? "🛌 Off Day" : "💼 Shift"} · 🌅 Wake ${formatMinutesToTime(wakeMin)} · 🌙 Sleep ${formatMinutesToTime(sleepMin)}${bufferMin ? ` · 🚶 Buffer ${bufferMin > 0 ? "+" + bufferMin : bufferMin}m` : ""}):</strong></div>` +
+          `<ul>${mealItems.join("")}</ul>`;
+
+        const caffeineCutoffMin = sleepMin - 420; // 7 hours before target sleep
+        const windDownMin = sleepMin - 30;
+        hydrationCaffeineBox.className = state.meal2Context === "sleep_soon" ? "callout alert" : "callout";
+        hydrationCaffeineBox.innerHTML =
+          `<div>💧 <strong>Hydration, Caffeine Cutoff &amp; Wind-Down:</strong></div>` +
+          `<ul>` +
+          `<li>💧 <strong>Wake Hydration:</strong> ~${formatMl(500, scale)} water upon waking (${formatMinutesToTime(wakeMin)}), then unsweetened tea/coffee if desired.</li>` +
+          `<li>☕ <strong>Caffeine Cutoff (~7h pre-sleep):</strong> Stop tea/coffee by <strong>${formatMinutesToTime(caffeineCutoffMin)}</strong>.</li>` +
+          `<li>🌙 <strong>Wind-Down (${formatMinutesToTime(windDownMin)} → ${formatMinutesToTime(sleepMin)}):</strong> ${
+            state.meal2Context === "sleep_soon"
+              ? "Keep late meal light/low-starch and dim screens early for smooth sleep."
+              : "30-min low-light wind-down before sleep."
+          }</li>` +
+          `</ul>`;
+
+        if (!isOff) {
+          dynamicWorkoutBox.classList.remove("off");
+          dynamicWorkoutBox.innerHTML =
+            `<div>🔥 <strong>${cfg.label} — Shift Routine (${cfg.work}s work / ${cfg.rest}s rest × ${cfg.rounds} rounds):</strong></div>` +
+            `<ul>` +
+            `<li>🌅 <strong>Morning / Wake-Up:</strong> ${cfg.rounds} rounds (${cfg.work}s/${cfg.rest}s) — jumping jacks, bodyweight squats, push-ups, reverse lunges, forearm plank.</li>` +
+            `<li>🌙 <strong>Evening / Pre-Sleep:</strong> 3 rounds (${cfg.work}s/${cfg.rest}s) — glute bridges, bird-dog, bear crawl hold/step-backs, dead bug, steady mountain climbers.</li>` +
+            `<li>📈 <strong>Focus Cue:</strong> ${cfg.cue}</li>` +
+            `</ul>`;
+        } else {
+          dynamicWorkoutBox.classList.add("off");
+          dynamicWorkoutBox.innerHTML =
+            `<div>🛌 <strong>Off-Day Dynamic Routine (Workouts Swapped for Recovery &amp; Prep):</strong></div>` +
+            `<ul>` +
+            `<li>🚶 <strong>Morning Routine Swap:</strong> Brisk 20–30 min outdoor walk + full-body mobility stretching.</li>` +
+            `<li>🧘 <strong>Evening Routine Swap:</strong> 10-min gentle core &amp; posture flow (glute bridges, bird-dog, cat-cow, forearm plank) or full rest + batch soaking/boiling legumes &amp; chopping greens.</li>` +
+            `</ul>`;
+        }
+
+        if (!timerRunning) {
+          syncTimerToCurrentMode(false);
+        }
+      }
+
+      function renderBudgetAndMeals() {
+        const budget = Math.max(0, parseFloat(state.weeklyBudget) || 0);
+        weeklyBudgetInput.value = budget;
+        const mealsPerWeek = state.mealCadence === "3" ? 21 : 14;
+        const p = state.profiles[state.activeProfile] || state.profiles.person_1;
+        const scale = getPortionScale(p);
+
+        const planned = state.marketItems.reduce((sum, item) => sum + (parseFloat(item.cost) || 0), 0);
+        const balance = budget - planned;
+        const perMeal = mealsPerWeek > 0 ? planned / mealsPerWeek : 0;
+
+        plannedTotalVal.textContent = `KES ${Math.round(planned).toLocaleString()}`;
+        budgetBalanceVal.textContent = `${balance < 0 ? "-" : ""}KES ${Math.abs(Math.round(balance)).toLocaleString()}`;
+        budgetBalanceVal.classList.toggle("over", balance < 0);
+        costPerMealVal.textContent = `KES ${Math.round(perMeal).toLocaleString()}`;
+
+        const budgetTierNote =
+          balance < 0
+            ? `⚠️ Over budget by KES ${Math.abs(Math.round(balance)).toLocaleString()}—trim milk/extras or favor kamande, soya beans, sukuma/cabbage, and maize/sweet potatoes.`
+            : `✅ Budget cushion: KES ${Math.round(balance).toLocaleString()} (${mealsPerWeek} meals/wk reference). Keep oil at 1 tsp max per pan surface.`;
+
+        const proteinText = p.prefProtein === "soya" ? "soya beans" : "kamande";
+        const starchText = p.prefStarch === "ugali" ? "ugali" : "sweet potato";
+
+        mealSuggestorBox.className = balance < 0 ? "callout alert" : (state.offDay ? "callout off" : "callout");
+        mealSuggestorBox.innerHTML =
+          `<div>🍲 <strong>Dynamic Meal Suggestion (${state.offDay ? "🛌 Off Day" : "💼 Shift Day"} · 👤 ${p.name} · ${mealsPerWeek} meals/wk):</strong></div>` +
+          `<ul>` +
+          `<li>🍽️ <strong>Meal 1:</strong> 1 cup cooked ${proteinText} + ${formatGrams(165, scale)} ${starchText} + 1.5 cups greens + ${formatMl(220, scale)} milk/mala.</li>` +
+          `<li>🥗 <strong>Meal 2:</strong> 1 cup cooked kamande, soya beans, omena, or eggs + 1.5 cups greens + ${
+            state.meal2Context === "sleep_soon"
+              ? `😴 low/zero starch (0–${formatGrams(100, scale)} max) for sleep comfort`
+              : `⚡ ${formatGrams(130, scale)} starch for active hours ahead`
+          }.</li>` +
+          (mealsPerWeek === 21
+            ? `<li>👨‍👩‍👧‍👦 <strong>Meal 3 (Family):</strong> Batch legumes/omena/eggs + 1.5 cups greens + ${formatGrams(90, scale)} controlled starch.</li>`
+            : "") +
+          `<li>💰 <strong>Budget Note:</strong> ${budgetTierNote}</li>` +
+          `</ul>`;
+
+        const doneCount = state.marketItems.filter((x) => x.checked).length;
+        marketChecklistHeading.textContent = `🛒 Market & Batch-Prep Checklist (${doneCount}/${state.marketItems.length} done)`;
+
+        marketChecklist.innerHTML = "";
+        state.marketItems.forEach((item, idx) => {
+          const isHighCost = balance < 0 && (parseFloat(item.cost) || 0) >= 200;
+          const row = document.createElement("div");
+          row.className = "check-item" + (item.checked ? " done" : "") + (isHighCost ? " over-item" : "");
+
+          const lbl = document.createElement("label");
+          const cb = document.createElement("input");
+          cb.type = "checkbox";
+          cb.checked = Boolean(item.checked);
+          cb.addEventListener("change", () => {
+            state.marketItems[idx].checked = cb.checked;
+            saveState();
+            renderBudgetAndMeals();
+          });
+
+          const span = document.createElement("span");
+          span.className = "item-text";
+          span.textContent = item.name;
+
+          lbl.appendChild(cb);
+          lbl.appendChild(span);
+
+          const costInput = document.createElement("input");
+          costInput.type = "number";
+          costInput.min = "0";
+          costInput.step = "10";
+          costInput.value = item.cost;
+          costInput.style.width = "88px";
+          costInput.setAttribute("aria-label", `Cost for ${item.name}`);
+          costInput.addEventListener("input", () => {
+            state.marketItems[idx].cost = Math.max(0, parseFloat(costInput.value) || 0);
+            saveState();
+            renderBudgetAndMeals();
+          });
+
+          row.appendChild(lbl);
+          row.appendChild(costInput);
+          marketChecklist.appendChild(row);
+        });
+
+        batchServingsInput.value = state.batchServings;
+        servingsPerDayInput.value = state.servingsPerDay;
+        batchPeopleInput.value = state.batchPeople;
+
+        const dailyDemand = Math.max(0.25, (parseFloat(state.servingsPerDay) || 2) * (parseInt(state.batchPeople, 10) || 1));
+        const daysCovered = ((parseFloat(state.batchServings) || 8) / dailyDemand).toFixed(1);
+        batchPortionerBox.className = "callout";
+        batchPortionerBox.innerHTML =
+          `🧮 <strong>Batch Coverage:</strong> <strong>${state.batchServings} servings</strong> at <strong>${dailyDemand} servings/day</strong> total ` +
+          `covers approximately <strong>${daysCovered} days</strong> (${state.mealCadence === "3" ? "3-meal family mode" : "2-meal shift mode"}).`;
+      }
+
+      function isDayOffInPattern(dayIndex) {
+        if (state.rotationPattern === "4on2off") {
+          return (dayIndex % 6) >= 4;
+        }
+        if (state.rotationPattern === "223") {
+          return dayIndex === 5 || dayIndex === 6;
+        }
+        return Boolean(state.offDay);
+      }
+
+      function getDayTasks(dayName, dayIndex) {
+        const isOff = isDayOffInPattern(dayIndex);
+        const isThree = state.mealCadence === "3";
+        const tasks = [
+          {
+            key: `${state.activeProfile}_${dayName}_morn`,
+            text: isOff
+              ? `🚶 Morning (${dayName} Off Day): Brisk 20–30 min walk + full-body mobility stretching`
+              : `🔥 Morning (${dayName} Shift): Wake-up bodyweight & core circuit`
+          },
+          {
+            key: `${state.activeProfile}_${dayName}_meal1`,
+            text: `🍽️ Meal 1 (Fuel Anchor): Cooked protein + starch + 1.5 cups greens + milk/mala`
+          },
+          {
+            key: `${state.activeProfile}_${dayName}_meal2`,
+            text: `🥗 Meal 2 (~${state.mealGapHours || 7}h later): Protein + 1.5 cups greens (${state.meal2Context === "sleep_soon" ? "😴 low/zero starch" : "⚡ standard starch"})`
+          }
+        ];
+        if (isThree) {
+          tasks.push({
+            key: `${state.activeProfile}_${dayName}_meal3`,
+            text: `👨‍👩‍👧‍👦 Meal 3 (Family): Batch legumes/omena/eggs + greens + controlled starch`
+          });
+        }
+        tasks.push({
+          key: `${state.activeProfile}_${dayName}_eve`,
+          text: isOff
+            ? `🧘 Evening (${dayName} Off Day): 10-min gentle core/posture flow or rest + legume/greens prep`
+            : `💪 Evening (${dayName} Shift): Posterior-chain & core toning`
+        });
+        return tasks;
+      }
+
+      function renderDaySchedule() {
+        dayTabs.innerHTML = "";
+        DAYS.forEach((d, idx) => {
+          const tasksForDay = getDayTasks(d, idx);
+          const doneCount = tasksForDay.filter((t) => Boolean(state.dayChecks[t.key])).length;
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "day-tab" + (state.activeDay === d ? " active" : "");
+          btn.textContent = `${d.slice(0, 3)} (${doneCount}/${tasksForDay.length})`;
+          btn.addEventListener("click", () => {
+            state.activeDay = d;
+            saveState();
+            renderDaySchedule();
+          });
+          dayTabs.appendChild(btn);
+        });
+
+        const dayIdx = Math.max(0, DAYS.indexOf(state.activeDay));
+        const tasks = getDayTasks(state.activeDay, dayIdx);
+        dayChecklist.innerHTML = "";
+        tasks.forEach((t) => {
+          const isDone = Boolean(state.dayChecks[t.key]);
+          const row = document.createElement("div");
+          row.className = "check-item" + (isDone ? " done" : "");
+
+          const lbl = document.createElement("label");
+          const cb = document.createElement("input");
+          cb.type = "checkbox";
+          cb.checked = isDone;
+          cb.addEventListener("change", () => {
+            state.dayChecks[t.key] = cb.checked;
+            saveState();
+            renderDaySchedule();
+          });
+
+          const span = document.createElement("span");
+          span.className = "item-text";
+          span.textContent = t.text;
+
+          lbl.appendChild(cb);
+          lbl.appendChild(span);
+          row.appendChild(lbl);
+          dayChecklist.appendChild(row);
+        });
+      }
+
+      function renderPwaInfo() {
+        injectDynamicManifest();
+        const isSecure = window.isSecureContext || location.protocol === "https:" || location.hostname === "localhost";
+        pwaStatusBadge.textContent = isSecure ? "📱 PWA CAPABLE" : "📄 LOCAL FILE MODE";
+        pwaInfoText.textContent = isSecure
+          ? "Running in a secure context with dynamic Web App Manifest + ShiftFit SVG icon attached; Service Workers are supported when served over HTTPS."
+          : "Opened from a local file or non-HTTPS context: localStorage persistence, SVG/PNG icon exports, and JSON backup/restore work directly, while Service Worker registration activates when hosted over HTTPS.";
+      }
+
+      function renderAll() {
+        applyTheme();
+        renderActiveTab();
+        renderProfileAndWeightLog();
+        renderScheduleAndWorkout();
+        renderBudgetAndMeals();
+        renderDaySchedule();
+        renderPwaInfo();
+      }
+
+      // Tab listeners
+      tabButtons.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          state.activeTab = btn.dataset.tab;
+          saveState();
+          renderActiveTab();
+        });
+      });
+
+      // Header & mode listeners
+      themeSelect.addEventListener("change", () => {
+        state.theme = themeSelect.value;
+        saveState();
+        applyTheme();
+      });
+
+      if (window.matchMedia) {
+        window.matchMedia("(prefers-color-scheme: dark)").addEventListener("change", () => {
+          if (state.theme === "system") applyTheme();
+        });
+      }
+
+      if (downloadSvgIconBtn) {
+        downloadSvgIconBtn.addEventListener("click", () => {
+          try {
+            const blob = new Blob([SHIFTFIT_ICON_SVG], { type: "image/svg+xml;charset=utf-8" });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement("a");
+            a.href = url;
+            a.download = "shiftfit-icon.svg";
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
+            if (iconDownloadStatusMsg) {
+              iconDownloadStatusMsg.textContent = "✅ Downloaded shiftfit-icon.svg.";
+              iconDownloadStatusMsg.classList.remove("error");
+            }
+          } catch (_) {
+            if (iconDownloadStatusMsg) {
+              iconDownloadStatusMsg.textContent = "⚠️ Could not trigger SVG download in this browser context.";
+              iconDownloadStatusMsg.classList.add("error");
+            }
+          }
+        });
+      }
+
+      if (downloadPngIconBtn) {
+        downloadPngIconBtn.addEventListener("click", () => {
+          try {
+            const img = new Image();
+            img.onload = () => {
+              const canvas = document.createElement("canvas");
+              canvas.width = 512;
+              canvas.height = 512;
+              const ctx = canvas.getContext("2d");
+              ctx.drawImage(img, 0, 0, 512, 512);
+              canvas.toBlob((pngBlob) => {
+                if (!pngBlob) return;
+                const pngUrl = URL.createObjectURL(pngBlob);
+                const a = document.createElement("a");
+                a.href = pngUrl;
+                a.download = "shiftfit-icon-512.png";
+                document.body.appendChild(a);
+                a.click();
+                document.body.removeChild(a);
+                URL.revokeObjectURL(pngUrl);
+                if (iconDownloadStatusMsg) {
+                  iconDownloadStatusMsg.textContent = "✅ Downloaded shiftfit-icon-512.png.";
+                  iconDownloadStatusMsg.classList.remove("error");
+                }
+              }, "image/png");
+            };
+            img.src = SHIFTFIT_ICON_DATA_URI;
+          } catch (_) {
+            if (iconDownloadStatusMsg) {
+              iconDownloadStatusMsg.textContent = "⚠️ Could not render PNG download in this browser context.";
+              iconDownloadStatusMsg.classList.add("error");
+            }
+          }
+        });
+      }
+
+      offDayToggle.addEventListener("change", () => {
+        stopTimer();
+        state.offDay = offDayToggle.checked;
+        saveState();
+        syncTimerToCurrentMode(true);
+        renderAll();
+      });
+
+      mealCadenceSelect.addEventListener("change", () => {
+        state.mealCadence = mealCadenceSelect.value === "3" ? "3" : "2";
+        saveState();
+        renderAll();
+      });
+
+      // Shift presets
+      document.querySelectorAll("button.shift-preset-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const preset = btn.dataset.preset;
+          stopTimer();
+          if (preset === "day") {
+            state.offDay = false;
+            state.wakeTime = "05:30";
+            state.sleepTime = "22:00";
+            state.meal2Context = "active";
+          } else if (preset === "swing") {
+            state.offDay = false;
+            state.wakeTime = "09:30";
+            state.sleepTime = "01:00";
+            state.meal2Context = "active";
+          } else if (preset === "night") {
+            state.offDay = false;
+            state.wakeTime = "16:00";
+            state.sleepTime = "03:00";
+            state.meal2Context = "sleep_soon";
+          } else if (preset === "off") {
+            state.offDay = true;
+          }
+          saveState();
+          syncTimerToCurrentMode(true);
+          renderAll();
+        });
+      });
+
+      // Profile & preferences listeners
+      profileSelect.addEventListener("change", () => {
+        state.activeProfile = profileSelect.value;
+        saveState();
+        renderAll();
+      });
+
+      function handleProfileFieldUpdate() {
+        const p = state.profiles[state.activeProfile] || state.profiles.person_1;
+        p.name = (profileNameInput.value || "").trim() || "Profile";
+        p.heightCm = Math.max(80, Math.min(250, parseFloat(heightCmInput.value) || 168));
+        p.startKg = Math.max(25, Math.min(350, parseFloat(startWeightInput.value) || 80));
+        p.currentKg = Math.max(25, Math.min(350, parseFloat(currentWeightInput.value) || 80));
+        p.targetKg = Math.max(25, Math.min(350, parseFloat(targetWeightInput.value) || 70));
+        p.prefProtein = prefProteinSelect.value === "soya" ? "soya" : "kamande";
+        p.prefStarch = prefStarchSelect.value === "ugali" ? "ugali" : "sweet_potato";
+        state.profiles[state.activeProfile] = p;
+        saveState();
+        renderProfileAndWeightLog();
+        renderScheduleAndWorkout();
+        renderBudgetAndMeals();
+      }
+
+      [
+        profileNameInput,
+        heightCmInput,
+        startWeightInput,
+        currentWeightInput,
+        targetWeightInput,
+        prefProteinSelect,
+        prefStarchSelect
+      ].forEach((el) => {
+        el.addEventListener("input", handleProfileFieldUpdate);
+        el.addEventListener("change", handleProfileFieldUpdate);
+      });
+
+      [wakeTimeInput, sleepTimeInput, mealGapInput, commuteBufferInput, meal2ContextSelect, rotationPatternSelect].forEach((el) => {
+        el.addEventListener("input", () => {
+          state.wakeTime = wakeTimeInput.value;
+          state.sleepTime = sleepTimeInput.value;
+          state.mealGapHours = Math.max(3, Math.min(12, parseFloat(mealGapInput.value) || 7));
+          state.commuteBufferMin = Math.max(-120, Math.min(180, parseInt(commuteBufferInput.value, 10) || 0));
+          state.meal2Context = meal2ContextSelect.value;
+          state.rotationPattern = rotationPatternSelect.value;
+          saveState();
+          renderScheduleAndWorkout();
+          renderBudgetAndMeals();
+          renderDaySchedule();
+        });
+        el.addEventListener("change", () => {
+          state.wakeTime = wakeTimeInput.value;
+          state.sleepTime = sleepTimeInput.value;
+          state.mealGapHours = Math.max(3, Math.min(12, parseFloat(mealGapInput.value) || 7));
+          state.commuteBufferMin = Math.max(-120, Math.min(180, parseInt(commuteBufferInput.value, 10) || 0));
+          state.meal2Context = meal2ContextSelect.value;
+          state.rotationPattern = rotationPatternSelect.value;
+          saveState();
+          renderScheduleAndWorkout();
+          renderBudgetAndMeals();
+          renderDaySchedule();
+        });
+      });
+
+      progressionWeekSelect.addEventListener("change", () => {
+        stopTimer();
+        state.progressionWeek = progressionWeekSelect.value;
+        saveState();
+        syncTimerToCurrentMode(true);
+        renderScheduleAndWorkout();
+      });
+
+      audioCueSelect.addEventListener("change", () => {
+        state.audioCue = audioCueSelect.value === "off" ? "off" : "on";
+        saveState();
+      });
+
+      // Budget & batch portioner listeners
+      weeklyBudgetInput.addEventListener("input", () => {
+        state.weeklyBudget = Math.max(0, parseFloat(weeklyBudgetInput.value) || 0);
+        saveState();
+        renderBudgetAndMeals();
+      });
+
+      addItemBtn.addEventListener("click", () => {
+        const name = (newItemName.value || "").trim();
+        const cost = Math.max(0, parseFloat(newItemCost.value) || 0);
+        if (!name) return;
+        state.marketItems.push({
+          id: "custom_" + Date.now(),
+          name,
+          cost,
+          checked: false
+        });
+        newItemName.value = "";
+        newItemCost.value = "";
+        saveState();
+        renderBudgetAndMeals();
+      });
+
+      resetChecklistBtn.addEventListener("click", () => {
+        state.marketItems = DEFAULT_MARKET_ITEMS.map((x) => ({ ...x }));
+        saveState();
+        renderBudgetAndMeals();
+      });
+
+      [batchServingsInput, servingsPerDayInput, batchPeopleInput].forEach((el) => {
+        el.addEventListener("input", () => {
+          state.batchServings = Math.max(1, Math.min(60, parseFloat(batchServingsInput.value) || 8));
+          state.servingsPerDay = Math.max(0.5, Math.min(6, parseFloat(servingsPerDayInput.value) || 2));
+          state.batchPeople = Math.max(1, Math.min(12, parseInt(batchPeopleInput.value, 10) || 1));
+          saveState();
+          renderBudgetAndMeals();
+        });
+      });
+
+      // Day checklist & weight log listeners
+      jumpTodayBtn.addEventListener("click", () => {
+        const jsDay = new Date().getDay(); // 0=Sun..6=Sat
+        const idx = jsDay === 0 ? 6 : jsDay - 1;
+        state.activeDay = DAYS[idx] || "Monday";
+        saveState();
+        renderDaySchedule();
+      });
+
+      clearDayTicksBtn.addEventListener("click", () => {
+        Object.keys(state.dayChecks).forEach((k) => {
+          if (k.startsWith(state.activeProfile + "_")) {
+            delete state.dayChecks[k];
+          }
+        });
+        saveState();
+        renderDaySchedule();
+      });
+
+      addWeightLogBtn.addEventListener("click", () => {
+        const val = parseFloat(logWeightInput.value);
+        if (Number.isNaN(val) || val < 25 || val > 350) return;
+        const p = state.profiles[state.activeProfile] || state.profiles.person_1;
+        p.currentKg = val;
+        if (!Array.isArray(p.weightLog)) p.weightLog = [];
+        p.weightLog.push({
+          date: new Date().toLocaleDateString(),
+          kg: val,
+          note: (logWeightNote.value || "").trim()
+        });
+        logWeightNote.value = "";
+        state.profiles[state.activeProfile] = p;
+        saveState();
+        renderProfileAndWeightLog();
+        renderScheduleAndWorkout();
+        renderBudgetAndMeals();
+      });
+
+      // Backup & restore listeners
+      exportJsonBtn.addEventListener("click", () => {
+        const payload = JSON.stringify(state, null, 2);
+        jsonBackupBox.value = payload;
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(payload).then(
+            () => setBackupStatus("✅ Exported JSON to box and copied to clipboard.", false),
+            () => setBackupStatus("✅ Exported JSON to backup box.", false)
+          );
+        } else {
+          setBackupStatus("✅ Exported JSON to backup box.", false);
+        }
+      });
+
+      downloadJsonBtn.addEventListener("click", () => {
+        const payload = JSON.stringify(state, null, 2);
+        jsonBackupBox.value = payload;
+        try {
+          const blob = new Blob([payload], { type: "application/json" });
+          const url = URL.createObjectURL(blob);
+          const a = document.createElement("a");
+          a.href = url;
+          a.download = "shiftfit-backup.json";
+          document.body.appendChild(a);
+          a.click();
+          document.body.removeChild(a);
+          URL.revokeObjectURL(url);
+          setBackupStatus("✅ Downloaded shiftfit-backup.json.", false);
+        } catch (_) {
+          setBackupStatus("⚠️ Could not trigger download; copy JSON from the box above.", true);
+        }
+      });
+
+      importJsonBtn.addEventListener("click", () => {
+        const raw = (jsonBackupBox.value || "").trim();
+        if (!raw) {
+          setBackupStatus("⚠️ Paste or export JSON first before restoring.", true);
+          return;
+        }
+        try {
+          const parsed = JSON.parse(raw);
+          stopTimer();
+          state = normalizeState(parsed);
+          saveState();
+          syncTimerToCurrentMode(true);
+          renderAll();
+          setBackupStatus("✅ Restored state from JSON and saved to localStorage.", false);
+        } catch (_) {
+          setBackupStatus("❌ Invalid JSON format. Check brackets, quotes, and commas.", true);
+        }
+      });
+
+      uploadJsonFile.addEventListener("change", (event) => {
+        const file = event.target && event.target.files && event.target.files[0];
         if (!file) return;
         const reader = new FileReader();
-        reader.onload = function (evt) {
+        reader.onload = () => {
+          const text = String(reader.result || "");
+          jsonBackupBox.value = text;
           try {
-            const parsed = JSON.parse(String(evt.target && evt.target.result ? evt.target.result : ''));
-            const candidate = parsed && parsed.data && typeof parsed.data === 'object' ? parsed.data : parsed;
-            state = sanitizeState(candidate);
-            saveState('Backup restored!');
-            syncInputsFromState();
-            applyTheme();
-            switchNavTab(state.activeNav);
-            updateShiftCalculator();
-            renderAllChecklists();
-            updateHeaderStats();
-            resetTimer();
-            const statusEl = document.getElementById('backupStatusText');
-            if (statusEl) statusEl.textContent = `Restored from ${file.name}`;
-          } catch (err) {
-            showToast('Invalid JSON backup file');
+            const parsed = JSON.parse(text);
+            stopTimer();
+            state = normalizeState(parsed);
+            saveState();
+            syncTimerToCurrentMode(true);
+            renderAll();
+            setBackupStatus(`✅ Restored from ${file.name} and saved to localStorage.`, false);
+          } catch (_) {
+            setBackupStatus(`❌ Could not parse JSON in ${file.name}.`, true);
           }
-        };
-        reader.onerror = function () {
-          showToast('Unable to read backup file');
         };
         reader.readAsText(file);
-      }
-
-      // =====================================================================
-      // SHOPPING, ADJUSTABLE BUDGET, MEAL SUGGESTOR & PREP CHECKLISTS
-      // =====================================================================
-      function getItemCost(item) {
-        if (!item) return 0;
-        const priceKey = item.priceKey;
-        if (priceKey && state.staplePrices && Number.isFinite(Number(state.staplePrices[priceKey]))) {
-          return Math.max(0, Number(state.staplePrices[priceKey]));
-        }
-        return Number(item.cost) || 0;
-      }
-
-      function getPlannedBasketTotal() {
-        return SHOPPING_ITEMS.reduce((sum, item) => sum + getItemCost(item), 0);
-      }
-
-      function getBudgetTier(budget) {
-        const b = Number(budget) || 0;
-        if (b < 1350) return 'tight';
-        if (b > 1850) return 'flexible';
-        return 'standard';
-      }
-
-      function renderPriceInputs() {
-        try {
-          const container = document.getElementById('itemCostInputs');
-          if (!container) return;
-          container.innerHTML = '';
-
-          Object.keys(STAPLE_PRICE_LABELS).forEach(key => {
-            const wrap = document.createElement('label');
-            wrap.className = 'flex flex-col rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50/80 dark:bg-slate-800/50 p-2.5 text-[11px] font-semibold text-slate-600 dark:text-slate-300 gap-1';
-            wrap.textContent = `${STAPLE_PRICE_LABELS[key]} (KES)`;
-
-            const inp = document.createElement('input');
-            inp.type = 'number';
-            inp.min = '0';
-            inp.step = '10';
-            inp.value = String(Number(state.staplePrices[key] ?? DEFAULT_STAPLE_PRICES[key]));
-            inp.className = 'w-full rounded-lg bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 px-2.5 py-1.5 text-sm font-bold text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-[#1a73e8]';
-
-            inp.addEventListener('input', e => {
-              const parsed = Number(e.target.value);
-              state.staplePrices[key] = Number.isFinite(parsed) && parsed >= 0 ? parsed : 0;
-              saveState();
-              updateBudgetAndMealUI();
-              renderShoppingAndPrep();
-              updateHeaderStats();
-            });
-
-            wrap.appendChild(inp);
-            container.appendChild(wrap);
-          });
-        } catch (err) {
-          // Ignore
-        }
-      }
-
-      function renderMealSuggestion() {
-        try {
-          const outputEl = document.getElementById('mealSuggestionOutput');
-          const tierPill = document.getElementById('budgetTierPill');
-          if (!outputEl) return;
-
-          const slot = state.mealSuggestor.slot || 'meal1';
-          const staple = state.mealSuggestor.staple || 'kamande';
-          const budget = Math.max(0, Number(state.weeklyBudget) || 0);
-          const planned = getPlannedBasketTotal();
-          const tier = getBudgetTier(budget);
-
-          if (tierPill) {
-            const tierLabels = {
-              tight: 'Tight Budget Tier (< KES 1,350)',
-              standard: 'Standard Budget Tier (KES 1,350–1,850)',
-              flexible: 'Flexible Budget Tier (> KES 1,850)'
-            };
-            tierPill.textContent = tierLabels[tier];
-          }
-
-          const proteinLabel =
-            staple === 'kamande'
-              ? '1 cup cooked kamande'
-              : staple === 'soya'
-              ? '1 cup cooked soya beans'
-              : '1 cup cooked omena, eggs, or beans swap';
-
-          const greensText =
-            tier === 'flexible'
-              ? '1.5 cups greens (managu, terere, or sukuma wiki)'
-              : '1.5 cups budget greens (sukuma wiki or cabbage)';
-
-          const dairyText =
-            tier === 'tight'
-              ? 'optional light splash of mala/milk as budget allows'
-              : tier === 'flexible'
-              ? '250–300 ml milk or mala'
-              : '200–250 ml milk or mala';
-
-          let mealLine = '';
-          if (slot === 'meal1') {
-            const starchText =
-              tier === 'tight'
-                ? '160 g boiled sweet potato or 180 g ugali (pick the lower-cost staple today)'
-                : '160 g boiled sweet potato or 180 g ugali';
-            mealLine = `<div><strong class="text-[#1a73e8] dark:text-blue-300">Meal 1 — Fuel Anchor:</strong> ${proteinLabel} + ${starchText} + ${greensText} + ${dairyText}. Keep cooking oil to 1 tsp per pan surface.</div>`;
-          } else if (slot === 'meal2_active') {
-            mealLine = `<div><strong class="text-indigo-600 dark:text-indigo-300">Meal 2 — Active Shift (~7 hrs after Meal 1):</strong> ${proteinLabel} + 100–160 g starch (ugali or sweet potato since awake/working hours remain) + ${greensText} + ${dairyText}.</div>`;
-          } else {
-            mealLine = `<div><strong class="text-purple-600 dark:text-purple-300">Meal 2 — Light Recovery (Sleeping Within 1–2 hrs):</strong> ${proteinLabel} + ${greensText} + ${dairyText}, with <strong>low/zero starch</strong> (~0–100 g max) so sleep stays light and comfortable.</div>`;
-          }
-
-          const diff = budget - planned;
-          const statusLine =
-            diff < 0
-              ? `<div class="mt-2 text-xs font-semibold text-rose-600 dark:text-rose-400">Budget Adjustment Note: Planned basket (KES ${planned.toLocaleString()}) is KES ${Math.abs(diff).toLocaleString()} over your KES ${budget.toLocaleString()} target—trim dairy/extras or swap higher-cost staples first.</div>`
-              : `<div class="mt-2 text-xs text-slate-600 dark:text-slate-300">Fits your <strong>KES ${budget.toLocaleString()}</strong> weekly budget (${tier.toUpperCase()} mode) with <strong>KES ${diff.toLocaleString()}</strong> cushion across 14 meals/week.</div>`;
-
-          outputEl.innerHTML = mealLine + statusLine;
-        } catch (err) {
-          // Ignore
-        }
-      }
-
-      function updateBudgetAndMealUI() {
-        try {
-          const budget = Math.max(0, Number(state.weeklyBudget) || 0);
-          const planned = getPlannedBasketTotal();
-          const diff = budget - planned;
-          const costPerMeal = Math.round(planned / 14);
-
-          const budgetInput = document.getElementById('customWeeklyBudget');
-          if (budgetInput && Number(budgetInput.value) !== budget) {
-            budgetInput.value = String(budget);
-          }
-
-          const slotSel = document.getElementById('mealSlotSelect');
-          if (slotSel && slotSel.value !== state.mealSuggestor.slot) {
-            slotSel.value = state.mealSuggestor.slot;
-          }
-
-          const stapleSel = document.getElementById('stapleReadySelect');
-          if (stapleSel && stapleSel.value !== state.mealSuggestor.staple) {
-            stapleSel.value = state.mealSuggestor.staple;
-          }
-
-          const summaryBar = document.getElementById('budgetSummaryBar');
-          if (summaryBar) {
-            const diffHtml =
-              diff >= 0
-                ? `<span class="text-emerald-600 dark:text-emerald-400 font-bold">Cushion: KES ${diff.toLocaleString()}</span>`
-                : `<span class="text-rose-600 dark:text-rose-400 font-bold">Over by: KES ${Math.abs(diff).toLocaleString()}</span>`;
-
-            summaryBar.innerHTML =
-              `Weekly Target: <strong>KES ${budget.toLocaleString()}</strong> · ` +
-              `Planned Basket: <strong>KES ${planned.toLocaleString()}</strong> · ` +
-              `${diffHtml} · ` +
-              `Est. Cost / Meal (14/wk): <strong>~KES ${costPerMeal.toLocaleString()}</strong>`;
-          }
-
-          const bufPill = document.getElementById('checklistBudgetBufferPill');
-          if (bufPill) {
-            if (diff >= 0) {
-              bufPill.textContent = `KES ${diff.toLocaleString()} cushion`;
-              bufPill.className = 'rounded-full bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 px-2.5 py-1 text-xs font-bold';
-            } else {
-              bufPill.textContent = `KES ${Math.abs(diff).toLocaleString()} over`;
-              bufPill.className = 'rounded-full bg-rose-500/10 text-rose-600 dark:text-rose-400 px-2.5 py-1 text-xs font-bold';
-            }
-          }
-
-          const subtitle = document.getElementById('checklistBudgetSubtitle');
-          if (subtitle) {
-            subtitle.innerHTML =
-              `Open-air market / kiosk staples for 2 meals/day spaced ~7 hours apart (` +
-              `<strong class="text-slate-900 dark:text-white">KES ${planned.toLocaleString()}</strong> planned vs. ` +
-              `<strong class="text-slate-900 dark:text-white">KES ${budget.toLocaleString()}</strong> target).`;
-          }
-
-          renderMealSuggestion();
-        } catch (err) {
-          // Ignore
-        }
-      }
-
-      function renderShoppingAndPrep() {
-        try {
-          const shopEl = document.getElementById('shoppingListContainer');
-          if (shopEl) {
-            shopEl.innerHTML = '';
-            SHOPPING_ITEMS.forEach(item => {
-              const checked = !!state.checks[item.id];
-              const liveCost = getItemCost(item);
-              const row = document.createElement('label');
-              row.className = `flex items-center justify-between gap-3 rounded-xl border p-3 cursor-pointer select-none transition ${
-                checked
-                  ? 'border-emerald-500/40 bg-emerald-500/5 dark:bg-emerald-500/10'
-                  : 'border-slate-200 dark:border-slate-800 bg-slate-50/60 dark:bg-slate-800/40'
-              }`;
-              row.innerHTML = `
-                <div class="flex items-center gap-3">
-                  <input type="checkbox" data-check-key="${item.id}" ${checked ? 'checked' : ''} class="extra-cb h-5 w-5 rounded accent-[#1a73e8] cursor-pointer" />
-                  <div>
-                    <div class="text-sm font-semibold ${checked ? 'line-through opacity-65' : ''}">${item.name}</div>
-                    <div class="text-xs text-slate-500 dark:text-slate-400">${item.qty}</div>
-                  </div>
-                </div>
-                <span class="text-xs font-bold px-2.5 py-1 rounded-lg bg-slate-200/80 dark:bg-slate-800 text-slate-700 dark:text-slate-300 shrink-0">KES ${liveCost.toLocaleString()}</span>
-              `;
-              shopEl.appendChild(row);
-            });
-          }
-
-          const prepEl = document.getElementById('prepListContainer');
-          if (prepEl) {
-            prepEl.innerHTML = '';
-            PREP_ITEMS.forEach(item => {
-              const checked = !!state.checks[item.id];
-              const row = document.createElement('label');
-              row.className = `flex items-start gap-3 rounded-xl border p-3.5 cursor-pointer select-none transition ${
-                checked
-                  ? 'border-emerald-500/40 bg-emerald-500/5 dark:bg-emerald-500/10'
-                  : 'border-slate-200 dark:border-slate-800 bg-slate-50/60 dark:bg-slate-800/40'
-              }`;
-              row.innerHTML = `
-                <input type="checkbox" data-check-key="${item.id}" ${checked ? 'checked' : ''} class="extra-cb mt-0.5 h-5 w-5 rounded accent-[#1a73e8] cursor-pointer shrink-0" />
-                <div>
-                  <div class="text-sm font-bold ${checked ? 'line-through opacity-65' : ''}">${item.title}</div>
-                  <p class="text-xs text-slate-600 dark:text-slate-400 mt-0.5">${item.desc}</p>
-                </div>
-              `;
-              prepEl.appendChild(row);
-            });
-          }
-
-          document.querySelectorAll('.extra-cb').forEach(cb => {
-            cb.addEventListener('change', e => {
-              const key = e.target.dataset.checkKey;
-              state.checks[key] = !!e.target.checked;
-              saveState();
-              renderShoppingAndPrep();
-              updateHeaderStats();
-            });
-          });
-        } catch (err) {
-          // Ignore
-        }
-      }
-
-      function updateHeaderStats() {
-        try {
-          const parsedWeight = parseFloat(state.currentWeight);
-          const current = Number.isFinite(parsedWeight) ? parsedWeight : 91.0;
-          const start = 91.0;
-          const goal = 75.0;
-          const lost = Math.max(0, start - current);
-          const remaining = Math.max(0, current - goal);
-          const pct = Math.min(100, Math.max(0, ((start - current) / (start - goal)) * 100));
-
-          const lostBadge = document.getElementById('weightLostBadge');
-          const remText = document.getElementById('weightRemainingText');
-          const wBar = document.getElementById('weightProgressBar');
-          if (lostBadge) lostBadge.textContent = `${lost.toFixed(1)} kg lost`;
-          if (remText) remText.textContent = `${remaining.toFixed(1)} kg to go`;
-          if (wBar) wBar.style.width = `${pct.toFixed(1)}%`;
-
-          const days = Object.keys(DAYS_DATA);
-          const tasks = ['wakeup', 'meal1', 'meal2', 'presleep'];
-          let doneCount = 0;
-          days.forEach(d => {
-            tasks.forEach(t => {
-              if (state.checks[`${d}_${t}`]) doneCount++;
-            });
-          });
-          const weeklyPct = Math.round((doneCount / 28) * 100);
-          const wPctEl = document.getElementById('weeklyCompletionPct');
-          const pBar = document.getElementById('weeklyProgressBar');
-          const pCount = document.getElementById('weeklyCompletionCount');
-          if (wPctEl) wPctEl.textContent = `${weeklyPct}%`;
-          if (pBar) pBar.style.width = `${weeklyPct}%`;
-          if (pCount) pCount.textContent = `${doneCount} of 28 daily blocks done`;
-
-          const shopDone = SHOPPING_ITEMS.filter(i => !!state.checks[i.id]).length;
-          const shopSum = document.getElementById('shoppingCheckedSummary');
-          if (shopSum) shopSum.textContent = `${shopDone} / ${SHOPPING_ITEMS.length} items`;
-
-          const budget = Math.max(0, Number(state.weeklyBudget) || 0);
-          const planned = getPlannedBasketTotal();
-          const diff = budget - planned;
-          const costPerMeal = Math.round(planned / 14);
-
-          const targetBadge = document.getElementById('headerBudgetTargetBadge');
-          const diffEl = document.getElementById('headerBudgetDiffText');
-          const mealCostEl = document.getElementById('headerCostPerMealText');
-
-          if (targetBadge) targetBadge.textContent = `KES ${budget.toLocaleString()} target`;
-          if (diffEl) {
-            if (diff >= 0) {
-              diffEl.textContent = `KES ${diff.toLocaleString()} cushion`;
-              diffEl.className = 'text-xs font-medium text-emerald-600 dark:text-emerald-400';
-            } else {
-              diffEl.textContent = `KES ${Math.abs(diff).toLocaleString()} over`;
-              diffEl.className = 'text-xs font-medium text-rose-600 dark:text-rose-400';
-            }
-          }
-          if (mealCostEl) mealCostEl.textContent = `~KES ${costPerMeal.toLocaleString()} / meal (14/wk)`;
-        } catch (err) {
-          // Ignore
-        }
-      }
-
-      function renderAllChecklists() {
-        renderDayTabs();
-        renderDayCards();
-        renderPriceInputs();
-        updateBudgetAndMealUI();
-        renderShoppingAndPrep();
-      }
-
-      // =====================================================================
-      // INTERVAL TIMER + SYNTHESIZED WEB AUDIO 3-2-1 TONES
-      // =====================================================================
-      let audioCtx = null;
-
-      function playCueTone(freq, duration) {
-        if (state.timer.muted) return;
-        try {
-          const AudioContextClass = window.AudioContext || window.webkitAudioContext;
-          if (!AudioContextClass) return;
-          if (!audioCtx) {
-            audioCtx = new AudioContextClass();
-          }
-          if (audioCtx.state === 'suspended' && typeof audioCtx.resume === 'function') {
-            audioCtx.resume().catch(() => {});
-          }
-          const osc = audioCtx.createOscillator();
-          const gain = audioCtx.createGain();
-          osc.type = 'sine';
-          osc.frequency.setValueAtTime(freq || 700, audioCtx.currentTime);
-          gain.gain.setValueAtTime(0.14, audioCtx.currentTime);
-          gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + (duration || 0.14));
-          osc.connect(gain);
-          gain.connect(audioCtx.destination);
-          osc.start();
-          osc.stop(audioCtx.currentTime + (duration || 0.14));
-        } catch (err) {
-          // Safe fallback
-        }
-      }
-
-      const timerState = {
-        running: false,
-        intervalId: null,
-        phase: 'WORK',
-        round: 1,
-        index: 0,
-        secondsLeft: 40,
-        phaseTotal: 40
-      };
-
-      function getModeConfig() {
-        return TIMER_MODES[state.timer.mode] || TIMER_MODES.wk1_2;
-      }
-
-      function getExerciseList() {
-        const dayObj = DAYS_DATA[state.timer.day] || DAYS_DATA.Monday;
-        return state.timer.session === 'presleep' ? dayObj.presleepWorkout : dayObj.wakeupWorkout;
-      }
-
-      function resetTimer() {
-        try {
-          pauseTimer();
-          const cfg = getModeConfig();
-          timerState.phase = 'WORK';
-          timerState.round = 1;
-          timerState.index = 0;
-          timerState.secondsLeft = cfg.work;
-          timerState.phaseTotal = cfg.work;
-          updateTimerDisplay();
-        } catch (err) {
-          // Ignore
-        }
-      }
-
-      function loadWorkoutIntoTimer(day, session) {
-        try {
-          state.timer.day = DAYS_DATA[day] ? day : 'Monday';
-          state.timer.session = session === 'presleep' ? 'presleep' : 'wakeup';
-          const daySel = document.getElementById('timerDaySelect');
-          const sesSel = document.getElementById('timerSessionSelect');
-          if (daySel) daySel.value = state.timer.day;
-          if (sesSel) sesSel.value = state.timer.session;
-          saveState();
-          resetTimer();
-        } catch (err) {
-          // Ignore
-        }
-      }
-
-      function pauseTimer() {
-        timerState.running = false;
-        if (timerState.intervalId !== null) {
-          clearInterval(timerState.intervalId);
-          timerState.intervalId = null;
-        }
-        updateTimerDisplay();
-      }
-
-      function stepForward() {
-        const cfg = getModeConfig();
-        const list = getExerciseList();
-
-        if (timerState.phase === 'WORK') {
-          const lastEx = timerState.index >= list.length - 1;
-          const lastRnd = timerState.round >= cfg.rounds;
-          if (lastEx && lastRnd) {
-            pauseTimer();
-            timerState.phase = 'DONE';
-            timerState.secondsLeft = 0;
-            playCueTone(980, 0.25);
-            updateTimerDisplay();
-            return;
-          }
-          timerState.phase = 'REST';
-          timerState.secondsLeft = cfg.rest;
-          timerState.phaseTotal = cfg.rest;
-          playCueTone(440, 0.2);
-        } else if (timerState.phase === 'REST') {
-          if (timerState.index < list.length - 1) {
-            timerState.index++;
-          } else {
-            timerState.index = 0;
-            timerState.round++;
-          }
-          timerState.phase = 'WORK';
-          timerState.secondsLeft = cfg.work;
-          timerState.phaseTotal = cfg.work;
-          playCueTone(880, 0.2);
-        }
-        updateTimerDisplay();
-      }
-
-      function startTimer() {
-        try {
-          if (timerState.phase === 'DONE') {
-            resetTimer();
-          }
-          if (timerState.running) return;
-          timerState.running = true;
-          playCueTone(880, 0.14);
-          updateTimerDisplay();
-
-          timerState.intervalId = setInterval(() => {
-            try {
-              if (timerState.secondsLeft > 1) {
-                timerState.secondsLeft--;
-                if (timerState.secondsLeft <= 3) {
-                  playCueTone(620, 0.09);
-                }
-                updateTimerDisplay();
-              } else {
-                stepForward();
-              }
-            } catch (err) {
-              pauseTimer();
-            }
-          }, 1000);
-        } catch (err) {
-          // Ignore
-        }
-      }
-
-      function updateTimerDisplay() {
-        try {
-          const cfg = getModeConfig();
-          const list = getExerciseList();
-          const currentName = list[timerState.index] || 'Exercise';
-
-          let nextLabel = 'Finish strong!';
-          if (timerState.phase === 'DONE') {
-            nextLabel = 'Session finished! Tap "Mark Completed" on the right.';
-          } else if (timerState.phase === 'REST') {
-            const nextIdx = timerState.index < list.length - 1 ? timerState.index + 1 : 0;
-            nextLabel = `Up Next: ${list[nextIdx]}`;
-          } else if (timerState.index < list.length - 1) {
-            nextLabel = `Next: ${list[timerState.index + 1]} (${cfg.rest}s rest)`;
-          } else if (timerState.round < cfg.rounds) {
-            nextLabel = `Next: Round ${timerState.round + 1} — ${list[0]}`;
-          }
-
-          const card = document.getElementById('timerDisplayCard');
-          const badge = document.getElementById('timerPhaseBadge');
-          const ring = document.getElementById('timerProgressRing');
-
-          if (timerState.phase === 'WORK') {
-            if (badge) {
-              badge.textContent = 'WORK';
-              badge.className = 'rounded-full px-3.5 py-1 text-xs font-extrabold uppercase tracking-widest bg-[#1a73e8] text-white';
-            }
-            if (card) card.className = 'lg:col-span-7 rounded-2xl border-2 border-[#1a73e8]/40 bg-slate-50 dark:bg-slate-950 p-6 flex flex-col items-center text-center transition-colors duration-300';
-            if (ring) ring.className = 'text-[#1a73e8] transition-all duration-300';
-          } else if (timerState.phase === 'REST') {
-            if (badge) {
-              badge.textContent = 'REST';
-              badge.className = 'rounded-full px-3.5 py-1 text-xs font-extrabold uppercase tracking-widest bg-amber-500 text-slate-950';
-            }
-            if (card) card.className = 'lg:col-span-7 rounded-2xl border-2 border-amber-500/40 bg-slate-50 dark:bg-slate-950 p-6 flex flex-col items-center text-center transition-colors duration-300';
-            if (ring) ring.className = 'text-amber-500 transition-all duration-300';
-          } else {
-            if (badge) {
-              badge.textContent = 'DONE';
-              badge.className = 'rounded-full px-3.5 py-1 text-xs font-extrabold uppercase tracking-widest bg-emerald-500 text-white';
-            }
-            if (card) card.className = 'lg:col-span-7 rounded-2xl border-2 border-emerald-500/40 bg-slate-50 dark:bg-slate-950 p-6 flex flex-col items-center text-center transition-colors duration-300';
-            if (ring) ring.className = 'text-emerald-500 transition-all duration-300';
-          }
-
-          const rBadge = document.getElementById('timerRoundBadge');
-          const secDisp = document.getElementById('timerSecondsDisplay');
-          const stepCnt = document.getElementById('timerStepCounter');
-          const curEx = document.getElementById('timerCurrentExercise');
-          const nxtEx = document.getElementById('timerNextExercise');
-          const totalEst = document.getElementById('timerTotalEst');
-          const startBtn = document.getElementById('timerStartPauseBtn');
-
-          if (rBadge) rBadge.textContent = `Round ${timerState.round} / ${cfg.rounds}`;
-          const m = Math.floor(timerState.secondsLeft / 60);
-          const s = timerState.secondsLeft % 60;
-          if (secDisp) secDisp.textContent = `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
-          if (stepCnt) stepCnt.textContent = timerState.phase === 'DONE' ? 'Complete' : `Station ${timerState.index + 1} of ${list.length}`;
-          if (curEx) curEx.textContent = timerState.phase === 'DONE' ? 'Workout Complete! 🎉' : timerState.phase === 'REST' ? 'Rest & Breathe' : currentName;
-          if (nxtEx) nxtEx.textContent = nextLabel;
-
-          if (ring) {
-            const circ = 603.19;
-            const frac = timerState.phase === 'DONE' ? 1 : timerState.secondsLeft / Math.max(1, timerState.phaseTotal);
-            ring.style.strokeDashoffset = circ * (1 - frac);
-          }
-
-          if (startBtn) {
-            if (timerState.running) {
-              startBtn.textContent = '⏸ Pause';
-              startBtn.className = 'flex-1 sm:flex-none min-w-[130px] rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 px-5 py-3 text-sm font-bold shadow-md transition';
-            } else {
-              startBtn.textContent = timerState.phase === 'DONE' ? '↻ Restart' : '▶ Start';
-              startBtn.className = 'flex-1 sm:flex-none min-w-[130px] rounded-xl bg-[#1a73e8] hover:bg-blue-600 text-white px-5 py-3 text-sm font-bold shadow-md transition';
-            }
-          }
-
-          const approxMin = Math.max(1, Math.round(((cfg.work + cfg.rest) * list.length * cfg.rounds) / 60));
-          if (totalEst) totalEst.textContent = `~${approxMin} min total`;
-
-          const queueEl = document.getElementById('timerQueueList');
-          if (queueEl) {
-            queueEl.innerHTML = list
-              .map((ex, idx) => {
-                const isCur = idx === timerState.index && timerState.phase !== 'DONE';
-                const isDone = idx < timerState.index || timerState.phase === 'DONE';
-                return `
-                  <li class="flex items-center justify-between gap-2 rounded-xl px-3 py-2 text-xs sm:text-sm border ${
-                    isCur
-                      ? 'border-[#1a73e8] bg-[#1a73e8]/15 font-bold text-slate-900 dark:text-white'
-                      : isDone
-                      ? 'border-transparent bg-slate-200/50 dark:bg-slate-800/40 text-slate-400 line-through'
-                      : 'border-slate-200/70 dark:border-slate-700/50 bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300'
-                  }">
-                    <span class="truncate">${idx + 1}. ${ex}</span>
-                    <span class="text-[11px] font-semibold shrink-0">${cfg.work}s / ${cfg.rest}s</span>
-                  </li>
-                `;
-              })
-              .join('');
-          }
-
-          const muteIcon = document.getElementById('muteIcon');
-          const muteLabel = document.getElementById('muteLabel');
-          if (muteIcon) muteIcon.textContent = state.timer.muted ? '🔇' : '🔊';
-          if (muteLabel) muteLabel.textContent = state.timer.muted ? 'Muted' : 'Sound On';
-        } catch (err) {
-          // Ignore
-        }
-      }
-
-      // =====================================================================
-      // INITIALIZATION & EVENT BINDINGS
-      // =====================================================================
-      function syncInputsFromState() {
-        const weightInput = document.getElementById('currentWeightInput');
-        const shiftStartInput = document.getElementById('shiftStartInput');
-        const shiftLengthSelect = document.getElementById('shiftLengthSelect');
-        const walkBufferSelect = document.getElementById('walkBufferSelect');
-        const wakeTimeInput = document.getElementById('wakeTimeInput');
-        const budgetInput = document.getElementById('customWeeklyBudget');
-        const slotSel = document.getElementById('mealSlotSelect');
-        const stapleSel = document.getElementById('stapleReadySelect');
-        const modeSel = document.getElementById('timerModeSelect');
-        const daySel = document.getElementById('timerDaySelect');
-        const sesSel = document.getElementById('timerSessionSelect');
-
-        if (weightInput) weightInput.value = Number(state.currentWeight || 91.0).toFixed(1);
-        if (shiftStartInput) shiftStartInput.value = state.shiftStartTime;
-        if (shiftLengthSelect) shiftLengthSelect.value = String(state.shiftLengthHours || 9);
-        if (walkBufferSelect) walkBufferSelect.value = String(state.walkBufferMins || 30);
-        if (wakeTimeInput) wakeTimeInput.value = state.wakeTime;
-        if (budgetInput) budgetInput.value = String(Math.max(0, Number(state.weeklyBudget) || 0));
-        if (slotSel) slotSel.value = state.mealSuggestor.slot;
-        if (stapleSel) stapleSel.value = state.mealSuggestor.staple;
-        if (modeSel) modeSel.value = state.timer.mode;
-        if (daySel) daySel.value = state.timer.day;
-        if (sesSel) sesSel.value = state.timer.session;
-      }
-
-      function initApp() {
-        try {
-          injectInlinePwaManifest();
-          registerInlineServiceWorker();
-          applyTheme();
-          switchNavTab(state.activeNav);
-          initModalsAndBanner();
-          syncInputsFromState();
-
-          const themeBtn = document.getElementById('themeToggleBtn');
-          if (themeBtn) {
-            themeBtn.addEventListener('click', () => {
-              state.theme = state.theme === 'dark' ? 'light' : 'dark';
-              applyTheme();
-              saveState();
-            });
-          }
-
-          document.querySelectorAll('.nav-tab-btn').forEach(btn => {
-            btn.addEventListener('click', () => {
-              switchNavTab(btn.dataset.nav);
-            });
-          });
-
-          const weightInput = document.getElementById('currentWeightInput');
-          if (weightInput) {
-            weightInput.addEventListener('input', e => {
-              const val = parseFloat(e.target.value);
-              if (Number.isFinite(val) && val > 0) {
-                state.currentWeight = val;
-                saveState();
-                updateHeaderStats();
-              }
-            });
-          }
-
-          const shiftStartInput = document.getElementById('shiftStartInput');
-          const shiftLengthSelect = document.getElementById('shiftLengthSelect');
-          const walkBufferSelect = document.getElementById('walkBufferSelect');
-          const wakeTimeInput = document.getElementById('wakeTimeInput');
-          const autoSyncWakeBtn = document.getElementById('autoSyncWakeBtn');
-
-          if (shiftStartInput) {
-            shiftStartInput.addEventListener('change', e => {
-              if (e.target.value) {
-                state.shiftStartTime = e.target.value;
-                state.shiftPreset = 'custom';
-                state.customWakeOverride = false;
-                saveState('Schedule updated');
-                updateShiftCalculator();
-              }
-            });
-          }
-
-          if (shiftLengthSelect) {
-            shiftLengthSelect.addEventListener('change', e => {
-              state.shiftLengthHours = Number(e.target.value) || 9;
-              saveState();
-              updateShiftCalculator();
-            });
-          }
-
-          if (walkBufferSelect) {
-            walkBufferSelect.addEventListener('change', e => {
-              state.walkBufferMins = Number(e.target.value) || 30;
-              saveState();
-              updateShiftCalculator();
-            });
-          }
-
-          if (wakeTimeInput) {
-            wakeTimeInput.addEventListener('change', e => {
-              if (e.target.value) {
-                state.wakeTime = e.target.value;
-                state.customWakeOverride = true;
-                state.shiftPreset = 'custom';
-                saveState();
-                updateShiftCalculator();
-              }
-            });
-          }
-
-          if (autoSyncWakeBtn) {
-            autoSyncWakeBtn.addEventListener('click', () => {
-              state.customWakeOverride = false;
-              saveState('Wake time auto-synced to shift start');
-              updateShiftCalculator();
-            });
-          }
-
-          document.querySelectorAll('.shift-preset-btn').forEach(btn => {
-            btn.addEventListener('click', () => {
-              const preset = btn.dataset.preset;
-              state.shiftPreset = preset;
-              state.customWakeOverride = false;
-              if (preset === 'day') {
-                state.shiftStartTime = '07:30';
-                state.shiftLengthHours = 9;
-              } else if (preset === 'swing') {
-                state.shiftStartTime = '13:00';
-                state.shiftLengthHours = 9;
-              } else if (preset === 'night') {
-                state.shiftStartTime = '18:30';
-                state.shiftLengthHours = 8;
-              } else if (preset === 'custom' && shiftStartInput) {
-                shiftStartInput.focus();
-              }
-              if (shiftStartInput) shiftStartInput.value = state.shiftStartTime;
-              if (shiftLengthSelect) shiftLengthSelect.value = String(state.shiftLengthHours);
-              saveState('Shift preset applied');
-              updateShiftCalculator();
-            });
-          });
-
-          const modeSel = document.getElementById('timerModeSelect');
-          const daySel = document.getElementById('timerDaySelect');
-          const sesSel = document.getElementById('timerSessionSelect');
-
-          if (modeSel) {
-            modeSel.addEventListener('change', e => {
-              state.timer.mode = e.target.value;
-              saveState();
-              resetTimer();
-            });
-          }
-
-          if (daySel) {
-            daySel.addEventListener('change', e => {
-              state.timer.day = e.target.value;
-              saveState();
-              resetTimer();
-            });
-          }
-
-          if (sesSel) {
-            sesSel.addEventListener('change', e => {
-              state.timer.session = e.target.value;
-              saveState();
-              resetTimer();
-            });
-          }
-
-          const startPauseBtn = document.getElementById('timerStartPauseBtn');
-          if (startPauseBtn) {
-            startPauseBtn.addEventListener('click', () => {
-              if (timerState.running) pauseTimer();
-              else startTimer();
-            });
-          }
-
-          const skipBtn = document.getElementById('timerSkipBtn');
-          if (skipBtn) {
-            skipBtn.addEventListener('click', () => {
-              if (timerState.phase === 'DONE') resetTimer();
-              else stepForward();
-            });
-          }
-
-          const tResetBtn = document.getElementById('timerResetBtn');
-          if (tResetBtn) {
-            tResetBtn.addEventListener('click', resetTimer);
-          }
-
-          const muteBtn = document.getElementById('muteToggleBtn');
-          if (muteBtn) {
-            muteBtn.addEventListener('click', () => {
-              state.timer.muted = !state.timer.muted;
-              saveState();
-              updateTimerDisplay();
-            });
-          }
-
-          const markDoneBtn = document.getElementById('markSessionDoneBtn');
-          if (markDoneBtn) {
-            markDoneBtn.addEventListener('click', () => {
-              const key = `${state.timer.day}_${state.timer.session}`;
-              state.checks[key] = true;
-              state.selectedDay = state.timer.day;
-              saveState(`Marked ${state.timer.day} workout complete!`);
-              renderAllChecklists();
-              updateHeaderStats();
-            });
-          }
-
-          const exportBtn = document.getElementById('exportJsonBtn');
-          const importInput = document.getElementById('importJsonInput');
-          if (exportBtn) {
-            exportBtn.addEventListener('click', exportProgressJson);
-          }
-          if (importInput) {
-            importInput.addEventListener('change', e => {
-              const file = e.target && e.target.files ? e.target.files[0] : null;
-              importProgressJson(file);
-              e.target.value = '';
-            });
-          }
-
-          const customBudgetInput = document.getElementById('customWeeklyBudget');
-          const mealSlotSelect = document.getElementById('mealSlotSelect');
-          const stapleReadySelect = document.getElementById('stapleReadySelect');
-          const suggestMealBtn = document.getElementById('suggestMealBtn');
-          const syncSlotBtn = document.getElementById('syncSlotFromShiftBtn');
-          const resetBudgetBtn = document.getElementById('resetBudgetDefaultsBtn');
-
-          if (customBudgetInput) {
-            customBudgetInput.addEventListener('input', e => {
-              const val = Number(e.target.value);
-              state.weeklyBudget = Number.isFinite(val) && val >= 0 ? val : 0;
-              saveState();
-              updateBudgetAndMealUI();
-              updateHeaderStats();
-            });
-          }
-
-          if (mealSlotSelect) {
-            mealSlotSelect.addEventListener('change', e => {
-              state.mealSuggestor.slot = e.target.value;
-              saveState();
-              renderMealSuggestion();
-            });
-          }
-
-          if (stapleReadySelect) {
-            stapleReadySelect.addEventListener('change', e => {
-              state.mealSuggestor.staple = e.target.value;
-              saveState();
-              renderMealSuggestion();
-            });
-          }
-
-          if (suggestMealBtn) {
-            suggestMealBtn.addEventListener('click', () => {
-              renderMealSuggestion();
-              showToast('Meal suggestion refreshed');
-            });
-          }
-
-          if (syncSlotBtn) {
-            syncSlotBtn.addEventListener('click', () => {
-              const m = computeScheduleMetrics();
-              state.mealSuggestor.slot = m.isLightRecovery ? 'meal2_sleep' : 'meal2_active';
-              if (mealSlotSelect) mealSlotSelect.value = state.mealSuggestor.slot;
-              saveState(m.isLightRecovery ? 'Synced to Meal 2 Light Recovery' : 'Synced to Meal 2 Active Shift');
-              renderMealSuggestion();
-            });
-          }
-
-          if (resetBudgetBtn) {
-            resetBudgetBtn.addEventListener('click', () => {
-              state.weeklyBudget = 1500;
-              state.staplePrices = { ...DEFAULT_STAPLE_PRICES };
-              state.mealSuggestor = { slot: 'meal1', staple: 'kamande' };
-              saveState('Budget & prices reset to KES 1,500 baseline');
-              syncInputsFromState();
-              renderAllChecklists();
-              updateHeaderStats();
-            });
-          }
-
-          resetTimer();
-          updateShiftCalculator();
-          renderAllChecklists();
-          updateHeaderStats();
-        } catch (err) {
-          // Safe fallback
-        }
-      }
-
-      if (document.readyState === 'loading') {
-        document.addEventListener('DOMContentLoaded', initApp);
-      } else {
-        initApp();
-      }
+        event.target.value = "";
+      });
+
+      resetAllStateBtn.addEventListener("click", () => {
+        stopTimer();
+        state = cloneDefaults();
+        saveState();
+        jsonBackupBox.value = "";
+        syncTimerToCurrentMode(true);
+        renderAll();
+        setBackupStatus("♻️ Reset all app state to defaults.", false);
+      });
+
+      syncTimerToCurrentMode(true);
+      renderAll();
     })();
   </script>
 </body>
