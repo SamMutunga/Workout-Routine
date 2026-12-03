@@ -591,6 +591,10 @@
             <select id="prefProteinSelect">
               <option value="kamande">🫘 Kamande (Lentils)</option>
               <option value="soya">🌱 Soya Beans</option>
+              <option value="ndengu">🟢 Ndengu (Green Grams)</option>
+              <option value="beans">🫘 Beans (Rosecoco / Njahi)</option>
+              <option value="omena">🐟 Omena (Silver Cyprinid)</option>
+              <option value="eggs">🥚 Eggs</option>
             </select>
           </label>
           <label class="field">
@@ -737,7 +741,7 @@
 
         <div style="margin-top:12px;">
           <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
-            <strong id="marketChecklistHeading" style="font-size:0.92rem;">🛒 Market &amp; Batch-Prep Checklist (0/10 done)</strong>
+            <strong id="marketChecklistHeading" style="font-size:0.92rem;">🛒 Market &amp; Batch-Prep Checklist (0/12 done)</strong>
             <button id="resetChecklistBtn" type="button" style="padding:4px 10px;font-size:0.8rem;">♻️ Reset Defaults</button>
           </div>
           <div id="marketChecklist" class="checklist-group"></div>
@@ -882,6 +886,8 @@
       const DEFAULT_MARKET_ITEMS = [
         { id: "kamande", name: "🫘 Kamande (Green Lentils, ~1 kg)", cost: 240, checked: false },
         { id: "soya", name: "🌱 Soya Beans (~1 kg)", cost: 220, checked: false },
+        { id: "ndengu", name: "🟢 Ndengu / Beans (~1 kg)", cost: 200, checked: false },
+        { id: "omena_eggs", name: "🐟 Omena / Eggs (Tray or Pack)", cost: 240, checked: false },
         { id: "milk", name: "🥛 Fresh Milk / Mala (~3–4 L)", cost: 300, checked: false },
         { id: "maize", name: "🌾 Maize Meal / Wimbi (~1.5–2 kg)", cost: 160, checked: false },
         { id: "potatoes", name: "🍠 Sweet Potatoes (~2 kg)", cost: 140, checked: false },
@@ -891,6 +897,15 @@
         { id: "prep_legumes", name: "🍲 Batch Prep: Soak & boil legumes for week", cost: 0, checked: false },
         { id: "prep_greens", name: "✂️ Batch Prep: Wash & chop greens", cost: 0, checked: false }
       ];
+
+      const PROTEIN_META = {
+        kamande: { badge: "🫘 Kamande", serving: "1 cup cooked kamande", swap: "soya beans, ndengu, or eggs" },
+        soya: { badge: "🌱 Soya Beans", serving: "1 cup cooked soya beans", swap: "kamande, ndengu, or omena" },
+        ndengu: { badge: "🟢 Ndengu", serving: "1 cup cooked ndengu (green grams)", swap: "kamande, beans, or eggs" },
+        beans: { badge: "🫘 Beans (Rosecoco/Njahi)", serving: "1 cup cooked rosecoco/njahi beans", swap: "ndengu, kamande, or omena" },
+        omena: { badge: "🐟 Omena", serving: "1 generous portion sautéed omena (1 tsp oil max)", swap: "eggs, kamande, or ndengu" },
+        eggs: { badge: "🥚 Eggs", serving: "2–3 boiled or pan-cooked eggs", swap: "omena, soya beans, or kamande" }
+      };
 
       const DEFAULT_STATE = {
         activeTab: "profile_shifts",
@@ -958,10 +973,13 @@
         if (parsed.profiles && typeof parsed.profiles === "object") {
           ["person_1", "person_2", "person_3"].forEach((k) => {
             if (parsed.profiles[k] && typeof parsed.profiles[k] === "object") {
+              const validProteins = Object.keys(PROTEIN_META);
               mergedProfiles[k] = {
                 ...base.profiles[k],
                 ...parsed.profiles[k],
-                prefProtein: parsed.profiles[k].prefProtein === "soya" ? "soya" : "kamande",
+                prefProtein: validProteins.includes(parsed.profiles[k].prefProtein)
+                  ? parsed.profiles[k].prefProtein
+                  : "kamande",
                 prefStarch: parsed.profiles[k].prefStarch === "ugali" ? "ugali" : "sweet_potato",
                 weightLog: Array.isArray(parsed.profiles[k].weightLog)
                   ? parsed.profiles[k].weightLog
@@ -1388,7 +1406,8 @@
         const diffToTarget = (targKg - currKg).toFixed(1);
         const scalePct = Math.round(getPortionScale(p) * 100);
 
-        const proteinLabel = p.prefProtein === "soya" ? "🌱 Soya Beans" : "🫘 Kamande";
+        const proteinInfo = PROTEIN_META[p.prefProtein] || PROTEIN_META.kamande;
+        const proteinLabel = proteinInfo.badge;
         const starchLabel = p.prefStarch === "ugali" ? "🌾 Ugali" : "🍠 Sweet Potato";
 
         profileSummary.innerHTML =
@@ -1450,22 +1469,22 @@
         const m2Min = m1Min + gapMin;
         const m3Min = m2Min + gapMin;
 
-        const proteinText = p.prefProtein === "soya" ? "soya beans" : "kamande";
+        const proteinInfo = PROTEIN_META[p.prefProtein] || PROTEIN_META.kamande;
         const starchText = p.prefStarch === "ugali" ? "ugali" : "boiled sweet potato";
         const altStarchText = p.prefStarch === "ugali" ? "sweet potato" : "ugali";
 
         const mealItems = [
-          `<li>🍽️ <strong>Meal 1 (Fuel Anchor — ${formatMinutesToTime(m1Min)}):</strong> 1 cup cooked ${proteinText} + ${formatGrams(165, scale)} ${starchText} (or ${altStarchText}) + 1.5 cups greens + ${formatMl(220, scale)} milk/mala${isOff ? " (relaxed off-day prep/walk)" : ""}.</li>`,
+          `<li>🍽️ <strong>Meal 1 (Fuel Anchor — ${formatMinutesToTime(m1Min)}):</strong> ${proteinInfo.serving} + ${formatGrams(165, scale)} ${starchText} (or ${altStarchText}) + 1.5 cups greens + ${formatMl(220, scale)} milk/mala${isOff ? " (relaxed off-day prep/walk)" : ""}.</li>`,
           `<li>🥗 <strong>Meal 2 (~${state.mealGapHours || 7}h later — ${formatMinutesToTime(m2Min)}):</strong> ${
             state.meal2Context === "sleep_soon"
-              ? `😴 Light recovery — 1 cup cooked kamande, soya beans, omena, or eggs + 1.5 cups greens + <strong>low/zero starch (0–${formatGrams(100, scale)} max)</strong> before sleep.`
-              : `⚡ Active fuel — 1 cup cooked ${proteinText} + ${formatGrams(130, scale)} ${starchText} + 1.5 cups greens + optional milk/mala.`
+              ? `😴 Light recovery — ${proteinInfo.serving} (or ${proteinInfo.swap}) + 1.5 cups greens + <strong>low/zero starch (0–${formatGrams(100, scale)} max)</strong> before sleep.`
+              : `⚡ Active fuel — ${proteinInfo.serving} + ${formatGrams(130, scale)} ${starchText} + 1.5 cups greens + optional milk/mala.`
           }</li>`
         ];
 
         if (isThreeMeals) {
           mealItems.push(
-            `<li>👨‍👩‍👧‍👦 <strong>Meal 3 (Family Option — ${formatMinutesToTime(m3Min)}):</strong> Family plate with batch legumes, omena, or eggs + 1.5 cups greens + controlled starch (${formatGrams(80, scale)}–${formatGrams(120, scale)}; 1 tsp oil max per pan surface).</li>`
+            `<li>👨‍👩‍👧‍👦 <strong>Meal 3 (Family Option — ${formatMinutesToTime(m3Min)}):</strong> Family plate with ${proteinInfo.serving} (or ${proteinInfo.swap}) + 1.5 cups greens + controlled starch (${formatGrams(80, scale)}–${formatGrams(120, scale)}; 1 tsp oil max per pan surface).</li>`
           );
         }
 
@@ -1531,24 +1550,24 @@
 
         const budgetTierNote =
           balance < 0
-            ? `⚠️ Over budget by KES ${Math.abs(Math.round(balance)).toLocaleString()}—trim milk/extras or favor kamande, soya beans, sukuma/cabbage, and maize/sweet potatoes.`
+            ? `⚠️ Over budget by KES ${Math.abs(Math.round(balance)).toLocaleString()}—trim milk/extras or favor ndengu, beans, kamande, soya beans, sukuma/cabbage, and maize/sweet potatoes.`
             : `✅ Budget cushion: KES ${Math.round(balance).toLocaleString()} (${mealsPerWeek} meals/wk reference). Keep oil at 1 tsp max per pan surface.`;
 
-        const proteinText = p.prefProtein === "soya" ? "soya beans" : "kamande";
+        const proteinInfo = PROTEIN_META[p.prefProtein] || PROTEIN_META.kamande;
         const starchText = p.prefStarch === "ugali" ? "ugali" : "sweet potato";
 
         mealSuggestorBox.className = balance < 0 ? "callout alert" : (state.offDay ? "callout off" : "callout");
         mealSuggestorBox.innerHTML =
           `<div>🍲 <strong>Dynamic Meal Suggestion (${state.offDay ? "🛌 Off Day" : "💼 Shift Day"} · 👤 ${p.name} · ${mealsPerWeek} meals/wk):</strong></div>` +
           `<ul>` +
-          `<li>🍽️ <strong>Meal 1:</strong> 1 cup cooked ${proteinText} + ${formatGrams(165, scale)} ${starchText} + 1.5 cups greens + ${formatMl(220, scale)} milk/mala.</li>` +
-          `<li>🥗 <strong>Meal 2:</strong> 1 cup cooked kamande, soya beans, omena, or eggs + 1.5 cups greens + ${
+          `<li>🍽️ <strong>Meal 1:</strong> ${proteinInfo.serving} + ${formatGrams(165, scale)} ${starchText} + 1.5 cups greens + ${formatMl(220, scale)} milk/mala.</li>` +
+          `<li>🥗 <strong>Meal 2:</strong> ${proteinInfo.serving} (or ${proteinInfo.swap}) + 1.5 cups greens + ${
             state.meal2Context === "sleep_soon"
               ? `😴 low/zero starch (0–${formatGrams(100, scale)} max) for sleep comfort`
               : `⚡ ${formatGrams(130, scale)} starch for active hours ahead`
           }.</li>` +
           (mealsPerWeek === 21
-            ? `<li>👨‍👩‍👧‍👦 <strong>Meal 3 (Family):</strong> Batch legumes/omena/eggs + 1.5 cups greens + ${formatGrams(90, scale)} controlled starch.</li>`
+            ? `<li>👨‍👩‍👧‍👦 <strong>Meal 3 (Family):</strong> Batch ${proteinInfo.serving} (or ${proteinInfo.swap}) + 1.5 cups greens + ${formatGrams(90, scale)} controlled starch.</li>`
             : "") +
           `<li>💰 <strong>Budget Note:</strong> ${budgetTierNote}</li>` +
           `</ul>`;
@@ -1858,7 +1877,7 @@
         p.startKg = Math.max(25, Math.min(350, parseFloat(startWeightInput.value) || 80));
         p.currentKg = Math.max(25, Math.min(350, parseFloat(currentWeightInput.value) || 80));
         p.targetKg = Math.max(25, Math.min(350, parseFloat(targetWeightInput.value) || 70));
-        p.prefProtein = prefProteinSelect.value === "soya" ? "soya" : "kamande";
+        p.prefProtein = Object.keys(PROTEIN_META).includes(prefProteinSelect.value) ? prefProteinSelect.value : "kamande";
         p.prefStarch = prefStarchSelect.value === "ugali" ? "ugali" : "sweet_potato";
         state.profiles[state.activeProfile] = p;
         saveState();
